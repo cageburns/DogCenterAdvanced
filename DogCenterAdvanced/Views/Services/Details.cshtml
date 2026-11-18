@@ -1,0 +1,84 @@
+﻿@model DogCenterAdvanced.Models.ViewModels.ServiceDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.ServiceName;
+}
+
+<h1>@Model.ServiceName</h1>
+
+@if (TempData["SuccessMessage"] is string message)
+{
+    <div class="alert alert-success" role="alert">
+        @message
+    </div>
+}
+
+<div class="bg-white p-4 rounded mt-3" style="max-width: 650px;">
+
+    <p>@Model.Description</p>
+
+    <p>
+        <strong>Price</strong> €@Model.Price.ToString("F2")
+    </p>
+</div>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="d-flex gap-2 mt-3">
+        <a asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
+            Edit
+        </a>
+
+        <button type="button"
+                class="btn btn-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteServiceModal">
+            Delete
+        </button>
+    </div>
+
+        
+    <div class="modal fade" id="deleteServiceModal" tabindex="-1"
+         aria-labelledby="deleteServiceModalLabel" aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deleteServiceModalLabel">
+                        Delete
+                    </h5>
+
+                    <button type="button" class="btn-close"
+                            data-bs-dismiss="modal" aria-label="Close">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <p>
+                        Are you sure you want to delete
+                        <strong>@Model.ServiceName</strong>?
+                    </p>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <form asp-action="Delete"
+                          asp-route-id="@Model.Id"
+                          method="post">
+                        <button type="submit" class="btn btn-danger">
+                            Confirm
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
