@@ -20,6 +20,12 @@ namespace DogCenterAdvanced.Data
                 .WithMany(o => o.Dogs)
                 .HasForeignKey(d => d.OwnerId);
 
+            modelBuilder.Entity<Owner>()
+                .HasOne(o => o.IdentityUser)
+                .WithOne()
+                .HasForeignKey<Owner>(o => o.IdentityUserId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             modelBuilder.Entity<MedicalRecord>()
                 .HasOne(m => m.Dog)
                 .WithMany(d => d.MedicalRecords)

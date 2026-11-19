@@ -1,4 +1,6 @@
-﻿namespace DogCenterAdvanced.Models.Entities;
+﻿using Microsoft.AspNetCore.Identity;
+
+namespace DogCenterAdvanced.Models.Entities;
 
 public class Owner
 {
@@ -11,6 +13,10 @@ public class Owner
     public string PhoneNumber { get; set; } = null!;
 
     public string Email { get; set; } = null!;
+
+    public string? IdentityUserId { get; set; }
+
+    public IdentityUser? IdentityUser { get; set; }
 
     public ICollection<Dog> Dogs { get; set; } = new List<Dog>();
 

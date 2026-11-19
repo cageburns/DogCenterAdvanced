@@ -2,6 +2,7 @@ using DogCenterAdvanced.Data;
 using DogCenterAdvanced.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using DogCenterAdvanced.Configuration;
 
 namespace DogCenterAdvanced
 {
@@ -18,6 +19,7 @@ namespace DogCenterAdvanced
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
             builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+                .AddRoles<IdentityRole>()
                 .AddEntityFrameworkStores<ApplicationDbContext>();
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IOwnerService, OwnerService>();
@@ -26,6 +28,13 @@ namespace DogCenterAdvanced
             builder.Services.AddScoped<IServiceService, ServiceService>();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                var services = scope.ServiceProvider;
+
+                DatabaseSeeder.SeedRoles(services);
+            }
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
