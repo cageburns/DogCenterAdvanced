@@ -34,6 +34,11 @@ namespace DogCenterAdvanced
                 var services = scope.ServiceProvider;
 
                 DatabaseSeeder.SeedRoles(services);
+
+                if (app.Environment.IsDevelopment())
+                {
+                    DatabaseSeeder.AssignAdminRole(services);
+                }
             }
 
             // Configure the HTTP request pipeline.

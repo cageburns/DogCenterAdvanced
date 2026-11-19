@@ -25,4 +25,52 @@ public static class DatabaseSeeder
             }
         }
     }
+
+
+    public static void AssignAdminRole(IServiceProvider serviceProvider)
+    {
+        var userManager = serviceProvider.GetRequiredService<UserManager<IdentityUser>>();
+        var configuration = serviceProvider.GetRequiredService<IConfiguration>();
+
+        string? email = configuration["SeedAdmin:Email"];
+        string? password = configuration["SeedAdmin:Password"];
+
+        if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+        {
+            throw new Exception("Admin credentials are missing");
+        }
+
+        var adminUser = userManager.FindByEmailAsync(email).GetAwaiter().GetResult();
+
+        if (adminUser == null)
+        {
+            adminUser = new IdentityUser
+            {
+                UserName = email,
+                Email = email,
+                EmailConfirmed = true
+            };
+
+            var result = userManager.CreateAsync(adminUser, password).GetAwaiter().GetResult();
+
+            if (!result.Succeeded)
+            {
+                throw new Exception(
+                    string.Join(", ", result.Errors.Select(e => e.Description)));
+            }
+        }
+
+        var isInRole = userManager.IsInRoleAsync(adminUser, "Admin").GetAwaiter().GetResult();
+
+        if (!isInRole)
+        {
+            var result = userManager.AddToRoleAsync(adminUser, "Admin").GetAwaiter().GetResult();
+
+            if (!result.Succeeded)
+            {
+                throw new Exception("Failed to assign Admin role");
+            }
+        }
+    }
+
 }
