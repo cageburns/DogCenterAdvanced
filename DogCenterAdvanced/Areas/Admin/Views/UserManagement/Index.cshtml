@@ -13,6 +13,7 @@
         <tr>
             <th>Email</th>
             <th>Roles</th>
+            <th>Assign Role</th>
         </tr>
     </thead>
     <tbody>
@@ -20,7 +21,34 @@
         {
             <tr>
                 <td>@user.Email</td>
-                <td>@string.Join(", ", user.Roles)</td>
+                <td>@string.Join(", ", user.Roles)</td>                
+                <td>
+                    <form asp-area="Admin"
+                          asp-controller="UserManagement"
+                          asp-action="AssignRole"
+                          method="post"
+                          class="d-flex gap-2">
+
+                        <input type="hidden" name="userId" value="@user.Id" />
+
+                        <select name="role" class="form-select" required>
+                            <option value="" selected disabled>Select role</option>
+                            <option value="Admin">Admin</option>
+                            <option value="Doctor">Doctor</option>
+                            <option value="User">User</option>
+                        </select>
+
+                        <button type="submit" class="btn btn-primary">
+                            Assign
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-danger"
+                                formaction="@Url.Action("RemoveRole", "UserManagement", new { area = "Admin" })">
+                            Remove
+                        </button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody>

@@ -40,4 +40,50 @@ public class UserManagementController : Controller
 
         return View(userViewModels);
     }
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AssignRole(string userId, string role)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        if (!await _roleManager.RoleExistsAsync(role))
+        {
+            return BadRequest();
+        }
+
+        if (!await _userManager.IsInRoleAsync(user, role))
+        {
+            await _userManager.AddToRoleAsync(user, role);
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> RemoveRole(string userId, string role)
+    {
+        var user = await _userManager.FindByIdAsync(userId);
+
+        if (user == null)
+        {
+            return NotFound();
+        }
+
+        if (await _userManager.IsInRoleAsync(user, role))
+        {
+            await _userManager.RemoveFromRoleAsync(user, role);
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
+
 }
