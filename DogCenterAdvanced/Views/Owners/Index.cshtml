@@ -20,9 +20,14 @@
 
 
 <p>
-    <a asp-controller="Owners" asp-action="Create" class="btn btn-primary">
-        Add Owner
-    </a>
+    @if (User.IsInRole("Admin"))
+    {
+        <p>
+            <a asp-controller="Owners" asp-action="Create" class="btn btn-primary">
+                Add Owner
+            </a>
+        </p>
+    }
 </p>
 
 
@@ -45,8 +50,11 @@
                 <td>@owner.PhoneNumber</td>
                 <td>@owner.Email</td>
                 <td>
-                    <a asp-action="Details" asp-route-id="@owner.Id" class="me-2">Details</a>
-                    <a asp-action="Edit" asp-route-id="@owner.Id">Edit</a>
+                    <a asp-action="Details" asp-route-id="@owner.Id" class="btn btn-primary">Details</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-action="Edit" asp-route-id="@owner.Id" class="btn btn-secondary">Edit</a>
+                    }
                 </td>
             </tr>
         }

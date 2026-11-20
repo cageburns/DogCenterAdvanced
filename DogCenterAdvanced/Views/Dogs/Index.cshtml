@@ -19,9 +19,14 @@
 }
 
 <p>
-    <a asp-controller="Dogs" asp-action="Create" class="btn btn-primary">
-        Add New Dog
-    </a>
+    @if (User.IsInRole("Admin"))
+    {
+        <p>
+            <a asp-controller="Dogs" asp-action="Create"class="btn btn-primary">
+                Add New Dog
+            </a>
+        </p>
+    }
 </p>
 
 
@@ -55,15 +60,16 @@
 
 
                     <div class="mt-auto">
-                        <a asp-action="Details" asp-route-id="@dog.Id"
-                           class="btn btn-primary me-2">
+                        <a asp-action="Details" asp-route-id="@dog.Id" class="btn btn-primary me-2">
                             Details
                         </a>
 
-                        <a asp-action="Edit" asp-route-id="@dog.Id"
-                           class="btn btn-secondary">
-                            Edit
-                        </a>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit" asp-route-id="@dog.Id" class="btn btn-secondary">
+                                Edit
+                            </a>
+                        }
                     </div>
                 </div>
             </div>

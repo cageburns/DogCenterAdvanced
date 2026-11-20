@@ -45,20 +45,26 @@
 </div>
 
 <div class="mt-4 d-flex align-items-center flex-wrap gap-2">
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
-        Edit
-    </a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+            Edit
+        </a>
+    }
 
     <a asp-action="Index" class="btn btn-secondary">
         Back to Dog List
     </a>
 
-    <button type="button"
-            class="btn btn-danger"
-            data-bs-toggle="modal"
-            data-bs-target="#deleteDogModal">
-        Delete
-    </button>
+    @if (User.IsInRole("Admin"))
+    {
+        <button type="button"
+        class="btn btn-danger"
+        data-bs-toggle="modal"
+        data-bs-target="#deleteDogModal">
+            Delete
+        </button>
+    }
 </div>
 
 
@@ -112,14 +118,17 @@
 
 <h3 class="mt-4">Medical Records</h3>
 
-<p>
-    <a asp-controller="MedicalRecords"
-       asp-action="Create"
-       asp-route-dogId="@Model.Id"
-       class="btn btn-primary">
-        Add Medical Record
-    </a>
-</p>
+@if (User.IsInRole("Doctor"))
+{
+    <p>
+        <a asp-controller="MedicalRecords"
+           asp-action="Create"
+           asp-route-dogId="@Model.Id"
+           class="btn btn-primary">
+            Add Medical Record
+        </a>
+    </p>
+}
 
 @if (Model.MedicalRecords.Any())
 {

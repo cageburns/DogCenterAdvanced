@@ -55,9 +55,12 @@ else
 }
 
 <div class="mt-4">
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary me-2">
-        Edit
-    </a>
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary me-2">
+            Edit
+        </a>
+    }
 
     <a asp-action="Index" class="btn btn-secondary">
         Back to Owner List

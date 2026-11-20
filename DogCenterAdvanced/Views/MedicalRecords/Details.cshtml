@@ -32,23 +32,28 @@
 </div>
 
 <div class="mt-4 d-flex align-items-center flex-wrap gap-2">
-    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
-        Edit
-    </a>
+    @if (User.IsInRole("Doctor"))
+    {
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+            Edit
+        </a>
+    }
 
     <a asp-controller="Dogs"
        asp-action="Details"
-       asp-route-id="@Model.DogId"
-       class="btn btn-secondary">
+       asp-route-id="@Model.DogId" class="btn btn-secondary">
         Back to Dog Profile
     </a>
     
-    <button type="button"
-            class="btn btn-danger"
-            data-bs-toggle="modal"
-            data-bs-target="#deleteRecordModal">
-        Delete
-    </button>
+    @if (User.IsInRole("Doctor"))
+    {
+        <button type="button"
+                class="btn btn-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteRecordModal">
+            Delete
+        </button>
+    }
 
 </div>
 

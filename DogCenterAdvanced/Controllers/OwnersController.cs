@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace DogCenterAdvanced.Controllers;
 
-[Authorize]
+[Authorize(Roles = "Admin,Doctor")]
 public class OwnersController : Controller
 {
     private readonly IOwnerService _ownerService;
@@ -37,6 +37,7 @@ public class OwnersController : Controller
     }
 
 
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public IActionResult Create()
     {
@@ -44,6 +45,7 @@ public class OwnersController : Controller
     }
 
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(OwnerCreateViewModel model)
@@ -61,6 +63,7 @@ public class OwnersController : Controller
     }
 
 
+    [Authorize(Roles = "Admin")]
     [HttpGet]
     public async Task<IActionResult> Edit(int id)
     {
@@ -77,6 +80,7 @@ public class OwnersController : Controller
     }
 
 
+    [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit(int id, OwnerEditViewModel model)
