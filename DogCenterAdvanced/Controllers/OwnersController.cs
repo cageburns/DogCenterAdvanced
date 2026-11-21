@@ -39,9 +39,11 @@ public class OwnersController : Controller
 
     [Authorize(Roles = "Admin")]
     [HttpGet]
-    public IActionResult Create()
+    public async Task<IActionResult> Create()
     {
-        return View();
+        var model = await _ownerService.GetOwnerCreateViewModelAsync();
+
+        return View(model);
     }
 
 

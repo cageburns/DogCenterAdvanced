@@ -8,6 +8,8 @@ public interface IOwnerService
 
     Task<OwnerDetailsViewModel> GetOwnerDetailsByIdAsync(int id);
 
+    Task<OwnerCreateViewModel> GetOwnerCreateViewModelAsync();
+
     Task CreateOwnerAsync(OwnerCreateViewModel model);
 
     Task<OwnerEditViewModel> GetOwnerForEditAsync(int id);

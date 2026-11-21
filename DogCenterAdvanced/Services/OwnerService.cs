@@ -68,14 +68,57 @@ public class OwnerService : IOwnerService
     }
 
 
+    public async Task<OwnerCreateViewModel> GetOwnerCreateViewModelAsync()
+    {
+        var users = await _userManager.GetUsersInRoleAsync("User");
+
+        var linkedUserIds = await _context.Owners
+            .Where(o => o.IdentityUserId != null)
+            .Select(o => o.IdentityUserId)
+            .ToListAsync();
+
+        return new OwnerCreateViewModel
+        {
+            AvailableUsers = users
+                .Where(u => !linkedUserIds.Contains(u.Id))
+                .OrderBy(u => u.Email)
+                .Select(u => new SelectListItem
+                {
+                    Value = u.Id,
+                    Text = u.Email
+                })
+                .ToList()
+        };
+    }
+
+
     public async Task CreateOwnerAsync(OwnerCreateViewModel model)
     {
+        if (!string.IsNullOrEmpty(model.IdentityUserId))
+        {
+            var user = await _userManager.FindByIdAsync(model.IdentityUserId);
+
+            if (user == null || !await _userManager.IsInRoleAsync(user, "User"))
+            {
+                throw new InvalidOperationException("Invalid user account");
+            }
+
+            bool alreadyLinked = await _context.Owners.AnyAsync(o => o.IdentityUserId == model.IdentityUserId);
+
+            if (alreadyLinked)
+            {
+                throw new InvalidOperationException(
+                    "This login account is already linked to another owner.");
+            }
+        }
+
         var owner = new Owner
         {
             FirstName = model.FirstName,
             LastName = model.LastName,
             PhoneNumber = model.PhoneNumber,
             Email = model.Email,
+            IdentityUserId = model.IdentityUserId,
             Notes = model.Notes
         };
 

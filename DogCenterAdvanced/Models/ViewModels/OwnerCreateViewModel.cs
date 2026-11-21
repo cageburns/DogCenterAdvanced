@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace DogCenterAdvanced.Models.ViewModels;
 
@@ -20,6 +21,10 @@ public class OwnerCreateViewModel
     [EmailAddress]
     [StringLength(100)]
     public string Email { get; set; } = null!;
+
+    public string? IdentityUserId { get; set; }
+
+    public IEnumerable<SelectListItem> AvailableUsers { get; set; } = new List<SelectListItem>();
 
     [StringLength(1000)]
     public string? Notes { get; set; }
