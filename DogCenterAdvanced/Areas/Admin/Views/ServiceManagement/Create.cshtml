@@ -1,4 +1,4 @@
-﻿@model DogCenterAdvanced.Models.ViewModels.ServiceCreateViewModel
+﻿@model DogCenterAdvanced.Areas.Admin.ViewModels.ServiceCreateViewModel
 
 @{
     ViewData["Title"] = "Add Service";
@@ -45,7 +45,10 @@
             Save
         </button>
 
-        <a asp-action="Index" class="btn btn-secondary">
+        <a asp-area=""
+           asp-controller="Services"
+           asp-action="Index"
+           class="btn btn-secondary">
             Cancel
         </a>
     </div>

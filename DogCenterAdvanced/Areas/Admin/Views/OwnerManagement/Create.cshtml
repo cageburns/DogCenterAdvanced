@@ -1,4 +1,4 @@
-﻿@model DogCenterAdvanced.Models.ViewModels.OwnerCreateViewModel
+﻿@model DogCenterAdvanced.Areas.Admin.ViewModels.OwnerCreateViewModel
 
 @{
     ViewData["Title"] = "Add New Owner";
@@ -61,7 +61,7 @@
         Save
     </button>
 
-    <a asp-action="Index" class="btn btn-secondary">
+    <a asp-area="" asp-controller="Owners" asp-action="Index" class="btn btn-secondary">
         Cancel
     </a>
 </form>

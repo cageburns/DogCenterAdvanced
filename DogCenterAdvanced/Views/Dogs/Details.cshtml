@@ -47,7 +47,11 @@
 <div class="mt-4 d-flex align-items-center flex-wrap gap-2">
     @if (User.IsInRole("Admin"))
     {
-        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+        <a asp-area="Admin"
+           asp-controller="DogManagement"
+           asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary">
             Edit
         </a>
     }
@@ -102,7 +106,9 @@
                     Cancel
                 </button>
 
-                <form asp-action="Delete"
+                <form asp-area="Admin"
+                      asp-controller="DogManagement"
+                      asp-action="Delete"
                       asp-route-id="@Model.Id"
                       method="post">
                     <button type="submit" class="btn btn-danger">

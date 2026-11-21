@@ -22,7 +22,10 @@
     @if (User.IsInRole("Admin"))
     {
         <p>
-            <a asp-controller="Dogs" asp-action="Create"class="btn btn-primary">
+            <a asp-area="Admin"
+               asp-controller="DogManagement"
+               asp-action="Create"
+               class="btn btn-primary">
                 Add New Dog
             </a>
         </p>
@@ -66,7 +69,11 @@
 
                         @if (User.IsInRole("Admin"))
                         {
-                            <a asp-action="Edit" asp-route-id="@dog.Id" class="btn btn-secondary">
+                            <a asp-area="Admin"
+                               asp-controller="DogManagement"
+                               asp-action="Edit"
+                               asp-route-id="@dog.Id"
+                               class="btn btn-secondary">
                                 Edit
                             </a>
                         }

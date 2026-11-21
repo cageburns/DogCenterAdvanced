@@ -1,4 +1,5 @@
-﻿using DogCenterAdvanced.Models.ViewModels;
+﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
+using DogCenterAdvanced.Models.ViewModels;
 
 namespace DogCenterAdvanced.Services;
 

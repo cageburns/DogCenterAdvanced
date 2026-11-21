@@ -47,97 +47,97 @@ namespace DogCenter.Controllers
         }
 
 
-        [HttpGet]
-        [Authorize(Roles = "Admin")]
-        public IActionResult Create()
-        {
-            return View(new ServiceCreateViewModel());
-        }
+        //    [HttpGet]
+        //    [Authorize(Roles = "Admin")]
+        //    public IActionResult Create()
+        //    {
+        //        return View(new ServiceCreateViewModel());
+        //    }
 
 
-        [HttpPost]
-        [Authorize(Roles = "Admin")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create(ServiceCreateViewModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                return View(model);
-            }
+        //    [HttpPost]
+        //    [Authorize(Roles = "Admin")]
+        //    [ValidateAntiForgeryToken]
+        //    public async Task<IActionResult> Create(ServiceCreateViewModel model)
+        //    {
+        //        if (!ModelState.IsValid)
+        //        {
+        //            return View(model);
+        //        }
 
-            await _serviceService.CreateServiceAsync(model);
+        //        await _serviceService.CreateServiceAsync(model);
 
-            TempData["SuccessMessage"] = "Service created successfully!";
+        //        TempData["SuccessMessage"] = "Service created successfully!";
 
-            return RedirectToAction(nameof(ByType), new { serviceType = model.ServiceType });
-        }
-
-
-        [HttpGet]
-        [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Edit(int id)
-        {
-            try
-            {
-                var service = await _serviceService.GetServiceForEditAsync(id);
-
-                return View(service);
-            }
-            catch (ArgumentException)
-            {
-                return NotFound();
-            }
-        }
+        //        return RedirectToAction(nameof(ByType), new { serviceType = model.ServiceType });
+        //    }
 
 
-        [HttpPost]
-        [Authorize(Roles = "Admin")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, ServiceEditViewModel model)
-        {
-            if (id != model.Id)
-            {
-                return BadRequest();
-            }
+        //    [HttpGet]
+        //    [Authorize(Roles = "Admin")]
+        //    public async Task<IActionResult> Edit(int id)
+        //    {
+        //        try
+        //        {
+        //            var service = await _serviceService.GetServiceForEditAsync(id);
 
-            if (!ModelState.IsValid)
-            {
-                return View(model);
-            }
-
-            try
-            {
-                await _serviceService.EditServiceAsync(model);
-
-                TempData["SuccessMessage"] = "Service updated successfully!";
-
-                return RedirectToAction(nameof(Details), new { id = model.Id });
-            }
-            catch (ArgumentException)
-            {
-                return NotFound();
-            }
-        }
+        //            return View(service);
+        //        }
+        //        catch (ArgumentException)
+        //        {
+        //            return NotFound();
+        //        }
+        //    }
 
 
-        [HttpPost]
-        [Authorize(Roles = "Admin")]
-        [ValidateAntiForgeryToken]
-        [ActionName("Delete")]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            try
-            {
-                await _serviceService.DeleteServiceAsync(id);
+        //    [HttpPost]
+        //    [Authorize(Roles = "Admin")]
+        //    [ValidateAntiForgeryToken]
+        //    public async Task<IActionResult> Edit(int id, ServiceEditViewModel model)
+        //    {
+        //        if (id != model.Id)
+        //        {
+        //            return BadRequest();
+        //        }
 
-                TempData["SuccessMessage"] = "Service deleted successfully!";
+        //        if (!ModelState.IsValid)
+        //        {
+        //            return View(model);
+        //        }
 
-                return RedirectToAction(nameof(Index));
-            }
-            catch (ArgumentException)
-            {
-                return NotFound();
-            }
-        }
+        //        try
+        //        {
+        //            await _serviceService.EditServiceAsync(model);
+
+        //            TempData["SuccessMessage"] = "Service updated successfully!";
+
+        //            return RedirectToAction(nameof(Details), new { id = model.Id });
+        //        }
+        //        catch (ArgumentException)
+        //        {
+        //            return NotFound();
+        //        }
+        //    }
+
+
+        //    [HttpPost]
+        //    [Authorize(Roles = "Admin")]
+        //    [ValidateAntiForgeryToken]
+        //    [ActionName("Delete")]
+        //    public async Task<IActionResult> DeleteConfirmed(int id)
+        //    {
+        //        try
+        //        {
+        //            await _serviceService.DeleteServiceAsync(id);
+
+        //            TempData["SuccessMessage"] = "Service deleted successfully!";
+
+        //            return RedirectToAction(nameof(Index));
+        //        }
+        //        catch (ArgumentException)
+        //        {
+        //            return NotFound();
+        //        }
+        //    }
     }
 }

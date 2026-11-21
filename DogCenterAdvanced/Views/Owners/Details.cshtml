@@ -57,7 +57,11 @@ else
 <div class="mt-4">
     @if (User.IsInRole("Admin"))
     {
-        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary me-2">
+        <a asp-area="Admin"
+           asp-controller="OwnerManagement"
+           asp-action="Edit"
+           asp-route-id="@Model.Id"
+           class="btn btn-primary me-2">
             Edit
         </a>
     }

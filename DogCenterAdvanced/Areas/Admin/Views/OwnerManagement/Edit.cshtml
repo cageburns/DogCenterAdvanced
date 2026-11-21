@@ -1,4 +1,4 @@
-﻿@model DogCenterAdvanced.Models.ViewModels.OwnerEditViewModel
+﻿@model DogCenterAdvanced.Areas.Admin.ViewModels.OwnerEditViewModel
 
 @{
     ViewData["Title"] = "Edit Owner";
@@ -63,7 +63,9 @@
         Save
     </button>
 
-    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">
+    <a asp-area="" asp-controller="Owners"
+       asp-action="Details" asp-route-id="@Model.Id"
+       class="btn btn-secondary">
         Cancel
     </a>
 </form>

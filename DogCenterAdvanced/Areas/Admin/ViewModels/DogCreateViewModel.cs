@@ -1,18 +1,17 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using DogCenterAdvanced.Models.ViewModels;
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+namespace DogCenterAdvanced.Areas.Admin.ViewModels;
 
-namespace DogCenterAdvanced.Models.ViewModels;
 
-public class DogEditViewModel
+public class DogCreateViewModel
 {
-    public int Id { get; set; }
-
     [Required]
     [StringLength(30)]
     public string Name { get; set; } = null!;
 
     [Required]
-    [StringLength(20)]
+    [StringLength(30)]
     public string Breed { get; set; } = null!;
 
     [Required]

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace DogCenterAdvanced.Models.ViewModels
+namespace DogCenterAdvanced.Areas.Admin.ViewModels
 {
     public class ServiceEditViewModel
     {

@@ -25,7 +25,9 @@
 @if (User.Identity?.IsAuthenticated == true)
 {
     <div class="d-flex gap-2 mt-3">
-        <a asp-action="Edit"
+        <a asp-area="Admin"
+           asp-controller="ServiceManagement"
+           asp-action="Edit"
            asp-route-id="@Model.Id"
            class="btn btn-primary">
             Edit
@@ -69,7 +71,9 @@
                         Cancel
                     </button>
 
-                    <form asp-action="Delete"
+                    <form asp-area="Admin"
+                          asp-controller="ServiceManagement"
+                          asp-action="Delete"
                           asp-route-id="@Model.Id"
                           method="post">
                         <button type="submit" class="btn btn-danger">

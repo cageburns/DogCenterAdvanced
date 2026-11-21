@@ -1,16 +1,19 @@
-﻿@model DogCenterAdvanced.Models.ViewModels.DogCreateViewModel
+﻿@model DogCenterAdvanced.Areas.Admin.ViewModels.DogEditViewModel
 
 @{
-    ViewData["Title"] = "Register New Dog";
+    ViewData["Title"] = "Edit Dog";
 }
 
-<h1>Register New Dog</h1>
+<h1>Edit Dog</h1>
 
-<p class ="text-muted">
-	Enter the dog's information, select the owner that you registered previously, and add all other relevant details. You can add medical records after the dog has been registered.
+<p class="text-muted">
+    Update the dog's information with any relevant details.
 </p>
 
-<form asp-action="Create" method="post">
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="Id" />
+
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <div class="mb-3">
@@ -41,7 +44,7 @@
         <input asp-for="IsVip" class="form-check-input" />
         <label asp-for="IsVip" class="form-check-label">VIP</label>
     </div>
-    
+
     <div class="mb-3">
         <label asp-for="OwnerId" class="form-label">Owner</label>
 
@@ -64,17 +67,20 @@
         <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
         <span asp-validation-for="Notes" class="text-danger"></span>
     </div>
-        
+
     <div class="mt-4">
         <button type="submit" class="btn btn-primary me-2">
             Save
         </button>
 
-        <a asp-action="Index" class="btn btn-secondary">
+        <a asp-area=""
+           asp-controller="Dogs"
+           asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="btn btn-secondary">
             Cancel
         </a>
     </div>
-
 </form>
 
 @section Scripts {

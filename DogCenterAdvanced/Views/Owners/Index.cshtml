@@ -23,7 +23,10 @@
     @if (User.IsInRole("Admin"))
     {
         <p>
-            <a asp-controller="Owners" asp-action="Create" class="btn btn-primary">
+            <a asp-area="Admin"
+               asp-controller="OwnerManagement"
+               asp-action="Create"
+               class="btn btn-primary">
                 Add Owner
             </a>
         </p>
@@ -53,7 +56,13 @@
                     <a asp-action="Details" asp-route-id="@owner.Id" class="btn btn-primary">Details</a>
                     @if (User.IsInRole("Admin"))
                     {
-                        <a asp-action="Edit" asp-route-id="@owner.Id" class="btn btn-secondary">Edit</a>
+                        <a asp-area="Admin"
+                           asp-controller="OwnerManagement"
+                           asp-action="Edit"
+                           asp-route-id="@owner.Id"
+                           class="btn btn-secondary">
+                            Edit
+                        </a>
                     }
                 </td>
             </tr>

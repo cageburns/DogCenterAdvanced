@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace DogCenterAdvanced.Models.ViewModels;
+namespace DogCenterAdvanced.Areas.Admin.ViewModels;
 
 
 public class OwnerEditViewModel

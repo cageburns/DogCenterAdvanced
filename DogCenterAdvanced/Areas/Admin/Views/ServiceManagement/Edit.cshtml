@@ -1,4 +1,4 @@
-﻿@model DogCenterAdvanced.Models.ViewModels.ServiceEditViewModel
+﻿@model DogCenterAdvanced.Areas.Admin.ViewModels.ServiceEditViewModel
 
 @{
     ViewData["Title"] = $"Edit {Model.ServiceName}";
@@ -46,7 +46,9 @@
             Save
         </button>
 
-        <a asp-action="Details"
+        <a asp-area=""
+           asp-controller="Services"
+           asp-action="Details"
            asp-route-id="@Model.Id"
            class="btn btn-secondary">
             Cancel

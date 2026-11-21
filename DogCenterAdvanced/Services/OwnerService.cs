@@ -4,6 +4,7 @@ using DogCenterAdvanced.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using DogCenterAdvanced.Areas.Admin.ViewModels;
 
 namespace DogCenterAdvanced.Services;
 
