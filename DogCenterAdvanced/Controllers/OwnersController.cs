@@ -54,10 +54,25 @@ public class OwnersController : Controller
     {
         if (!ModelState.IsValid)
         {
+            var createModel = await _ownerService.GetOwnerCreateViewModelAsync();
+            model.AvailableUsers = createModel.AvailableUsers;
+
             return View(model);
         }
 
-        await _ownerService.CreateOwnerAsync(model);
+        try
+        {
+            await _ownerService.CreateOwnerAsync(model);
+        }
+        catch (InvalidOperationException ex)
+        {
+            ModelState.AddModelError(nameof(model.IdentityUserId), ex.Message);
+
+            var createModel = await _ownerService.GetOwnerCreateViewModelAsync();
+            model.AvailableUsers = createModel.AvailableUsers;
+
+            return View(model);
+        }
 
         TempData["SuccessMessage"] = "Person recordcreated successfully!";
 
@@ -94,6 +109,9 @@ public class OwnersController : Controller
 
         if (!ModelState.IsValid)
         {
+            var editModel = await _ownerService.GetOwnerForEditAsync(id);
+            model.AvailableUsers = editModel.AvailableUsers;
+
             return View(model);
         }
 
@@ -104,6 +122,15 @@ public class OwnersController : Controller
             TempData["SuccessMessage"] = "Person record updated successfully!";
 
             return RedirectToAction(nameof(Index));
+        }
+        catch (InvalidOperationException ex)
+        {
+            ModelState.AddModelError(nameof(model.IdentityUserId), ex.Message);
+
+            var editModel = await _ownerService.GetOwnerForEditAsync(id);
+            model.AvailableUsers = editModel.AvailableUsers;
+
+            return View(model);
         }
         catch (ArgumentException)
         {

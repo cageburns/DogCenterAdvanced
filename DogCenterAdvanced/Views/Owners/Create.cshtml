@@ -47,6 +47,7 @@
                 asp-items="Model.AvailableUsers" class="form-select">
             <option value="">No linked account</option>
         </select>
+        <span asp-validation-for="IdentityUserId" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
