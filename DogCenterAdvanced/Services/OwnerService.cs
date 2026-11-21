@@ -69,6 +69,39 @@ public class OwnerService : IOwnerService
     }
 
 
+    public async Task<MyAccountViewModel?> GetMyAccountAsync(string identityUserId)
+    {
+        var owner = await _context.Owners
+            .Include(o => o.Dogs)
+            .FirstOrDefaultAsync(o => o.IdentityUserId == identityUserId);
+
+        if (owner == null)
+        {
+            return null;
+        }
+
+        return new MyAccountViewModel
+        {
+            FirstName = owner.FirstName,
+            LastName = owner.LastName,
+            PhoneNumber = owner.PhoneNumber,
+            Email = owner.Email,
+            Dogs = owner.Dogs
+                .OrderBy(d => d.Name)
+                .Select(d => new DogListViewModel
+                {
+                    Id = d.Id,
+                    Name = d.Name,
+                    Breed = d.Breed,
+                    Birthday = d.Birthday,
+                    OwnerName = $"{owner.FirstName} {owner.LastName}",
+                    IsVip = d.IsVip
+                })
+                .ToList()
+        };
+    }
+
+
     public async Task<OwnerCreateViewModel> GetOwnerCreateViewModelAsync()
     {
         var users = await _userManager.GetUsersInRoleAsync("User");

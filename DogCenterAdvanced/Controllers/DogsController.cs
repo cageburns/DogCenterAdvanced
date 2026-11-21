@@ -1,25 +1,27 @@
-﻿using DogCenterAdvanced.Models.ViewModels;
-using DogCenterAdvanced.Services;
+﻿using DogCenterAdvanced.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Identity;
 
 namespace DogCenterAdvanced.Controllers;
 
-[Authorize(Roles = "Admin,Doctor")]
+[Authorize]
 public class DogsController : Controller
 {
 
     private readonly IDogService _dogService;
     private readonly IMedicalRecordService _medicalRecordService;
+    private readonly UserManager<IdentityUser> _userManager;
 
-    public DogsController(IDogService dogService, IMedicalRecordService medicalRecordService)
+    public DogsController(IDogService dogService, IMedicalRecordService medicalRecordService, UserManager<IdentityUser> userManager)
     {
         _dogService = dogService;
         _medicalRecordService = medicalRecordService;
+        _userManager = userManager;
     }
 
 
-
+    [Authorize(Roles = "Admin,Doctor")]
     public async Task<IActionResult> Index()
     {
         var dogs = await _dogService.GetAllDogsAsync();
@@ -28,9 +30,19 @@ public class DogsController : Controller
     }
 
 
-
+    [Authorize(Roles = "Admin,Doctor,User")]
     public async Task<IActionResult> Details(int id)
     {
+        if (!User.IsInRole("Admin") && !User.IsInRole("Doctor"))
+        {
+            var identityUserId = _userManager.GetUserId(User);
+
+            if (identityUserId == null || !await _dogService.IsDogOwnedByUserAsync(id, identityUserId))
+            {
+                return NotFound();
+            }
+        }
+
         try
         {
             var dog = await _dogService.GetDogDetailsByIdAsync(id);
@@ -44,108 +56,4 @@ public class DogsController : Controller
             return NotFound();
         }
     }
-
-
-    //[Authorize(Roles = "Admin")]
-    //[HttpGet]
-    //public async Task<IActionResult> Create()
-    //{
-    //    var model = await _dogService.GetDogCreateViewModelAsync();
-
-    //    return View(model);
-    //}
-
-
-    //[Authorize(Roles = "Admin")]
-    //[HttpPost]
-    //[ValidateAntiForgeryToken]
-    //public async Task<IActionResult> Create(DogCreateViewModel model)
-    //{
-    //    if (!ModelState.IsValid)
-    //    {
-    //        var createModel = await _dogService.GetDogCreateViewModelAsync();
-
-    //        model.Owners = createModel.Owners;
-
-    //        return View(model);
-    //    }
-
-    //    await _dogService.CreateDogAsync(model);
-
-    //    TempData["SuccessMessage"] = "Dog record created successfully!";
-
-    //    return RedirectToAction(nameof(Index));
-    //}
-
-
-    //[Authorize(Roles = "Admin")]
-    //[HttpGet]
-    //public async Task<IActionResult> Edit(int id)
-    //{
-    //    try
-    //    {
-    //        var dog = await _dogService.GetDogForEditAsync(id);
-
-    //        return View(dog);
-    //    }
-    //    catch (ArgumentException)
-    //    {
-    //        return NotFound();
-    //    }
-    //}
-
-
-    //[Authorize(Roles = "Admin")]
-    //[HttpPost]
-    //[ValidateAntiForgeryToken]
-    //public async Task<IActionResult> Edit(int id, DogEditViewModel model)
-    //{
-    //    if (id != model.Id)
-    //    {
-    //        return BadRequest();
-    //    }
-
-    //    try
-    //    {
-    //        if (!ModelState.IsValid)
-    //        {
-    //            var editModel = await _dogService.GetDogForEditAsync(id);
-
-    //            model.Owners = editModel.Owners;
-
-    //            return View(model);
-    //        }
-
-    //        await _dogService.EditDogAsync(model);
-
-    //        TempData["SuccessMessage"] = "Dog updated successfully!";
-
-    //        return RedirectToAction(nameof(Index));
-    //    }
-    //    catch (ArgumentException)
-    //    {
-    //        return NotFound();
-    //    }
-    //}
-
-
-    //[Authorize(Roles = "Admin")]
-    //[HttpPost]
-    //[ActionName("Delete")]
-    //[ValidateAntiForgeryToken]
-    //public async Task<IActionResult> DeleteConfirmed(int id)
-    //{
-    //    try
-    //    {
-    //        await _dogService.DeleteDogAsync(id);
-
-    //        TempData["SuccessMessage"] = "Dog record deleted successfully!";
-
-    //        return RedirectToAction(nameof(Index));
-    //    }
-    //    catch (ArgumentException)
-    //    {
-    //        return NotFound();
-    //    }
-    //}
 }

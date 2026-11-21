@@ -7,6 +7,8 @@ public interface IOwnerService
 {
     Task<IEnumerable<OwnerListViewModel>> GetAllOwnersAsync();
 
+    Task<MyAccountViewModel?> GetMyAccountAsync(string identityUserId);
+
     Task<OwnerDetailsViewModel> GetOwnerDetailsByIdAsync(int id);
 
     Task<OwnerCreateViewModel> GetOwnerCreateViewModelAsync();

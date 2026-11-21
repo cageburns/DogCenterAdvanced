@@ -10,6 +10,8 @@ public interface IDogService
 
     Task<DogDetailsViewModel> GetDogDetailsByIdAsync(int id);
 
+    Task<bool> IsDogOwnedByUserAsync(int dogId, string identityUserId);
+
     Task<DogCreateViewModel> GetDogCreateViewModelAsync();
 
     Task CreateDogAsync(DogCreateViewModel model);

@@ -58,6 +58,11 @@ public class DogService : IDogService
     }
 
 
+    public async Task<bool> IsDogOwnedByUserAsync(int dogId, string identityUserId)
+    {
+        return await _context.Dogs.AnyAsync(d => d.Id == dogId && d.Owner.IdentityUserId == identityUserId);
+    }
+
     public async Task<DogCreateViewModel> GetDogCreateViewModelAsync()
     {
         var owners = await _context.Owners

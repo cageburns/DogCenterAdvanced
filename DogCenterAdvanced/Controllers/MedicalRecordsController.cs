@@ -2,25 +2,42 @@
 using DogCenterAdvanced.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Identity;
 
 namespace DogCenterAdvanced.Controllers;
 
-[Authorize(Roles = "Admin,Doctor")]
+[Authorize]
 public class MedicalRecordsController : Controller
 {
     private readonly IMedicalRecordService _medicalRecordService;
+    private readonly IDogService _dogService;
+    private readonly UserManager<IdentityUser> _userManager;
 
-    public MedicalRecordsController(IMedicalRecordService medicalRecordService)
+    public MedicalRecordsController(
+    IMedicalRecordService medicalRecordService, IDogService dogService, UserManager<IdentityUser> userManager)
     {
         _medicalRecordService = medicalRecordService;
+        _dogService = dogService;
+        _userManager = userManager;
     }
 
 
+    [Authorize(Roles = "Admin,Doctor,User")]
     public async Task<IActionResult> Details(int id)
     {
         try
         {
             var record = await _medicalRecordService.GetMedicalRecordDetailsByIdAsync(id);
+
+            if (User.IsInRole("User"))
+            {
+                var identityUserId = _userManager.GetUserId(User);
+
+                if (identityUserId == null || !await _dogService.IsDogOwnedByUserAsync(record.DogId, identityUserId))
+                {
+                    return NotFound();
+                }
+            }
 
             return View(record);
         }

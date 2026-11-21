@@ -30,17 +30,23 @@
     <dt class="col-sm-3">VIP Status</dt>
     <dd class="col-sm-9">@(Model.IsVip ? "Yes" : "No")</dd>
 
-    <dt class="col-sm-3">Owner</dt>
-    <dd class="col-sm-9">
-        <a asp-controller="Owners"
-           asp-action="Details"
-           asp-route-id="@Model.OwnerId">
-            @Model.OwnerName
-        </a>
-    </dd>
+    @if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+        {
+            <dt class="col-sm-3">Owner</dt>
+            <dd class="col-sm-9">
+                <a asp-controller="Owners"
+                asp-action="Details"
+                asp-route-id="@Model.OwnerId">
+                    @Model.OwnerName
+                </a>
+            </dd>            
+        }
 
-    <dt class="col-sm-3">Notes</dt>
-    <dd class="col-sm-9">@Model.Notes</dd>
+    @if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+        {
+            <dt class="col-sm-3">Notes</dt>
+            <dd class="col-sm-9">@Model.Notes</dd>            
+        }
 </dl>
 </div>
 
@@ -54,20 +60,20 @@
            class="btn btn-primary">
             Edit
         </a>
-    }
 
-    <a asp-action="Index" class="btn btn-secondary">
-        Back to Dog List
-    </a>
-
-    @if (User.IsInRole("Admin"))
-    {
         <button type="button"
-        class="btn btn-danger"
-        data-bs-toggle="modal"
-        data-bs-target="#deleteDogModal">
+                class="btn btn-danger"
+                data-bs-toggle="modal"
+                data-bs-target="#deleteDogModal">
             Delete
         </button>
+    }
+
+    @if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+    {
+        <a asp-action="Index" class="btn btn-secondary">
+            Back to Dog List
+        </a>
     }
 </div>
 
