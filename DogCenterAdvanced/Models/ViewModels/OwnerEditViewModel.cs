@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace DogCenterAdvanced.Models.ViewModels;
 
@@ -26,4 +27,8 @@ public class OwnerEditViewModel
 
     [StringLength(1000)]
     public string? Notes { get; set; }
+
+    public string? IdentityUserId { get; set; }
+
+    public IEnumerable<SelectListItem> AvailableUsers { get; set; } = new List<SelectListItem>();
 }

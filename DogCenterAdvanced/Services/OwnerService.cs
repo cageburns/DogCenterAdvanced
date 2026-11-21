@@ -2,16 +2,20 @@
 using DogCenterAdvanced.Models.Entities;
 using DogCenterAdvanced.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace DogCenterAdvanced.Services;
 
 public class OwnerService : IOwnerService
 {
     private readonly ApplicationDbContext _context;
+    private readonly UserManager<IdentityUser> _userManager;
 
-    public OwnerService(ApplicationDbContext context)
+    public OwnerService(ApplicationDbContext context, UserManager<IdentityUser> userManager )
     {
         _context = context;
+        _userManager = userManager;
     }
 
     public async Task<IEnumerable<OwnerListViewModel>> GetAllOwnersAsync()
@@ -89,6 +93,12 @@ public class OwnerService : IOwnerService
         {
             throw new ArgumentException("Person not found.");
         }
+        var users = await _userManager.GetUsersInRoleAsync("User");
+
+        var linkedUserIds = await _context.Owners
+            .Where(o => o.Id != id && o.IdentityUserId != null)
+            .Select(o => o.IdentityUserId)
+            .ToListAsync();
 
         return new OwnerEditViewModel
         {
@@ -97,8 +107,18 @@ public class OwnerService : IOwnerService
             LastName = owner.LastName,
             PhoneNumber = owner.PhoneNumber,
             Email = owner.Email,
-            Notes = owner.Notes
-        };
+            Notes = owner.Notes,
+            IdentityUserId = owner.IdentityUserId,
+            AvailableUsers = users
+                .Where(u => !linkedUserIds.Contains(u.Id))
+                .OrderBy(u => u.Email)
+                .Select(u => new SelectListItem
+                {
+                    Value = u.Id,
+                    Text = u.Email
+                })
+                .ToList(),
+            };
     }
 
 
@@ -111,10 +131,30 @@ public class OwnerService : IOwnerService
             throw new ArgumentException("Person no longer exists.");
         }
 
+        if (!string.IsNullOrEmpty(model.IdentityUserId))
+        {
+            var user = await _userManager.FindByIdAsync(model.IdentityUserId);
+
+            if (user == null || !await _userManager.IsInRoleAsync(user, "User"))
+            {
+                throw new InvalidOperationException("Invalid login account");
+            }
+
+            bool alreadyLinked = await _context.Owners
+                .AnyAsync(o => o.Id != model.Id && o.IdentityUserId == model.IdentityUserId);
+
+            if (alreadyLinked)
+            {
+                throw new InvalidOperationException(
+                    "This login account is already linked to another owner");
+            }
+        }
+
         owner.FirstName = model.FirstName;
         owner.LastName = model.LastName;
         owner.PhoneNumber = model.PhoneNumber;
         owner.Email = model.Email;
+        owner.IdentityUserId = model.IdentityUserId;
         owner.Notes = model.Notes;
 
         await _context.SaveChangesAsync();

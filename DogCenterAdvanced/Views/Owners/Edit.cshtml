@@ -41,6 +41,17 @@
     </div>
 
     <div class="mb-3">
+        <label asp-for="IdentityUserId" class="form-label">
+            Login Account
+        </label>
+
+        <select asp-for="IdentityUserId"
+                asp-items="Model.AvailableUsers" class="form-select">
+            <option value="">No linked account</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
         <label asp-for="Notes" class="form-label"></label>
         <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
         <span asp-validation-for="Notes" class="text-danger"></span>
