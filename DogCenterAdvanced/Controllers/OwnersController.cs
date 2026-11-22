@@ -15,9 +15,11 @@ public class OwnersController : Controller
         _ownerService = ownerService;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? searchQuery)
     {
-        var owners = await _ownerService.GetAllOwnersAsync();
+        var owners = await _ownerService.GetAllOwnersAsync(searchQuery);
+
+        ViewData["SearchQuery"] = searchQuery;
 
         return View(owners);
     }

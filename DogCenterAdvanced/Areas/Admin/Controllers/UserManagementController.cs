@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using DogCenterAdvanced.Areas.Admin.ViewModels;
 
 namespace DogCenterAdvanced.Areas.Admin.Controllers;
@@ -21,9 +22,19 @@ public class UserManagementController : Controller
     }
 
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? searchQuery)
     {
-        var users = _userManager.Users.ToList();
+        var query = _userManager.Users.AsNoTracking();
+
+        if (!string.IsNullOrWhiteSpace(searchQuery))
+        {
+            searchQuery = searchQuery.Trim();
+
+            query = query.Where(u => u.Email != null && u.Email.Contains(searchQuery));
+        }
+
+        var users = await query.OrderBy(u => u.Email).ToListAsync();
+
         var userViewModels = new List<UserViewModel>();
 
         foreach (var user in users)
@@ -37,6 +48,8 @@ public class UserManagementController : Controller
                 Roles = roles.ToList()
             });
         }
+
+        ViewData["SearchQuery"] = searchQuery;
 
         return View(userViewModels);
     }

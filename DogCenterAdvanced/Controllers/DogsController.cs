@@ -22,9 +22,11 @@ public class DogsController : Controller
 
 
     [Authorize(Roles = "Admin,Doctor")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string? searchQuery)
     {
-        var dogs = await _dogService.GetAllDogsAsync();
+        var dogs = await _dogService.GetAllDogsAsync(searchQuery);
+
+        ViewData["SearchQuery"] = searchQuery;
 
         return View(dogs);
     }

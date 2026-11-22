@@ -5,7 +5,7 @@ namespace DogCenterAdvanced.Services;
 
 public interface IOwnerService
 {
-    Task<IEnumerable<OwnerListViewModel>> GetAllOwnersAsync();
+    Task<IEnumerable<OwnerListViewModel>> GetAllOwnersAsync(string? searchQuery = null);
 
     Task<MyAccountViewModel?> GetMyAccountAsync(string identityUserId);
 

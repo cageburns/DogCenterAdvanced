@@ -3,7 +3,7 @@ using DogCenterAdvanced.Data;
 using DogCenterAdvanced.Models.Entities;
 using DogCenterAdvanced.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
-    
+
 namespace DogCenterAdvanced.Services
 {
     public class ServiceService : IServiceService
@@ -15,10 +15,24 @@ namespace DogCenterAdvanced.Services
             _context = context;
         }
 
-        public async Task<IEnumerable<ServiceListViewModel>> GetServicesByTypeAsync(string serviceType)
+        public async Task<IEnumerable<ServiceListViewModel>> GetServicesAsync(string? serviceType = null, string? searchQuery = null)
         {
-            return await _context.Services
-                .Where(s => s.ServiceType == serviceType)
+            var query = _context.Services.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(serviceType))
+            {
+                query = query.Where(s => s.ServiceType == serviceType);
+            }
+
+            if (!string.IsNullOrWhiteSpace(searchQuery))
+            {
+                string searchTerm = searchQuery.Trim();
+
+                query = query.Where(s => s.ServiceName.Contains(searchTerm) ||
+                    (s.Description != null && s.Description.Contains(searchTerm)));
+            }
+
+            return await query
                 .OrderBy(s => s.ServiceName)
                 .Select(s => new ServiceListViewModel
                 {

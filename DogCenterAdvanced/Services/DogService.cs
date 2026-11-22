@@ -15,9 +15,22 @@ public class DogService : IDogService
         _context = context;
     }
 
-    public async Task<IEnumerable<DogListViewModel>> GetAllDogsAsync()
+    public async Task<IEnumerable<DogListViewModel>> GetAllDogsAsync(string? searchQuery = null)
     {
-        return await _context.Dogs
+        var query = _context.Dogs.AsNoTracking().AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(searchQuery))
+        {
+            searchQuery = searchQuery.Trim();
+
+            query = query.Where(d =>
+                d.Name.Contains(searchQuery) ||
+                d.Breed.Contains(searchQuery) ||
+                (d.MicrochipId != null && d.MicrochipId.Contains(searchQuery)));
+        }
+
+        return await query
+            .OrderBy(d => d.Name)
             .Select(d => new DogListViewModel
             {
                 Id = d.Id,

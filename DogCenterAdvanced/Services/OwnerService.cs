@@ -19,9 +19,25 @@ public class OwnerService : IOwnerService
         _userManager = userManager;
     }
 
-    public async Task<IEnumerable<OwnerListViewModel>> GetAllOwnersAsync()
+    public async Task<IEnumerable<OwnerListViewModel>> GetAllOwnersAsync(string? searchQuery = null)
     {
-        return await _context.Owners
+        var query = _context.Owners.AsNoTracking().AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(searchQuery))
+        {
+            searchQuery = searchQuery.Trim();
+
+            query = query.Where(o =>
+                o.FirstName.Contains(searchQuery) ||
+                o.LastName.Contains(searchQuery) ||
+                (o.FirstName + " " + o.LastName).Contains(searchQuery) ||
+                o.Email.Contains(searchQuery) ||
+                o.PhoneNumber.Contains(searchQuery));
+        }
+
+        return await query
+            .OrderBy(o => o.FirstName)
+            .ThenBy(o => o.LastName)
             .Select(o => new OwnerListViewModel
             {
                 Id = o.Id,

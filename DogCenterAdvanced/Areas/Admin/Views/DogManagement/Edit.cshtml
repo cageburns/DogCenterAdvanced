@@ -45,19 +45,28 @@
         <label asp-for="IsVip" class="form-check-label">VIP</label>
     </div>
 
+    @{
+        var selectedOwner = Model.Owners.FirstOrDefault(o => o.Id == Model.OwnerId);
+    }
+
     <div class="mb-3">
         <label asp-for="OwnerId" class="form-label">Owner</label>
 
-        <select asp-for="OwnerId" class="form-select">
-            <option value="">Select an owner</option>
+        <input asp-for="OwnerId" type="hidden" />
 
+        <input type="text"
+               id="ownerSearch"
+               list="ownerOptions"
+               class="form-control"
+               placeholder="Search for an owner"
+               value="@(selectedOwner == null ? "" : $"{selectedOwner.FirstName} {selectedOwner.LastName} ({selectedOwner.Email})")" required />
+
+        <datalist id="ownerOptions">
             @foreach (var owner in Model.Owners)
             {
-                <option value="@owner.Id">
-                    @owner.FirstName @owner.LastName
-                </option>
+                <option value="@($"{owner.FirstName} {owner.LastName} ({owner.Email})")" data-id="@owner.Id"></option>
             }
-        </select>
+        </datalist>
 
         <span asp-validation-for="OwnerId" class="text-danger"></span>
     </div>
@@ -85,4 +94,15 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const ownerSearch = document.getElementById("ownerSearch");
+        const ownerId = document.getElementById("OwnerId");
+        const ownerOptions = document.getElementById("ownerOptions").options;
+
+        ownerSearch.addEventListener("input", function() {
+            const selected = Array.from(ownerOptions).find(option => option.value === ownerSearch.value);
+            ownerId.value = selected ? selected.dataset.id : 0;
+        });
+    </script>
 }

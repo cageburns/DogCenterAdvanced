@@ -40,15 +40,32 @@
         <span asp-validation-for="Email" class="text-danger"></span>
     </div>
 
+    @{
+        var selectedUser = Model.AvailableUsers.FirstOrDefault(u => u.Value == Model.IdentityUserId);
+    }
+
     <div class="mb-3">
         <label asp-for="IdentityUserId" class="form-label">
             Login Account
         </label>
 
-        <select asp-for="IdentityUserId"
-                asp-items="Model.AvailableUsers" class="form-select">
-            <option value="">No linked account</option>
-        </select>
+        <input asp-for="IdentityUserId" type="hidden" />
+
+        <input type="text"
+               id="userSearch"
+               list="userOptions"
+               class="form-control"
+               placeholder="Search by email (optional)..."
+               value="@selectedUser?.Text"
+               autocomplete="off" />
+
+        <datalist id="userOptions">
+            @foreach (var user in Model.AvailableUsers)
+            {
+                <option value="@user.Text" data-id="@user.Value"></option>
+            }
+        </datalist>
+
         <span asp-validation-for="IdentityUserId" class="text-danger"></span>
     </div>
 
@@ -73,4 +90,21 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const userSearch = document.getElementById("userSearch");
+        const userId = document.getElementById("IdentityUserId");
+        const userOptions = document.getElementById("userOptions").options;
+
+        userSearch.addEventListener("input", function() {
+            const selected = Array.from(userOptions).find(option => option.value === userSearch.value);
+
+            userId.value = selected ? selected.dataset.id : "";
+
+            userSearch.setCustomValidity(userSearch.value.trim() && !selected
+                    ? "Select login account"
+                    : ""
+            );
+        });
+    </script>
 }

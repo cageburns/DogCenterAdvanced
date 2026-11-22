@@ -1,8 +1,10 @@
 using DogCenterAdvanced.Data;
 using DogCenterAdvanced.Services;
+using DogCenterAdvanced.Configuration;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using DogCenterAdvanced.Configuration;
+using Microsoft.AspNetCore.Mvc;
+
 
 namespace DogCenterAdvanced
 {
@@ -26,6 +28,10 @@ namespace DogCenterAdvanced
             builder.Services.AddScoped<IDogService, DogService>();
             builder.Services.AddScoped<IMedicalRecordService, MedicalRecordService>();
             builder.Services.AddScoped<IServiceService, ServiceService>();
+            builder.Services.AddControllersWithViews(options =>
+            {
+                options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+            });
 
             var app = builder.Build();
 

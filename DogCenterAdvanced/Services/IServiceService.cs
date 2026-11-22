@@ -5,7 +5,7 @@ namespace DogCenterAdvanced.Services
 {
     public interface IServiceService
     {
-        Task<IEnumerable<ServiceListViewModel>> GetServicesByTypeAsync(string serviceType);
+        Task<IEnumerable<ServiceListViewModel>> GetServicesAsync(string? serviceType = null, string? searchQuery = null);
 
         Task<ServiceDetailsViewModel> GetServiceDetailsByIdAsync(int id);
 

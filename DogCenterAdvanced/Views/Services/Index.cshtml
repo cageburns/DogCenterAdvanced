@@ -1,4 +1,6 @@
-﻿@{
+﻿@model IEnumerable<DogCenterAdvanced.Models.ViewModels.ServiceListViewModel>
+
+@{
     ViewData["Title"] = "Our Services";
 }
 
@@ -6,9 +8,29 @@
 
 <p>Browse the services in this category below and don't forget - we're always expanding!</p>
 
+<form asp-controller="Services" asp-action="Index" method="get" class="mb-4">
+    <div class="input-group">
+        <input type="text"
+               name="searchQuery"
+               class="form-control"
+               placeholder="Search"
+               value="@ViewBag.SearchQuery" />
+
+        <button type="submit" class="btn btn-primary ms-2 rounded">
+            Search
+        </button>
+
+        <a asp-controller="Services"
+           asp-action="Index"
+           class="btn btn-secondary ms-2 rounded">
+            Reset
+        </a>
+    </div>
+</form>
+
 @if (User.IsInRole("Admin"))
 {
-    <div class="mt-4">
+    <div class="mt-4 mb-3">
         <a asp-area="Admin"
            asp-controller="ServiceManagement"
            asp-action="Create"
@@ -18,33 +40,62 @@
     </div>
 }
 
-<div class="row row-cols-1 row-cols-md-2 g-3 mx-auto" style="max-width: 750px;">
+@if (string.IsNullOrWhiteSpace(ViewBag.SearchQuery))
+{
+    <div class="row row-cols-1 row-cols-md-2 g-3 mx-auto" style="max-width: 750px;">
 
-    <a asp-action="ByType" asp-route-serviceType="School" class="position-relative">
-        <img src="~/images/services/Train.png" class="w-100 rounded" alt="Training" />
-        <span class="position-absolute top-50 start-50 translate-middle bg-light bg-opacity-75 text-dark fs-4 fw-bold text-center p-2 rounded">
-            Training and Education
-        </span>
-    </a>
+        <a asp-action="ByType" asp-route-serviceType="School" class="position-relative">
+            <img src="~/images/services/Train.png" class="w-100 rounded" alt="Training" />
+            <span class="position-absolute top-50 start-50 translate-middle bg-light bg-opacity-75 text-dark fs-4 fw-bold text-center p-2 rounded">
+                Training and Education
+            </span>
+        </a>
 
-    <a asp-action="ByType" asp-route-serviceType="Salon" class="position-relative">
-        <img src="~/images/services/Groom.png" class="w-100 rounded" alt="Grooming" />
-        <span class="position-absolute top-50 start-50 translate-middle bg-light bg-opacity-75 text-dark fs-4 fw-bold text-center p-2 rounded">
-            Grooming
-        </span>
-    </a>
+        <a asp-action="ByType" asp-route-serviceType="Salon" class="position-relative">
+            <img src="~/images/services/Groom.png" class="w-100 rounded" alt="Grooming" />
+            <span class="position-absolute top-50 start-50 translate-middle bg-light bg-opacity-75 text-dark fs-4 fw-bold text-center p-2 rounded">
+                Grooming
+            </span>
+        </a>
 
-    <a asp-action="ByType" asp-route-serviceType="Hotel" class="position-relative">
-        <img src="~/images/services/Care.png" class="w-100 rounded" alt="Care and Stay" />
-        <span class="position-absolute top-50 start-50 translate-middle bg-light bg-opacity-75 text-dark fs-4 fw-bold text-center p-2 rounded">
-            Care and Stay
-        </span>
-    </a>
+        <a asp-action="ByType" asp-route-serviceType="Hotel" class="position-relative">
+            <img src="~/images/services/Care.png" class="w-100 rounded" alt="Care and Stay" />
+            <span class="position-absolute top-50 start-50 translate-middle bg-light bg-opacity-75 text-dark fs-4 fw-bold text-center p-2 rounded">
+                Care and Stay
+            </span>
+        </a>
 
-    <a asp-action="ByType" asp-route-serviceType="Misc" class="position-relative">
-        <img src="~/images/services/More.png" class="w-100 rounded" alt="More" />
-        <span class="position-absolute top-50 start-50 translate-middle bg-light bg-opacity-75 text-dark fs-4 fw-bold text-center p-2 rounded">
-            More
-        </span>
-    </a>
-</div>
+        <a asp-action="ByType" asp-route-serviceType="Misc" class="position-relative">
+            <img src="~/images/services/More.png" class="w-100 rounded" alt="More" />
+            <span class="position-absolute top-50 start-50 translate-middle bg-light bg-opacity-75 text-dark fs-4 fw-bold text-center p-2 rounded">
+                More
+            </span>
+        </a>
+    </div>
+}
+else
+{
+    if (Model?.Any() == true)
+    {
+        <h2 class="h4 mb-3">Search Results</h2>
+
+        <div class="list-group">
+            @foreach (var service in Model)
+            {
+                <a asp-action="Details"
+                   asp-route-id="@service.Id"
+                   class="list-group-item list-group-item-action">
+                    @service.ServiceName
+                </a>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="col-12">
+            <div class="bg-white p-3 rounded text-center text-muted">
+                No services found.
+            </div>
+        </div>
+    }
+}

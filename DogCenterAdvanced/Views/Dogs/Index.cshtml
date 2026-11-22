@@ -18,6 +18,31 @@
     </div>
 }
 
+<form asp-controller="Dogs"
+      asp-action="Index"
+      method="get"
+      class="mb-4">
+
+    <div class="input-group">
+        <input type="text"
+               name="searchQuery"
+               class="form-control"
+               placeholder="Search dogs by name, breed or microchip..."
+               value="@ViewData["SearchQuery"]" />
+
+        <button type="submit" class="btn btn-primary ms-2 rounded">
+            Search
+        </button>
+
+        <a asp-controller="Dogs"
+           asp-action="Index"
+           class="btn btn-secondary ms-2 rounded">
+            Reset
+        </a>
+    </div>
+
+</form>
+
 <p>
     @if (User.IsInRole("Admin"))
     {
@@ -79,6 +104,15 @@
                         }
                     </div>
                 </div>
+            </div>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="col-12">
+            <div class="bg-white p-3 rounded text-center text-muted">
+                No dogs found
             </div>
         </div>
     }
