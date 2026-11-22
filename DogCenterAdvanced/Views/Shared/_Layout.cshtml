@@ -40,56 +40,18 @@
                                asp-area=""
                                asp-controller="Home"
                                asp-action="About">About & Contact</a>
-                        </li>
-
-                        @if (User.Identity?.IsAuthenticated == true)
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link text-dark"
-                                   asp-area=""
-                                   asp-controller="Owners"
-                                   asp-action="Index">Owners</a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link text-dark"
-                                   asp-area=""
-                                   asp-controller="Dogs"
-                                   asp-action="Index">Dogs</a>
-                            </li>
-                        }
+                        </li>                        
 
                         
                         @if (User.IsInRole("Admin"))
                         {
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-dark"
-                                   href="#"
-                                   role="button"
-                                   data-bs-toggle="dropdown"
-                                   aria-expanded="false">
-                                    Admin
+                            <li class="nav-item">
+                                <a class="nav-link text-dark"
+                                   asp-area="Admin"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Admin Dashboard
                                 </a>
-
-                                <ul class="dropdown-menu">
-                                    <li>
-                                        <a class="dropdown-item"
-                                           asp-area="Admin"
-                                           asp-controller="Home"
-                                           asp-action="Index">
-                                            Dashboard
-                                        </a>
-                                    </li>
-                                                                        
-                                    <li>
-                                        <a class="dropdown-item"
-                                           asp-area="Admin"
-                                           asp-controller="UserManagement"
-                                           asp-action="Index">
-                                            User Management
-                                        </a>
-                                    </li>
-                                </ul>
                             </li>
                         }
 
