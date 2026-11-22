@@ -1,0 +1,43 @@
+﻿@model DogCenterAdvanced.Models.ViewModels.MyAccountEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Contact Information";
+}
+
+<h1>Edit Contact Information</h1>
+
+<p class="text-muted">
+    Update your details
+</p>
+
+<div class="bg-white p-4 rounded mt-3" style="max-width: 650px;">
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="PhoneNumber" class="form-label"></label>
+            <input asp-for="PhoneNumber" class="form-control" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <p class="text-muted small">
+            Changing your contact email address will not change the email address you use to log in
+        </p>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Cancel
+        </a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

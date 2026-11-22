@@ -1,4 +1,5 @@
 ﻿using DogCenterAdvanced.Services;
+using DogCenterAdvanced.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -35,5 +36,63 @@ public class MyAccountController : Controller
         }
 
         return View(model);
+    }
+
+
+    [HttpGet]
+    public async Task<IActionResult> Edit()
+    {
+        var identityUserId = _userManager.GetUserId(User);
+
+        if (identityUserId == null)
+        {
+            return Unauthorized();
+        }
+
+        var account = await _ownerService.GetMyAccountAsync(identityUserId);
+
+        if (account == null)
+        {
+            return NotFound();
+        }
+
+        var model = new MyAccountEditViewModel
+        {
+            PhoneNumber = account.PhoneNumber,
+            Email = account.Email
+        };
+
+        return View(model);
+    }
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(MyAccountEditViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(model);
+        }
+
+        var identityUserId = _userManager.GetUserId(User);
+
+        if (identityUserId == null)
+        {
+            return Unauthorized();
+        }
+
+        try
+        {
+            await _ownerService.EditMyAccountAsync(identityUserId, model);
+
+            TempData["SuccessMessage"] = "Contact information updated successfully!";
+
+            return RedirectToAction(nameof(Index));
+        }
+        catch (ArgumentException)
+        {
+            return NotFound();
+        }
     }
 }

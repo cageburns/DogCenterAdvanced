@@ -18,4 +18,6 @@ public interface IOwnerService
     Task<OwnerEditViewModel> GetOwnerForEditAsync(int id);
 
     Task EditOwnerAsync(OwnerEditViewModel model);
+
+    Task EditMyAccountAsync(string identityUserId, MyAccountEditViewModel model);
 }

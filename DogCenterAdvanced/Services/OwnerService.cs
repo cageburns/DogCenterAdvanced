@@ -236,4 +236,20 @@ public class OwnerService : IOwnerService
 
         await _context.SaveChangesAsync();
     }
+
+
+    public async Task EditMyAccountAsync(string identityUserId, MyAccountEditViewModel model)
+    {
+        var owner = await _context.Owners.FirstOrDefaultAsync(o => o.IdentityUserId == identityUserId);
+
+        if (owner == null)
+        {
+            throw new ArgumentException("Owner not found.");
+        }
+
+        owner.PhoneNumber = model.PhoneNumber;
+        owner.Email = model.Email;
+
+        await _context.SaveChangesAsync();
+    }
 }
