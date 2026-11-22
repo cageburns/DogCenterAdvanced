@@ -110,6 +110,190 @@ namespace DogCenterAdvanced.Data
                     Notes = "Routine vaccination completed without complications. Recommended supplements for joint health."
                 }
             );
+
+
+
+            string[] firstNames =
+            {
+                "Anna", "Markus", "Sophie", "Daniel", "Laura",
+                "Thomas", "Emma", "Felix", "Julia", "Oliver",
+                "Mia", "Leon", "Clara",
+                "Georgi", "Desislava", "Ivan", "Maria", "Nikolay",
+                "Elena", "Dimitar", "Petya", "Hristo", "Gergana",
+                "Borislav", "Tsvetelina"
+            };
+
+            string[] lastNames =
+            {
+                "Schneider", "Weber", "Hoffmann", "Wagner", "Becker",
+                "Schulz", "Fischer", "Meyer", "Keller", "Braun",
+                "Richter", "Wolf", "Neumann",
+                "Dimitrov", "Ivanova", "Petrov", "Georgieva", "Stoyanov",
+                "Nikolova", "Kolev", "Todorova", "Hristov", "Pavlova",
+                "Vasilev", "Angelova"
+            };
+
+            for (int i = 0; i < firstNames.Length; i++)
+            {
+                string phoneNumber;
+
+                if (i < 13)
+                {
+                    phoneNumber = "+4915100000" + (i + 1).ToString("000");
+                }
+                else
+                {
+                    phoneNumber = "+3598800000" + (i - 12).ToString("00");
+                }
+
+                modelBuilder.Entity<Owner>().HasData(new Owner
+                {
+                    Id = 1001 + i,
+                    FirstName = firstNames[i],
+                    LastName = lastNames[i],
+                    Email = $"{firstNames[i].ToLowerInvariant()}.{lastNames[i].ToLowerInvariant()}@example.com",
+                    PhoneNumber = phoneNumber,
+                    Notes = "Demo customer for testing and demonstration."
+                });
+            }
+
+
+            // Additional demo dogs for pagination testing
+            string[] dogNames =
+            {
+                "Rex", "Luna", "Bella", "Rocky", "Charlie",
+                "Milo", "Nala", "Bruno", "Kira", "Buddy",
+                "Zeus", "Ruby", "Oscar", "Maya", "Leo",
+                "Max", "Daisy", "Cooper", "Shadow", "Teddy",
+                "Nova", "Simba", "Bailey", "Coco", "Finn",
+                "Loki", "Molly", "Archie", "Zara", "Toby"
+            };
+
+            string[] otherBreeds =
+            {
+                "Labrador Retriever",
+                "Golden Retriever",
+                "Border Collie",
+                "Beagle",
+                "Rottweiler"
+            };
+
+            for (int i = 0; i < dogNames.Length; i++)
+            {
+                modelBuilder.Entity<Dog>().HasData(new Dog
+                {
+                    Id = 1001 + i,
+                    Name = dogNames[i],
+                    Breed = i < 15
+                        ? "German Shepherd"
+                        : otherBreeds[(i - 15) % otherBreeds.Length],
+                    Birthday = new DateTime(2021 + (i % 4), 1 + (i % 12), 10),
+                    RegistrationDate = new DateTime(2026, 11, 10),
+                    MicrochipId = "276098100" + (300000 + i).ToString(),
+                    OwnerId = 1001 + (i % firstNames.Length),
+                    IsVip = i % 6 == 0,
+                    Notes = "Demo dog registered at DogCenter."
+                });
+            }
+
+
+            // Additional medical records linked to the new dogs
+            for (int i = 0; i < dogNames.Length; i++)
+            {
+                bool isVaccination = i % 2 == 0;
+
+                modelBuilder.Entity<MedicalRecord>().HasData(
+                    new MedicalRecord
+                    {
+                        Id = 1001 + i,
+                        DogId = 1001 + i,
+                        RecordType = isVaccination
+                            ? "Vaccination"
+                            : "Check-up",
+                        Name = isVaccination
+                            ? "Rabies Vaccination"
+                            : "Annual Health Examination",
+                        Date = new DateTime(2026, 1 + (i % 10), 10),
+                        Brand = isVaccination ? "Rabisin" : null,
+                        NextDueDate = isVaccination
+                            ? new DateTime(2029, 1 + (i % 10), 10)
+                            : new DateTime(2027, 1 + (i % 10), 10),
+                        Notes = isVaccination
+                            ? "Routine vaccination completed without complications."
+                            : "General health examination completed. No significant abnormalities."
+                    }
+                );
+            }
+
+
+            // Additional demo services across all four categories
+            modelBuilder.Entity<Service>().HasData(
+                new Service
+                {
+                    Id = 1001,
+                    ServiceName = "Basic Obedience Training",
+                    ServiceType = "School",
+                    Price = 250m,
+                    Description = "Group training covering basic commands and good manners."
+                },
+                new Service
+                {
+                    Id = 1002,
+                    ServiceName = "Advanced Training",
+                    ServiceType = "School",
+                    Price = 350m,
+                    Description = "Advanced obedience, recall and off-leash training."
+                },
+                new Service
+                {
+                    Id = 1003,
+                    ServiceName = "Bath and Brush",
+                    ServiceType = "Salon",
+                    Price = 45m,
+                    Description = "Professional bathing, drying and coat brushing."
+                },
+                new Service
+                {
+                    Id = 1004,
+                    ServiceName = "Full Grooming",
+                    ServiceType = "Salon",
+                    Price = 80m,
+                    Description = "Complete grooming including bathing, brushing and nail care."
+                },
+                new Service
+                {
+                    Id = 1005,
+                    ServiceName = "Overnight Boarding",
+                    ServiceType = "Hotel",
+                    Price = 45m,
+                    Description = "Comfortable overnight accommodation with supervised care."
+                },
+                new Service
+                {
+                    Id = 1006,
+                    ServiceName = "Weekend Boarding",
+                    ServiceType = "Hotel",
+                    Price = 85m,
+                    Description = "Weekend accommodation with supervised activities and daily exercise."
+                },
+                new Service
+                {
+                    Id = 1007,
+                    ServiceName = "Dog Nutrition Consultation",
+                    ServiceType = "Misc",
+                    Price = 50m,
+                    Description = "Individual consultation about canine nutrition and feeding."
+                },
+                new Service
+                {
+                    Id = 1008,
+                    ServiceName = "Canine First Aid Workshop",
+                    ServiceType = "Misc",
+                    Price = 65m,
+                    Description = "Practical first aid training for dog owners."
+                }
+            );
+
         }
     }
 }

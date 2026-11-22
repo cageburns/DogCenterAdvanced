@@ -75,6 +75,366 @@ namespace DogCenterAdvanced.Data.Migrations
                             Notes = "Friendly, energetic, and enthusiastic about training. Loves treats. Crazy about fetch.",
                             OwnerId = 1,
                             RegistrationDate = new DateTime(2025, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1001,
+                            Birthday = new DateTime(2021, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = true,
+                            MicrochipId = "276098100300000",
+                            Name = "Rex",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1001,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            Birthday = new DateTime(2022, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300001",
+                            Name = "Luna",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1002,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            Birthday = new DateTime(2023, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300002",
+                            Name = "Bella",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1003,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1004,
+                            Birthday = new DateTime(2024, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300003",
+                            Name = "Rocky",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1004,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1005,
+                            Birthday = new DateTime(2021, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300004",
+                            Name = "Charlie",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1005,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1006,
+                            Birthday = new DateTime(2022, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300005",
+                            Name = "Milo",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1006,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1007,
+                            Birthday = new DateTime(2023, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = true,
+                            MicrochipId = "276098100300006",
+                            Name = "Nala",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1007,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1008,
+                            Birthday = new DateTime(2024, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300007",
+                            Name = "Bruno",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1008,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1009,
+                            Birthday = new DateTime(2021, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300008",
+                            Name = "Kira",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1009,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1010,
+                            Birthday = new DateTime(2022, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300009",
+                            Name = "Buddy",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1010,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1011,
+                            Birthday = new DateTime(2023, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300010",
+                            Name = "Zeus",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1011,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1012,
+                            Birthday = new DateTime(2024, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300011",
+                            Name = "Ruby",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1012,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1013,
+                            Birthday = new DateTime(2021, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = true,
+                            MicrochipId = "276098100300012",
+                            Name = "Oscar",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1013,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1014,
+                            Birthday = new DateTime(2022, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300013",
+                            Name = "Maya",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1014,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1015,
+                            Birthday = new DateTime(2023, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "German Shepherd",
+                            IsVip = false,
+                            MicrochipId = "276098100300014",
+                            Name = "Leo",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1015,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1016,
+                            Birthday = new DateTime(2024, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Labrador Retriever",
+                            IsVip = false,
+                            MicrochipId = "276098100300015",
+                            Name = "Max",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1016,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1017,
+                            Birthday = new DateTime(2021, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Golden Retriever",
+                            IsVip = false,
+                            MicrochipId = "276098100300016",
+                            Name = "Daisy",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1017,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1018,
+                            Birthday = new DateTime(2022, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Border Collie",
+                            IsVip = false,
+                            MicrochipId = "276098100300017",
+                            Name = "Cooper",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1018,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1019,
+                            Birthday = new DateTime(2023, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Beagle",
+                            IsVip = true,
+                            MicrochipId = "276098100300018",
+                            Name = "Shadow",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1019,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1020,
+                            Birthday = new DateTime(2024, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Rottweiler",
+                            IsVip = false,
+                            MicrochipId = "276098100300019",
+                            Name = "Teddy",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1020,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1021,
+                            Birthday = new DateTime(2021, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Labrador Retriever",
+                            IsVip = false,
+                            MicrochipId = "276098100300020",
+                            Name = "Nova",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1021,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1022,
+                            Birthday = new DateTime(2022, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Golden Retriever",
+                            IsVip = false,
+                            MicrochipId = "276098100300021",
+                            Name = "Simba",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1022,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1023,
+                            Birthday = new DateTime(2023, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Border Collie",
+                            IsVip = false,
+                            MicrochipId = "276098100300022",
+                            Name = "Bailey",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1023,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1024,
+                            Birthday = new DateTime(2024, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Beagle",
+                            IsVip = false,
+                            MicrochipId = "276098100300023",
+                            Name = "Coco",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1024,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1025,
+                            Birthday = new DateTime(2021, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Rottweiler",
+                            IsVip = true,
+                            MicrochipId = "276098100300024",
+                            Name = "Finn",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1025,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1026,
+                            Birthday = new DateTime(2022, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Labrador Retriever",
+                            IsVip = false,
+                            MicrochipId = "276098100300025",
+                            Name = "Loki",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1001,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1027,
+                            Birthday = new DateTime(2023, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Golden Retriever",
+                            IsVip = false,
+                            MicrochipId = "276098100300026",
+                            Name = "Molly",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1002,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1028,
+                            Birthday = new DateTime(2024, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Border Collie",
+                            IsVip = false,
+                            MicrochipId = "276098100300027",
+                            Name = "Archie",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1003,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1029,
+                            Birthday = new DateTime(2021, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Beagle",
+                            IsVip = false,
+                            MicrochipId = "276098100300028",
+                            Name = "Zara",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1004,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1030,
+                            Birthday = new DateTime(2022, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Breed = "Rottweiler",
+                            IsVip = false,
+                            MicrochipId = "276098100300029",
+                            Name = "Toby",
+                            Notes = "Demo dog registered at DogCenter.",
+                            OwnerId = 1005,
+                            RegistrationDate = new DateTime(2026, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 
@@ -126,6 +486,321 @@ namespace DogCenterAdvanced.Data.Migrations
                             NextDueDate = new DateTime(2028, 5, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications. Recommended supplements for joint health.",
                             RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1001,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1001,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            Date = new DateTime(2026, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1002,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1003,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1004,
+                            Date = new DateTime(2026, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1004,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1005,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1005,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1006,
+                            Date = new DateTime(2026, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1006,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1007,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1007,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1008,
+                            Date = new DateTime(2026, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1008,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1009,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1009,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1010,
+                            Date = new DateTime(2026, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1010,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1011,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1011,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1012,
+                            Date = new DateTime(2026, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1012,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1013,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1013,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1014,
+                            Date = new DateTime(2026, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1014,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1015,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1015,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1016,
+                            Date = new DateTime(2026, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1016,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1017,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1017,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1018,
+                            Date = new DateTime(2026, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1018,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1019,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1019,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1020,
+                            Date = new DateTime(2026, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1020,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1021,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1021,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1022,
+                            Date = new DateTime(2026, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1022,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1023,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1023,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1024,
+                            Date = new DateTime(2026, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1024,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1025,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1025,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1026,
+                            Date = new DateTime(2026, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1026,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1027,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1027,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1028,
+                            Date = new DateTime(2026, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1028,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
+                        },
+                        new
+                        {
+                            Id = 1029,
+                            Brand = "Rabisin",
+                            Date = new DateTime(2026, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1029,
+                            Name = "Rabies Vaccination",
+                            NextDueDate = new DateTime(2029, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "Routine vaccination completed without complications.",
+                            RecordType = "Vaccination"
+                        },
+                        new
+                        {
+                            Id = 1030,
+                            Date = new DateTime(2026, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DogId = 1030,
+                            Name = "Annual Health Examination",
+                            NextDueDate = new DateTime(2027, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Notes = "General health examination completed. No significant abnormalities.",
+                            RecordType = "Check-up"
                         });
                 });
 
@@ -176,6 +851,231 @@ namespace DogCenterAdvanced.Data.Migrations
                             LastName = "Fischer",
                             Notes = "Responsible owner. Actively involved in training and socialization. No outstanding payments.",
                             PhoneNumber = "+4935900000000"
+                        },
+                        new
+                        {
+                            Id = 1001,
+                            Email = "anna.schneider@example.com",
+                            FirstName = "Anna",
+                            LastName = "Schneider",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000001"
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            Email = "markus.weber@example.com",
+                            FirstName = "Markus",
+                            LastName = "Weber",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000002"
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            Email = "sophie.hoffmann@example.com",
+                            FirstName = "Sophie",
+                            LastName = "Hoffmann",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000003"
+                        },
+                        new
+                        {
+                            Id = 1004,
+                            Email = "daniel.wagner@example.com",
+                            FirstName = "Daniel",
+                            LastName = "Wagner",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000004"
+                        },
+                        new
+                        {
+                            Id = 1005,
+                            Email = "laura.becker@example.com",
+                            FirstName = "Laura",
+                            LastName = "Becker",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000005"
+                        },
+                        new
+                        {
+                            Id = 1006,
+                            Email = "thomas.schulz@example.com",
+                            FirstName = "Thomas",
+                            LastName = "Schulz",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000006"
+                        },
+                        new
+                        {
+                            Id = 1007,
+                            Email = "emma.fischer@example.com",
+                            FirstName = "Emma",
+                            LastName = "Fischer",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000007"
+                        },
+                        new
+                        {
+                            Id = 1008,
+                            Email = "felix.meyer@example.com",
+                            FirstName = "Felix",
+                            LastName = "Meyer",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000008"
+                        },
+                        new
+                        {
+                            Id = 1009,
+                            Email = "julia.keller@example.com",
+                            FirstName = "Julia",
+                            LastName = "Keller",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000009"
+                        },
+                        new
+                        {
+                            Id = 1010,
+                            Email = "oliver.braun@example.com",
+                            FirstName = "Oliver",
+                            LastName = "Braun",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000010"
+                        },
+                        new
+                        {
+                            Id = 1011,
+                            Email = "mia.richter@example.com",
+                            FirstName = "Mia",
+                            LastName = "Richter",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000011"
+                        },
+                        new
+                        {
+                            Id = 1012,
+                            Email = "leon.wolf@example.com",
+                            FirstName = "Leon",
+                            LastName = "Wolf",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000012"
+                        },
+                        new
+                        {
+                            Id = 1013,
+                            Email = "clara.neumann@example.com",
+                            FirstName = "Clara",
+                            LastName = "Neumann",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+4915100000013"
+                        },
+                        new
+                        {
+                            Id = 1014,
+                            Email = "georgi.dimitrov@example.com",
+                            FirstName = "Georgi",
+                            LastName = "Dimitrov",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000001"
+                        },
+                        new
+                        {
+                            Id = 1015,
+                            Email = "desislava.ivanova@example.com",
+                            FirstName = "Desislava",
+                            LastName = "Ivanova",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000002"
+                        },
+                        new
+                        {
+                            Id = 1016,
+                            Email = "ivan.petrov@example.com",
+                            FirstName = "Ivan",
+                            LastName = "Petrov",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000003"
+                        },
+                        new
+                        {
+                            Id = 1017,
+                            Email = "maria.georgieva@example.com",
+                            FirstName = "Maria",
+                            LastName = "Georgieva",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000004"
+                        },
+                        new
+                        {
+                            Id = 1018,
+                            Email = "nikolay.stoyanov@example.com",
+                            FirstName = "Nikolay",
+                            LastName = "Stoyanov",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000005"
+                        },
+                        new
+                        {
+                            Id = 1019,
+                            Email = "elena.nikolova@example.com",
+                            FirstName = "Elena",
+                            LastName = "Nikolova",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000006"
+                        },
+                        new
+                        {
+                            Id = 1020,
+                            Email = "dimitar.kolev@example.com",
+                            FirstName = "Dimitar",
+                            LastName = "Kolev",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000007"
+                        },
+                        new
+                        {
+                            Id = 1021,
+                            Email = "petya.todorova@example.com",
+                            FirstName = "Petya",
+                            LastName = "Todorova",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000008"
+                        },
+                        new
+                        {
+                            Id = 1022,
+                            Email = "hristo.hristov@example.com",
+                            FirstName = "Hristo",
+                            LastName = "Hristov",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000009"
+                        },
+                        new
+                        {
+                            Id = 1023,
+                            Email = "gergana.pavlova@example.com",
+                            FirstName = "Gergana",
+                            LastName = "Pavlova",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000010"
+                        },
+                        new
+                        {
+                            Id = 1024,
+                            Email = "borislav.vasilev@example.com",
+                            FirstName = "Borislav",
+                            LastName = "Vasilev",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000011"
+                        },
+                        new
+                        {
+                            Id = 1025,
+                            Email = "tsvetelina.angelova@example.com",
+                            FirstName = "Tsvetelina",
+                            LastName = "Angelova",
+                            Notes = "Demo customer for testing and demonstration.",
+                            PhoneNumber = "+359880000012"
                         });
                 });
 
@@ -238,6 +1138,70 @@ namespace DogCenterAdvanced.Data.Migrations
                             Description = "Monthly subscription including unlimited daycare and overnight stays, plus a 5% discount on all other services.",
                             Price = 600m,
                             ServiceName = "VIP Subscription",
+                            ServiceType = "Misc"
+                        },
+                        new
+                        {
+                            Id = 1001,
+                            Description = "Group training covering basic commands and good manners.",
+                            Price = 250m,
+                            ServiceName = "Basic Obedience Training",
+                            ServiceType = "School"
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            Description = "Advanced obedience, recall and off-leash training.",
+                            Price = 350m,
+                            ServiceName = "Advanced Training",
+                            ServiceType = "School"
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            Description = "Professional bathing, drying and coat brushing.",
+                            Price = 45m,
+                            ServiceName = "Bath and Brush",
+                            ServiceType = "Salon"
+                        },
+                        new
+                        {
+                            Id = 1004,
+                            Description = "Complete grooming including bathing, brushing and nail care.",
+                            Price = 80m,
+                            ServiceName = "Full Grooming",
+                            ServiceType = "Salon"
+                        },
+                        new
+                        {
+                            Id = 1005,
+                            Description = "Comfortable overnight accommodation with supervised care.",
+                            Price = 45m,
+                            ServiceName = "Overnight Boarding",
+                            ServiceType = "Hotel"
+                        },
+                        new
+                        {
+                            Id = 1006,
+                            Description = "Weekend accommodation with supervised activities and daily exercise.",
+                            Price = 85m,
+                            ServiceName = "Weekend Boarding",
+                            ServiceType = "Hotel"
+                        },
+                        new
+                        {
+                            Id = 1007,
+                            Description = "Individual consultation about canine nutrition and feeding.",
+                            Price = 50m,
+                            ServiceName = "Dog Nutrition Consultation",
+                            ServiceType = "Misc"
+                        },
+                        new
+                        {
+                            Id = 1008,
+                            Description = "Practical first aid training for dog owners.",
+                            Price = 65m,
+                            ServiceName = "Canine First Aid Workshop",
                             ServiceType = "Misc"
                         });
                 });
