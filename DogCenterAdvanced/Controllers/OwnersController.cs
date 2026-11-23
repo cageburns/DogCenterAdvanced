@@ -15,14 +15,35 @@ public class OwnersController : Controller
         _ownerService = ownerService;
     }
 
-    public async Task<IActionResult> Index(string? searchQuery)
+
+    public async Task<IActionResult> Index(string? searchQuery, int pageNumber = 1)
     {
-        var owners = await _ownerService.GetAllOwnersAsync(searchQuery);
+        const int pageSize = 5;
 
-        ViewData["SearchQuery"] = searchQuery;
+        int totalOwners = await _ownerService.GetOwnersCountAsync(searchQuery);
 
-        return View(owners);
+        int totalPages = (int)Math.Ceiling(totalOwners / (double)pageSize);
+
+        if (pageNumber < 1 || pageNumber > Math.Max(1, totalPages))
+        {
+            pageNumber = 1;
+        }
+
+        var owners = await _ownerService.GetAllOwnersAsync(searchQuery, pageNumber, pageSize);
+
+        var model = new OwnersAllIndexViewModel
+        {
+            Owners = owners,
+            SearchQuery = searchQuery,
+            PageNumber = pageNumber,
+            TotalPages = totalPages
+        };
+
+        model.StartPageIndex = Math.Max(1, Math.Min(pageNumber - model.ShowingPages / 2, totalPages - model.ShowingPages + 1));
+
+        return View(model);
     }
+
 
     public async Task<IActionResult> Details(int id)
     {
@@ -37,106 +58,4 @@ public class OwnersController : Controller
             return NotFound();
         }
     }
-
-
-    //[Authorize(Roles = "Admin")]
-    //[HttpGet]
-    //public async Task<IActionResult> Create()
-    //{
-    //    var model = await _ownerService.GetOwnerCreateViewModelAsync();
-
-    //    return View(model);
-    //}
-
-
-    //[Authorize(Roles = "Admin")]
-    //[HttpPost]
-    //[ValidateAntiForgeryToken]
-    //public async Task<IActionResult> Create(OwnerCreateViewModel model)
-    //{
-    //    if (!ModelState.IsValid)
-    //    {
-    //        var createModel = await _ownerService.GetOwnerCreateViewModelAsync();
-    //        model.AvailableUsers = createModel.AvailableUsers;
-
-    //        return View(model);
-    //    }
-
-    //    try
-    //    {
-    //        await _ownerService.CreateOwnerAsync(model);
-    //    }
-    //    catch (InvalidOperationException ex)
-    //    {
-    //        ModelState.AddModelError(nameof(model.IdentityUserId), ex.Message);
-
-    //        var createModel = await _ownerService.GetOwnerCreateViewModelAsync();
-    //        model.AvailableUsers = createModel.AvailableUsers;
-
-    //        return View(model);
-    //    }
-
-    //    TempData["SuccessMessage"] = "Person recordcreated successfully!";
-
-    //    return RedirectToAction(nameof(Index));
-    //}
-
-
-    //[Authorize(Roles = "Admin")]
-    //[HttpGet]
-    //public async Task<IActionResult> Edit(int id)
-    //{
-    //    try
-    //    {
-    //        var owner = await _ownerService.GetOwnerForEditAsync(id);
-
-    //        return View(owner);
-    //    }
-    //    catch (ArgumentException)
-    //    {
-    //        return NotFound();
-    //    }
-    //}
-
-
-    //[Authorize(Roles = "Admin")]
-    //[HttpPost]
-    //[ValidateAntiForgeryToken]
-    //public async Task<IActionResult> Edit(int id, OwnerEditViewModel model)
-    //{
-    //    if (id != model.Id)
-    //    {
-    //        return BadRequest();
-    //    }
-
-    //    if (!ModelState.IsValid)
-    //    {
-    //        var editModel = await _ownerService.GetOwnerForEditAsync(id);
-    //        model.AvailableUsers = editModel.AvailableUsers;
-
-    //        return View(model);
-    //    }
-
-    //    try
-    //    {
-    //        await _ownerService.EditOwnerAsync(model);
-
-    //        TempData["SuccessMessage"] = "Person record updated successfully!";
-
-    //        return RedirectToAction(nameof(Index));
-    //    }
-    //    catch (InvalidOperationException ex)
-    //    {
-    //        ModelState.AddModelError(nameof(model.IdentityUserId), ex.Message);
-
-    //        var editModel = await _ownerService.GetOwnerForEditAsync(id);
-    //        model.AvailableUsers = editModel.AvailableUsers;
-
-    //        return View(model);
-    //    }
-    //    catch (ArgumentException)
-    //    {
-    //        return NotFound();
-    //    }
-    //}
 }

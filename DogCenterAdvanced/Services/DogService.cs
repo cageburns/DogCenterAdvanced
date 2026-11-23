@@ -15,7 +15,7 @@ public class DogService : IDogService
         _context = context;
     }
 
-    public async Task<IEnumerable<DogListViewModel>> GetAllDogsAsync(string? searchQuery = null)
+    public async Task<IEnumerable<DogListViewModel>> GetAllDogsAsync(string? searchQuery, int pageNumber, int pageSize)
     {
         var query = _context.Dogs.AsNoTracking().AsQueryable();
 
@@ -31,8 +31,11 @@ public class DogService : IDogService
 
         return await query
             .OrderBy(d => d.Name)
+            .ThenBy(d => d.Id)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
             .Select(d => new DogListViewModel
-            {
+{
                 Id = d.Id,
                 Name = d.Name,
                 Breed = d.Breed,
@@ -41,6 +44,25 @@ public class DogService : IDogService
                 IsVip = d.IsVip
             })
             .ToListAsync();
+    }
+
+
+
+    public async Task<int> GetDogsCountAsync(string? searchQuery = null)
+    {
+        var query = _context.Dogs.AsNoTracking().AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(searchQuery))
+        {
+            searchQuery = searchQuery.Trim();
+
+            query = query.Where(d =>
+                d.Name.Contains(searchQuery) ||
+                d.Breed.Contains(searchQuery) ||
+                (d.MicrochipId != null && d.MicrochipId.Contains(searchQuery)));
+        }
+
+        return await query.CountAsync();
     }
 
 

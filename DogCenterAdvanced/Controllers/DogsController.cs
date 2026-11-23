@@ -1,4 +1,5 @@
 ﻿using DogCenterAdvanced.Services;
+using DogCenterAdvanced.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Identity;
@@ -22,13 +23,38 @@ public class DogsController : Controller
 
 
     [Authorize(Roles = "Admin,Doctor")]
-    public async Task<IActionResult> Index(string? searchQuery)
+    public async Task<IActionResult> Index(string? searchQuery, int pageNumber = 1)
     {
-        var dogs = await _dogService.GetAllDogsAsync(searchQuery);
+        const int pageSize = 6;
 
-        ViewData["SearchQuery"] = searchQuery;
+        int totalDogs = await _dogService.GetDogsCountAsync(searchQuery);
 
-        return View(dogs);
+        int totalPages = (int)Math.Ceiling(totalDogs / (double)pageSize);
+
+        if (pageNumber < 1 || pageNumber > Math.Max(1, totalPages))
+        {
+            pageNumber = 1;
+        }
+
+        var dogs = await _dogService.GetAllDogsAsync(searchQuery, pageNumber, pageSize);
+
+        var model = new DogsAllIndexViewModel
+        {
+            Dogs = dogs,
+            SearchQuery = searchQuery,
+            PageNumber = pageNumber,
+            TotalPages = totalPages
+        };
+
+        model.StartPageIndex = Math.Max(
+            1,
+            Math.Min(
+                pageNumber - model.ShowingPages / 2,
+                totalPages - model.ShowingPages + 1
+            )
+        );
+
+        return View(model);
     }
 
 

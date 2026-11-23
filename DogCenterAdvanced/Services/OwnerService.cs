@@ -19,7 +19,7 @@ public class OwnerService : IOwnerService
         _userManager = userManager;
     }
 
-    public async Task<IEnumerable<OwnerListViewModel>> GetAllOwnersAsync(string? searchQuery = null)
+    public async Task<IEnumerable<OwnerListViewModel>> GetAllOwnersAsync(string? searchQuery, int pageNumber, int pageSize)
     {
         var query = _context.Owners.AsNoTracking().AsQueryable();
 
@@ -38,8 +38,11 @@ public class OwnerService : IOwnerService
         return await query
             .OrderBy(o => o.FirstName)
             .ThenBy(o => o.LastName)
+            .ThenBy(o => o.Id)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
             .Select(o => new OwnerListViewModel
-            {
+{
                 Id = o.Id,
                 FirstName = o.FirstName,
                 LastName = o.LastName,
@@ -48,6 +51,23 @@ public class OwnerService : IOwnerService
             })
             .ToListAsync();
     }
+
+
+    public async Task<int> GetOwnersCountAsync(string? searchQuery = null)
+    {
+        var query = _context.Owners.AsNoTracking().AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(searchQuery))
+        {
+            searchQuery = searchQuery.Trim();
+
+            query = query.Where(o =>o.FirstName.Contains(searchQuery) || o.LastName.Contains(searchQuery) ||
+                (o.FirstName + " " + o.LastName).Contains(searchQuery) || o.Email.Contains(searchQuery) || o.PhoneNumber.Contains(searchQuery));
+        }
+
+        return await query.CountAsync();
+    }
+
 
 
     public async Task<OwnerDetailsViewModel> GetOwnerDetailsByIdAsync(int id)

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<DogCenterAdvanced.Models.ViewModels.DogListViewModel>
+﻿@model DogCenterAdvanced.Models.ViewModels.DogsAllIndexViewModel
 
 @{
     ViewData["Title"] = "Dogs";
@@ -28,7 +28,7 @@
                name="searchQuery"
                class="form-control"
                placeholder="Search dogs by name, breed or microchip..."
-               value="@ViewData["SearchQuery"]" />
+               value="@Model.SearchQuery" />
 
         <button type="submit" class="btn btn-primary ms-2 rounded">
             Search
@@ -60,7 +60,7 @@
 
 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
 
-    @foreach (var dog in Model)
+    @foreach (var dog in Model.Dogs)
     {
         <div class="col">
             <div class="card h-100">
@@ -108,7 +108,7 @@
         </div>
     }
 
-    @if (!Model.Any())
+    @if (!Model.Dogs.Any())
     {
         <div class="col-12">
             <div class="bg-white p-3 rounded text-center text-muted">
@@ -117,3 +117,46 @@
         </div>
     }
 </div>
+
+
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="Dogs pagination" class="mt-4">
+        <ul class="pagination justify-content-center">
+
+            <li class="page-item @(Model.PageNumber == 1 ? "disabled" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-pageNumber="@(Model.PageNumber - 1)"
+                   asp-route-searchQuery="@Model.SearchQuery">
+                    Previous
+                </a>
+            </li>
+                        
+            @for (int i = Model.StartPageIndex;
+                      i <= Math.Min(Model.StartPageIndex + Model.ShowingPages - 1, Model.TotalPages);
+                      i++)
+            {
+                <li class="page-item @(Model.PageNumber == i ? "active" : "")">
+                    <a class="page-link"
+                       asp-action="Index"
+                       asp-route-pageNumber="@i"
+                       asp-route-searchQuery="@Model.SearchQuery">
+                        @i
+                    </a>
+                </li>
+            }
+
+            <li class="page-item @(Model.PageNumber == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link"
+                   asp-action="Index"
+                   asp-route-pageNumber="@(Model.PageNumber + 1)"
+                   asp-route-searchQuery="@Model.SearchQuery">
+                    Next
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+}
+
