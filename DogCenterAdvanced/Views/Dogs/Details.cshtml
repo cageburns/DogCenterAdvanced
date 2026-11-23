@@ -144,7 +144,8 @@
 
 @if (Model.MedicalRecords.Any())
 {
-    <ul class="list-group">
+    <ul class="list-group"
+        style="max-height: 210px; overflow-y: auto;">
         @foreach (var record in Model.MedicalRecords)
         {
             <li class="list-group-item">
