@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Bad Request";
+}
+
+<div class="text-center mt-5">
+
+    <h1 class="display-1 fw-bold">400</h1>
+
+    <h2>That was confusing!</h2>
+
+    <img src="~/images/errors/400.png"
+         asp-append-version="true"
+         class="img-fluid my-4"
+         style="max-width: 420px;" />
+
+    <div class="bg-white p-4 rounded mx-auto"
+         style="max-width: 650px;">
+
+        <p class="text-dark">
+            Something about that request doesn't look quite right. Even our cleverest pups couldn't figure it out.
+        </p>
+
+        <p class="text-dark mb-0">
+            Let's head back and try a different approach!
+        </p>
+
+    </div>
+
+    <a asp-area=""
+       asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary mt-3">
+        Go back Home
+    </a>
+
+</div>

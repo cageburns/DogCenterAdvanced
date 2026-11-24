@@ -1,0 +1,38 @@
+﻿@model DogCenterAdvanced.Models.ErrorViewModel
+
+@{
+    ViewData["Title"] = "Internal Server Error";
+}
+
+<div class="text-center mt-5">
+
+    <h1 class="display-1 fw-bold">500</h1>
+
+    <h2>We got a bit tangled up!</h2>
+
+    <img src="~/images/errors/500.png"
+         asp-append-version="true"
+         class="img-fluid my-4"
+         style="max-width: 420px;" />
+
+    <div class="bg-white p-4 rounded mx-auto"
+         style="max-width: 650px;">
+
+        <p class="text-dark">
+            Something unexpected happened behind the scenes. Our team already caught the scent!
+        </p>
+
+        <p class="text-dark mb-0">
+            Please try again in a little while.
+        </p>
+
+    </div>
+
+    <a asp-area=""
+       asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary mt-3">
+        Go back Home
+    </a>
+
+</div>

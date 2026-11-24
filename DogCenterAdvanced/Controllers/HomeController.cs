@@ -19,7 +19,31 @@ namespace DogCenterAdvanced.Controllers
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+            Response.StatusCode = 500;
+
+            return View("500", new ErrorViewModel
+            {
+                RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier
+            });
         }
+
+
+        public IActionResult HttpError(int statusCode)
+        {
+            if (statusCode == 400 || statusCode == 403 || statusCode == 404)
+            {
+                Response.StatusCode = statusCode;
+                return View(statusCode.ToString());
+            }
+
+            return StatusCode(statusCode);
+        }
+
+
+        public IActionResult AccessDenied()
+        {
+            return HttpError(403);
+        }
+
     }
 }

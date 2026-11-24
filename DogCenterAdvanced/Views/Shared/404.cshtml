@@ -1,0 +1,35 @@
+﻿@{
+    ViewData["Title"] = "Page Not Found";
+}
+
+<div class="text-center mt-5">
+
+    <h1 class="display-1 fw-bold">404</h1>
+
+    <h2>This page went off-leash!</h2>
+
+    <img src="~/images/errors/404.png"
+         asp-append-version="true"
+         class="img-fluid my-4"
+         style="max-width: 420px;" />
+
+    <div class="bg-white p-4 rounded mx-auto" style="max-width: 650px;">
+
+        <p class="text-dark">
+            We've sent our best sniffers to find it, but this page seems to have wandered off.
+        </p>
+
+        <p class="text-dark mb-0">
+            Let's get you back to familiar territory!
+        </p>
+
+    </div>
+
+    <a asp-area=""
+       asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary mt-3">
+        Go back Home
+    </a>
+
+</div>
