@@ -26,6 +26,8 @@ namespace DogCenterAdvanced
             builder.Services.ConfigureApplicationCookie(options =>
             {
                 options.AccessDeniedPath = "/Home/AccessDenied";
+                options.ExpireTimeSpan = TimeSpan.FromHours(2);
+                options.SlidingExpiration = true;
             });
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IOwnerService, OwnerService>();
