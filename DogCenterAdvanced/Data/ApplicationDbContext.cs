@@ -20,6 +20,9 @@ namespace DogCenterAdvanced.Data
                 .WithMany(o => o.Dogs)
                 .HasForeignKey(d => d.OwnerId);
 
+            modelBuilder.Entity<Dog>()
+                .ToTable(t => t.HasCheckConstraint("CK_Dogs_Birthday", "CONVERT(date, [Birthday]) > '0001-01-01' AND " + "CONVERT(date, [Birthday]) <= CONVERT(date, GETDATE())"));
+
             modelBuilder.Entity<Owner>()
                 .HasOne(o => o.IdentityUser)
                 .WithOne()
@@ -33,7 +36,10 @@ namespace DogCenterAdvanced.Data
 
             modelBuilder.Entity<Service>()
                 .Property(s => s.Price)
-                .HasPrecision(5, 2);
+                .HasPrecision(7, 2);
+
+            modelBuilder.Entity<Service>()
+                .ToTable(t => t.HasCheckConstraint("CK_Services_Price_Minimum", "[Price] >= 0.01"));
 
             modelBuilder.Entity<Service>().HasData(
                 new Service

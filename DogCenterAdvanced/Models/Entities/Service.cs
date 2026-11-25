@@ -1,14 +1,24 @@
-﻿namespace DogCenterAdvanced.Models.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+using DogCenterAdvanced.Common;
+
+namespace DogCenterAdvanced.Models.Entities;
 
 public class Service
 {
     public int Id { get; set; }
 
+    [Required]
+    [MaxLength(ValidationConstants.StandardTextMaxLength)]
     public string ServiceName { get; set; } = null!;
 
+    [Required]
+    [MaxLength(ValidationConstants.ShortTextMaxLength)]
     public string ServiceType { get; set; } = null!;
 
+    [Range(typeof(decimal), ValidationConstants.MinimumServicePrice, ValidationConstants.MaximumServicePrice)]
     public decimal Price { get; set; }
 
+    [Required]
+    [MaxLength(ValidationConstants.LongTextMaxLength)]
     public string Description { get; set; } = null!;
 }

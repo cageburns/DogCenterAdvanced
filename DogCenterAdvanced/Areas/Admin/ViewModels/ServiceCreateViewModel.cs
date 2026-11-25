@@ -1,19 +1,23 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using DogCenterAdvanced.Common;
+using System.ComponentModel.DataAnnotations;
 
 namespace DogCenterAdvanced.Areas.Admin.ViewModels
 {
     public class ServiceCreateViewModel
     {
         [Required]
+        [StringLength(ValidationConstants.StandardTextMaxLength)]
         public string ServiceName { get; set; } = null!;
 
         [Required]
+        [StringLength(ValidationConstants.ShortTextMaxLength)]
         public string ServiceType { get; set; } = null!;
 
-        [Range(0.01, 999.99)]
+        [Range(typeof(decimal), ValidationConstants.MinimumServicePrice, ValidationConstants.MaximumServicePrice)]
         public decimal Price { get; set; }
 
         [Required]
+        [StringLength(ValidationConstants.LongTextMaxLength)]
         public string Description { get; set; } = null!;
     }
 }

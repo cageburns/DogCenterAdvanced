@@ -1,26 +1,27 @@
 ﻿using DogCenterAdvanced.Models.ViewModels;
+using DogCenterAdvanced.Common;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
-namespace DogCenterAdvanced.Areas.Admin.ViewModels;
 
+namespace DogCenterAdvanced.Areas.Admin.ViewModels;
 
 public class DogCreateViewModel
 {
     [Required]
-    [StringLength(30)]
+    [StringLength(ValidationConstants.ShortTextMaxLength)]
     public string Name { get; set; } = null!;
 
     [Required]
-    [StringLength(30)]
+    [StringLength(ValidationConstants.ShortTextMaxLength)]
     public string Breed { get; set; } = null!;
 
     [Required]
+    [NotFutureDate]
     [DataType(DataType.Date)]
     public DateTime Birthday { get; set; }
 
     [Required]
-    [RegularExpression(@"^[0-9]{15}$",
-    ErrorMessage = "Microchip ID must contain exactly 15 digits.")]
+    [RegularExpression(ValidationConstants.MicrochipIdPattern, ErrorMessage = "Microchip ID must contain exactly 15 digits.")]
     public string MicrochipId { get; set; } = null!;
 
     [Range(1, int.MaxValue)]
@@ -31,6 +32,6 @@ public class DogCreateViewModel
 
     public bool IsVip { get; set; }
 
-    [StringLength(1000)]
+    [StringLength(ValidationConstants.LongTextMaxLength)]
     public string? Notes { get; set; }
 }

@@ -1,15 +1,22 @@
-﻿namespace DogCenterAdvanced.Models.Entities;
+﻿using System.ComponentModel.DataAnnotations;
+using DogCenterAdvanced.Common;
+
+namespace DogCenterAdvanced.Models.Entities;
 
 public class Dog
 {
     public int Id { get; set; }
 
+    [StringLength(ValidationConstants.ShortTextMaxLength)]
     public string Name { get; set; } = null!;
 
+    [StringLength(ValidationConstants.ShortTextMaxLength)]  
     public string Breed { get; set; } = null!;
 
     public DateTime Birthday { get; set; }
 
+    [Required]
+    [MaxLength(15)]
     public string MicrochipId { get; set; } = null!;
 
     public int OwnerId { get; set; }
@@ -18,6 +25,7 @@ public class Dog
 
     public bool IsVip { get; set; }
 
+    [StringLength(ValidationConstants.LongTextMaxLength)]
     public string? Notes { get; set; }
 
     public Owner Owner { get; set; } = null!;
