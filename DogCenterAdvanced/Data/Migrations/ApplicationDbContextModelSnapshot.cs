@@ -445,6 +445,27 @@ namespace DogCenterAdvanced.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DogCenterAdvanced.Models.Entities.DogSchedule", b =>
+                {
+                    b.Property<int>("DogId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("ScheduleId")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("HasAttended")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("DogId", "ScheduleId");
+
+                    b.HasIndex("ScheduleId");
+
+                    b.ToTable("DogSchedules");
+                });
+
             modelBuilder.Entity("DogCenterAdvanced.Models.Entities.MedicalRecord", b =>
                 {
                     b.Property<int>("Id")
@@ -1095,6 +1116,42 @@ namespace DogCenterAdvanced.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("DogCenterAdvanced.Models.Entities.Schedule", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Capacity")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("EndsAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int>("ServiceId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("StartsAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServiceId");
+
+                    b.ToTable("Schedules");
+                });
+
             modelBuilder.Entity("DogCenterAdvanced.Models.Entities.Service", b =>
                 {
                     b.Property<int>("Id")
@@ -1103,10 +1160,16 @@ namespace DogCenterAdvanced.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("Capacity")
+                        .HasColumnType("int");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int?>("DurationMinutes")
+                        .HasColumnType("int");
 
                     b.Property<decimal>("Price")
                         .HasPrecision(7, 2)
@@ -1165,7 +1228,9 @@ namespace DogCenterAdvanced.Data.Migrations
                         new
                         {
                             Id = 1001,
+                            Capacity = 10,
                             Description = "Group training covering basic commands and good manners.",
+                            DurationMinutes = 60,
                             Price = 250m,
                             ServiceName = "Basic Obedience Training",
                             ServiceType = "School"
@@ -1173,7 +1238,9 @@ namespace DogCenterAdvanced.Data.Migrations
                         new
                         {
                             Id = 1002,
+                            Capacity = 8,
                             Description = "Advanced obedience, recall and off-leash training.",
+                            DurationMinutes = 90,
                             Price = 350m,
                             ServiceName = "Advanced Training",
                             ServiceType = "School"
@@ -1181,7 +1248,9 @@ namespace DogCenterAdvanced.Data.Migrations
                         new
                         {
                             Id = 1003,
+                            Capacity = 1,
                             Description = "Professional bathing, drying and coat brushing.",
+                            DurationMinutes = 120,
                             Price = 45m,
                             ServiceName = "Bath and Brush",
                             ServiceType = "Salon"
@@ -1189,7 +1258,9 @@ namespace DogCenterAdvanced.Data.Migrations
                         new
                         {
                             Id = 1004,
+                            Capacity = 1,
                             Description = "Complete grooming including bathing, brushing and nail care.",
+                            DurationMinutes = 180,
                             Price = 80m,
                             ServiceName = "Full Grooming",
                             ServiceType = "Salon"
@@ -1197,7 +1268,9 @@ namespace DogCenterAdvanced.Data.Migrations
                         new
                         {
                             Id = 1005,
+                            Capacity = 10,
                             Description = "Comfortable overnight accommodation with supervised care.",
+                            DurationMinutes = 720,
                             Price = 45m,
                             ServiceName = "Overnight Boarding",
                             ServiceType = "Hotel"
@@ -1205,15 +1278,19 @@ namespace DogCenterAdvanced.Data.Migrations
                         new
                         {
                             Id = 1006,
-                            Description = "Weekend accommodation with supervised activities and daily exercise.",
-                            Price = 85m,
-                            ServiceName = "Weekend Boarding",
+                            Capacity = 10,
+                            Description = "A day of supervised care, playtime, exercise, and socialization in a safe and welcoming environment.",
+                            DurationMinutes = 720,
+                            Price = 35m,
+                            ServiceName = "Daycare",
                             ServiceType = "Hotel"
                         },
                         new
                         {
                             Id = 1007,
+                            Capacity = 1,
                             Description = "Individual consultation about canine nutrition and feeding.",
+                            DurationMinutes = 60,
                             Price = 50m,
                             ServiceName = "Dog Nutrition Consultation",
                             ServiceType = "Misc"
@@ -1221,7 +1298,9 @@ namespace DogCenterAdvanced.Data.Migrations
                         new
                         {
                             Id = 1008,
+                            Capacity = 12,
                             Description = "Practical first aid training for dog owners.",
+                            DurationMinutes = 480,
                             Price = 65m,
                             ServiceName = "Canine First Aid Workshop",
                             ServiceType = "Misc"
@@ -1441,6 +1520,25 @@ namespace DogCenterAdvanced.Data.Migrations
                     b.Navigation("Owner");
                 });
 
+            modelBuilder.Entity("DogCenterAdvanced.Models.Entities.DogSchedule", b =>
+                {
+                    b.HasOne("DogCenterAdvanced.Models.Entities.Dog", "Dog")
+                        .WithMany("DogSchedules")
+                        .HasForeignKey("DogId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DogCenterAdvanced.Models.Entities.Schedule", "Schedule")
+                        .WithMany("DogSchedules")
+                        .HasForeignKey("ScheduleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Dog");
+
+                    b.Navigation("Schedule");
+                });
+
             modelBuilder.Entity("DogCenterAdvanced.Models.Entities.MedicalRecord", b =>
                 {
                     b.HasOne("DogCenterAdvanced.Models.Entities.Dog", "Dog")
@@ -1460,6 +1558,17 @@ namespace DogCenterAdvanced.Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.Navigation("IdentityUser");
+                });
+
+            modelBuilder.Entity("DogCenterAdvanced.Models.Entities.Schedule", b =>
+                {
+                    b.HasOne("DogCenterAdvanced.Models.Entities.Service", "Service")
+                        .WithMany("Schedules")
+                        .HasForeignKey("ServiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Service");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -1515,12 +1624,24 @@ namespace DogCenterAdvanced.Data.Migrations
 
             modelBuilder.Entity("DogCenterAdvanced.Models.Entities.Dog", b =>
                 {
+                    b.Navigation("DogSchedules");
+
                     b.Navigation("MedicalRecords");
                 });
 
             modelBuilder.Entity("DogCenterAdvanced.Models.Entities.Owner", b =>
                 {
                     b.Navigation("Dogs");
+                });
+
+            modelBuilder.Entity("DogCenterAdvanced.Models.Entities.Schedule", b =>
+                {
+                    b.Navigation("DogSchedules");
+                });
+
+            modelBuilder.Entity("DogCenterAdvanced.Models.Entities.Service", b =>
+                {
+                    b.Navigation("Schedules");
                 });
 #pragma warning restore 612, 618
         }

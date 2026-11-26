@@ -10,6 +10,8 @@ namespace DogCenterAdvanced.Data
         public DbSet<Dog> Dogs { get; set; } = null!;
         public DbSet<MedicalRecord> MedicalRecords { get; set; } = null!;
         public DbSet<Service> Services { get; set; } = null!;
+        public DbSet<Schedule> Schedules => Set<Schedule>();
+        public DbSet<DogSchedule> DogSchedules => Set<DogSchedule>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -40,6 +42,24 @@ namespace DogCenterAdvanced.Data
 
             modelBuilder.Entity<Service>()
                 .ToTable(t => t.HasCheckConstraint("CK_Services_Price_Minimum", "[Price] >= 0.01"));
+
+            modelBuilder.Entity<DogSchedule>()
+                .HasKey(ds => new { ds.DogId, ds.ScheduleId });
+
+            modelBuilder.Entity<Schedule>()
+                .HasOne(s => s.Service)
+                .WithMany(s => s.Schedules)
+                .HasForeignKey(s => s.ServiceId);
+
+            modelBuilder.Entity<DogSchedule>()
+                .HasOne(ds => ds.Dog)
+                .WithMany(d => d.DogSchedules)
+                .HasForeignKey(ds => ds.DogId);
+
+            modelBuilder.Entity<DogSchedule>()
+                .HasOne(ds => ds.Schedule)
+                .WithMany(s => s.DogSchedules)
+                .HasForeignKey(ds => ds.ScheduleId);
 
             modelBuilder.Entity<Service>().HasData(
                 new Service
@@ -240,7 +260,9 @@ namespace DogCenterAdvanced.Data
                     ServiceName = "Basic Obedience Training",
                     ServiceType = "School",
                     Price = 250m,
-                    Description = "Group training covering basic commands and good manners."
+                    Description = "Group training covering basic commands and good manners.",
+                    DurationMinutes = 60,
+                    Capacity = 10
                 },
                 new Service
                 {
@@ -248,7 +270,9 @@ namespace DogCenterAdvanced.Data
                     ServiceName = "Advanced Training",
                     ServiceType = "School",
                     Price = 350m,
-                    Description = "Advanced obedience, recall and off-leash training."
+                    Description = "Advanced obedience, recall and off-leash training.",
+                    DurationMinutes = 90,
+                    Capacity = 8
                 },
                 new Service
                 {
@@ -256,7 +280,9 @@ namespace DogCenterAdvanced.Data
                     ServiceName = "Bath and Brush",
                     ServiceType = "Salon",
                     Price = 45m,
-                    Description = "Professional bathing, drying and coat brushing."
+                    Description = "Professional bathing, drying and coat brushing.",
+                    DurationMinutes = 120,
+                    Capacity = 1
                 },
                 new Service
                 {
@@ -264,7 +290,9 @@ namespace DogCenterAdvanced.Data
                     ServiceName = "Full Grooming",
                     ServiceType = "Salon",
                     Price = 80m,
-                    Description = "Complete grooming including bathing, brushing and nail care."
+                    Description = "Complete grooming including bathing, brushing and nail care.",
+                    DurationMinutes = 180,
+                    Capacity = 1
                 },
                 new Service
                 {
@@ -272,15 +300,19 @@ namespace DogCenterAdvanced.Data
                     ServiceName = "Overnight Boarding",
                     ServiceType = "Hotel",
                     Price = 45m,
-                    Description = "Comfortable overnight accommodation with supervised care."
+                    Description = "Comfortable overnight accommodation with supervised care.",
+                    DurationMinutes = 720,
+                    Capacity = 10
                 },
                 new Service
                 {
                     Id = 1006,
-                    ServiceName = "Weekend Boarding",
+                    ServiceName = "Daycare",
                     ServiceType = "Hotel",
-                    Price = 85m,
-                    Description = "Weekend accommodation with supervised activities and daily exercise."
+                    Price = 35m,
+                    Description = "A day of supervised care, playtime, exercise, and socialization in a safe and welcoming environment.",
+                    DurationMinutes = 720,
+                    Capacity = 10
                 },
                 new Service
                 {
@@ -288,7 +320,9 @@ namespace DogCenterAdvanced.Data
                     ServiceName = "Dog Nutrition Consultation",
                     ServiceType = "Misc",
                     Price = 50m,
-                    Description = "Individual consultation about canine nutrition and feeding."
+                    Description = "Individual consultation about canine nutrition and feeding.",
+                    DurationMinutes = 60,
+                    Capacity = 1
                 },
                 new Service
                 {
@@ -296,7 +330,9 @@ namespace DogCenterAdvanced.Data
                     ServiceName = "Canine First Aid Workshop",
                     ServiceType = "Misc",
                     Price = 65m,
-                    Description = "Practical first aid training for dog owners."
+                    Description = "Practical first aid training for dog owners.",
+                    DurationMinutes = 480,
+                    Capacity = 12
                 }
             );
 
