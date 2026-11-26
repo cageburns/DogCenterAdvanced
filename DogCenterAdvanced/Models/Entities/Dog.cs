@@ -31,4 +31,6 @@ public class Dog
     public Owner Owner { get; set; } = null!;
 
     public ICollection<MedicalRecord> MedicalRecords { get; set; } = new List<MedicalRecord>();
+
+    public ICollection<DogSchedule> DogSchedules { get; set; } = new List<DogSchedule>();
 }

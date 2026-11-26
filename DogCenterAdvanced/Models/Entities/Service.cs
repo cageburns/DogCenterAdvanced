@@ -18,7 +18,15 @@ public class Service
     [Range(typeof(decimal), ValidationConstants.MinimumServicePrice, ValidationConstants.MaximumServicePrice)]
     public decimal Price { get; set; }
 
+    [Range(ValidationConstants.MinimumServiceDuration, ValidationConstants.MaximumServiceDuration)]
+    public int? DurationMinutes { get; set; }
+
+    [Range(ValidationConstants.MinimumSessionCapacity, ValidationConstants.MaximumSessionCapacity)]
+    public int? Capacity { get; set; }
+
     [Required]
     [MaxLength(ValidationConstants.LongTextMaxLength)]
     public string Description { get; set; } = null!;
+
+    public ICollection<Schedule> Schedules { get; set; } = new List<Schedule>();
 }
