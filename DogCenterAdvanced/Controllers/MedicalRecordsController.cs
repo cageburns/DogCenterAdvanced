@@ -107,7 +107,7 @@ public class MedicalRecordsController : Controller
     [Authorize(Roles = "Doctor")]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, MedicalRecordEditViewModel model)
+    public async Task<IActionResult> Edit([FromRoute] int id, MedicalRecordEditViewModel model)
     {
         if (id != model.Id)
         {

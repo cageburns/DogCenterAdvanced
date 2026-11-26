@@ -63,7 +63,7 @@ public class ServiceManagementController : Controller
     [HttpPost]
     [Authorize(Roles = "Admin")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, ServiceEditViewModel model)
+    public async Task<IActionResult> Edit([FromRoute] int id, ServiceEditViewModel model)
     {
         if (id != model.Id)
         {

@@ -68,7 +68,7 @@ public class DogManagementController : Controller
     [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, DogEditViewModel model)
+    public async Task<IActionResult> Edit([FromRoute] int id, DogEditViewModel model)
     {
         if (id != model.Id)
         {

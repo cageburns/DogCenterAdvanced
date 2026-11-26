@@ -79,7 +79,7 @@ public class OwnerManagementController : Controller
     [Authorize(Roles = "Admin")]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, OwnerEditViewModel model)
+    public async Task<IActionResult> Edit([FromRoute] int id, OwnerEditViewModel model)
     {
         if (id != model.Id)
         {
