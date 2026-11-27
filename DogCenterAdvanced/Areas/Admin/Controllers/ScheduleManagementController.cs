@@ -1,0 +1,58 @@
+﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
+using DogCenterAdvanced.Services;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace DogCenterAdvanced.Areas.Admin.Controllers;
+
+[Area("Admin")]
+[Authorize(Roles = "Admin")]
+public class ScheduleManagementController : Controller
+{
+    private readonly IScheduleService _scheduleService;
+
+    public ScheduleManagementController(IScheduleService scheduleService)
+    {
+        _scheduleService = scheduleService;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Create()
+    {
+        var model = await _scheduleService.GetScheduleCreateViewModelAsync();
+
+        return View(model);
+    }
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(ScheduleCreateViewModel model)
+    {
+        if (!ModelState.IsValid)
+        {
+            var createModel = await _scheduleService.GetScheduleCreateViewModelAsync();
+            model.AvailableServices = createModel.AvailableServices;
+
+            return View(model);
+        }
+
+        try
+        {
+            await _scheduleService.CreateScheduleAsync(model);
+        }
+        catch (ArgumentException ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+
+            var createModel = await _scheduleService.GetScheduleCreateViewModelAsync();
+            model.AvailableServices = createModel.AvailableServices;
+
+            return View(model);
+        }
+
+        TempData["SuccessMessage"] = "Schedule created";
+
+        return RedirectToAction("Details", "Services", new { area = "", id = model.ServiceId });
+    }
+}

@@ -1,0 +1,67 @@
+﻿using DogCenterAdvanced.Data;
+using DogCenterAdvanced.Areas.Admin.ViewModels;
+using DogCenterAdvanced.Models.Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Mvc.Rendering;
+
+namespace DogCenterAdvanced.Services
+{
+    public class ScheduleService : IScheduleService
+    {
+        private readonly ApplicationDbContext _context;
+
+        public ScheduleService(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<ScheduleCreateViewModel> GetScheduleCreateViewModelAsync()
+        {
+            var services = await _context.Services
+                .Where(s => s.DurationMinutes.HasValue && s.Capacity.HasValue)
+                .OrderBy(s => s.ServiceName)
+                .Select(s => new ScheduleServiceOptionViewModel
+                {
+                    Id = s.Id,
+                    ServiceName = s.ServiceName,
+                    DurationMinutes = s.DurationMinutes ?? 0,
+                    Capacity = s.Capacity ?? 0
+                })
+                .ToListAsync();
+
+            return new ScheduleCreateViewModel
+            {
+                AvailableServices = services
+            };
+        }
+
+
+        public async Task CreateScheduleAsync(ScheduleCreateViewModel model)
+        {
+            var service = await _context.Services.FirstOrDefaultAsync(s => s.Id == model.ServiceId);
+
+            if (service == null || !service.DurationMinutes.HasValue || !service.Capacity.HasValue)
+            {
+                throw new ArgumentException("N/A");
+            }
+
+            if (!model.StartsAt.HasValue || !model.DurationMinutes.HasValue || !model.Capacity.HasValue)
+            {
+                throw new ArgumentException("Add start, duration, capacity");
+            }
+
+            var schedule = new Schedule
+            {
+                ServiceId = model.ServiceId,
+                StartsAt = model.StartsAt.Value,
+                EndsAt = model.StartsAt.Value.AddMinutes(model.DurationMinutes.Value),
+                Capacity = model.Capacity.Value,
+                Location = model.Location,
+                Notes = model.Notes
+            };
+
+            _context.Schedules.Add(schedule);
+            await _context.SaveChangesAsync();
+        }
+    }
+}

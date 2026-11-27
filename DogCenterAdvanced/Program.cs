@@ -34,6 +34,7 @@ namespace DogCenterAdvanced
             builder.Services.AddScoped<IDogService, DogService>();
             builder.Services.AddScoped<IMedicalRecordService, MedicalRecordService>();
             builder.Services.AddScoped<IServiceService, ServiceService>();
+            builder.Services.AddScoped<IScheduleService, ScheduleService>();
             builder.Services.AddControllersWithViews(options =>
             {
                 options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
