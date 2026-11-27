@@ -20,6 +20,21 @@
     <p>
         <strong>Price</strong> €@Model.Price.ToString("F2")
     </p>
+
+    @if (Model.DurationMinutes.HasValue)
+    {
+        <p>
+            <strong>Duration (min):</strong>
+            @($"{Model.DurationMinutes.Value / 60}h {Model.DurationMinutes.Value % 60:D2}m")
+        </p>
+    }
+
+    @if (Model.Capacity.HasValue)
+    {
+        <p>
+            <strong>Max capacity:</strong> @Model.Capacity
+        </p>
+    }
 </div>
 
 @if (User.Identity?.IsAuthenticated == true)

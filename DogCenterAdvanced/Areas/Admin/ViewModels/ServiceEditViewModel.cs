@@ -18,6 +18,12 @@ namespace DogCenterAdvanced.Areas.Admin.ViewModels
         [Range(typeof(decimal), ValidationConstants.MinimumServicePrice, ValidationConstants.MaximumServicePrice)]
         public decimal Price { get; set; }
 
+        [Range(ValidationConstants.MinimumServiceDuration, ValidationConstants.MaximumServiceDuration)]
+        public int? DurationMinutes { get; set; }
+
+        [Range(ValidationConstants.MinimumSessionCapacity, ValidationConstants.MaximumSessionCapacity)]
+        public int? Capacity { get; set; }
+
         [Required]
         [StringLength(ValidationConstants.LongTextMaxLength)]
         public string Description { get; set; } = null!;

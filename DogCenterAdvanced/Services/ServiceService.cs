@@ -58,6 +58,8 @@ namespace DogCenterAdvanced.Services
                 ServiceName = service.ServiceName,
                 ServiceType = service.ServiceType,
                 Price = service.Price,
+                DurationMinutes = service.DurationMinutes,
+                Capacity = service.Capacity,
                 Description = service.Description
             };
         }
@@ -69,6 +71,8 @@ namespace DogCenterAdvanced.Services
                 ServiceName = model.ServiceName,
                 ServiceType = model.ServiceType,
                 Price = model.Price,
+                DurationMinutes = model.DurationMinutes,
+                Capacity = model.Capacity,
                 Description = model.Description
             };
 
@@ -91,6 +95,8 @@ namespace DogCenterAdvanced.Services
                 ServiceName = service.ServiceName,
                 ServiceType = service.ServiceType,
                 Price = service.Price,
+                DurationMinutes = service.DurationMinutes,
+                Capacity = service.Capacity,
                 Description = service.Description
             };
         }
@@ -107,6 +113,8 @@ namespace DogCenterAdvanced.Services
             service.ServiceName = model.ServiceName;
             service.ServiceType = model.ServiceType;
             service.Price = model.Price;
+            service.DurationMinutes = model.DurationMinutes;
+            service.Capacity = model.Capacity;
             service.Description = model.Description;
 
             await _context.SaveChangesAsync();
