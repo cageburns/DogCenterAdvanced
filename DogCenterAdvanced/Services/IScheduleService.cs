@@ -11,5 +11,6 @@ namespace DogCenterAdvanced.Services
         Task CreateScheduleAsync(ScheduleCreateViewModel model);
         Task<ScheduleEditViewModel> GetScheduleForEditAsync(int id);
         Task EditScheduleAsync(ScheduleEditViewModel model);
+        Task DeleteScheduleAsync(int id);
     }
 }

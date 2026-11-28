@@ -104,4 +104,24 @@ public class ScheduleManagementController : Controller
         }
     }
 
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [ActionName("Delete")]
+    public async Task<IActionResult> DeleteConfirmed([FromRoute] int id)
+    {
+        try
+        {
+            await _scheduleService.DeleteScheduleAsync(id);
+
+            TempData["SuccessMessage"] = "Schedule deleted successfully!";
+
+            return RedirectToAction("Index", "Schedules", new { area = "" });
+        }
+        catch (ArgumentException)
+        {
+            return NotFound();
+        }
+    }
+
 }

@@ -164,5 +164,19 @@ namespace DogCenterAdvanced.Services
 
             await _context.SaveChangesAsync();
         }
+
+
+        public async Task DeleteScheduleAsync(int id)
+        {
+            var schedule = await _context.Schedules.FirstOrDefaultAsync(s => s.Id == id);
+
+            if (schedule == null)
+            {
+                throw new ArgumentException("Schedule not found");
+            }
+
+            _context.Schedules.Remove(schedule);
+            await _context.SaveChangesAsync();
+        }
     }
 }
