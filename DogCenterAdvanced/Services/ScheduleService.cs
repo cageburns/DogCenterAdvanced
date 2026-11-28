@@ -15,6 +15,50 @@ namespace DogCenterAdvanced.Services
             _context = context;
         }
 
+
+        public async Task<IEnumerable<ScheduleListViewModel>> GetSchedulesAsync()
+        {
+            return await _context.Schedules
+                .Include(s => s.Service)
+                .OrderBy(s => s.StartsAt)
+                .Select(s => new ScheduleListViewModel
+                {
+                    Id = s.Id,
+                    ServiceName = s.Service.ServiceName,
+                    StartsAt = s.StartsAt,
+                    EndsAt = s.EndsAt,
+                    Capacity = s.Capacity,
+                    Location = s.Location
+                })
+                .ToListAsync();
+        }
+
+
+        public async Task<ScheduleDetailsViewModel> GetScheduleDetailsByIdAsync(int id)
+        {
+            var schedule = await _context.Schedules
+                .Include(s => s.Service)
+                .FirstOrDefaultAsync(s => s.Id == id);
+
+            if (schedule == null)
+            {
+                throw new ArgumentException("Schedule not found.");
+            }
+
+            return new ScheduleDetailsViewModel
+            {
+                Id = schedule.Id,
+                ServiceId = schedule.ServiceId,
+                ServiceName = schedule.Service.ServiceName,
+                StartsAt = schedule.StartsAt,
+                EndsAt = schedule.EndsAt,
+                Capacity = schedule.Capacity,
+                Location = schedule.Location,
+                Notes = schedule.Notes
+            };
+        }
+
+
         public async Task<ScheduleCreateViewModel> GetScheduleCreateViewModelAsync()
         {
             var services = await _context.Services
@@ -62,24 +106,6 @@ namespace DogCenterAdvanced.Services
 
             _context.Schedules.Add(schedule);
             await _context.SaveChangesAsync();
-        }
-
-
-        public async Task<IEnumerable<ScheduleListViewModel>> GetSchedulesAsync()
-        {
-            return await _context.Schedules
-                .Include(s => s.Service)
-                .OrderBy(s => s.StartsAt)
-                .Select(s => new ScheduleListViewModel
-                {
-                    Id = s.Id,
-                    ServiceName = s.Service.ServiceName,
-                    StartsAt = s.StartsAt,
-                    EndsAt = s.EndsAt,
-                    Capacity = s.Capacity,
-                    Location = s.Location
-                })
-                .ToListAsync();
-        }
+        }        
     }
 }

@@ -1,0 +1,49 @@
+﻿@model DogCenterAdvanced.Models.ViewModels.ScheduleDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.ServiceName;
+}
+
+<h1>@Model.ServiceName</h1>
+
+<div class="bg-white p-4 rounded mt-3" style="max-width: 650px;">
+
+    <p>
+        <strong>Service:</strong>
+        <a asp-controller="Services"
+           asp-action="Details"
+           asp-route-id="@Model.ServiceId">
+            @Model.ServiceName
+        </a>
+    </p>
+
+    <p>
+        <strong>Starts:</strong>
+        @Model.StartsAt.ToString("dddd, dd MMM yyyy HH:mm")
+    </p>
+
+    <p>
+        <strong>Ends:</strong>
+        @Model.EndsAt.ToString("dddd, dd MMM yyyy HH:mm")
+    </p>
+
+    <p>
+        <strong>Maximum Capacity:</strong> @Model.Capacity
+    </p>
+
+    <p>
+        <strong>Location:</strong> @Model.Location
+    </p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Notes))
+    {
+        <p>
+            <strong>Notes:</strong> @Model.Notes
+        </p>
+    }
+
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">
+    Back to Schedule
+</a>

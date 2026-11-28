@@ -34,7 +34,9 @@
             @foreach (var schedule in Model)
             {
                 <tr>
-                    <td>@schedule.ServiceName</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@schedule.Id"> @schedule.ServiceName </a>
+                    </td>
                     <td>@schedule.StartsAt.ToString("dddd, dd MMM yyyy HH:mm")</td>
                     <td>@schedule.EndsAt.ToString("dddd, dd MMM yyyy HH:mm")</td>
                     <td>@schedule.Capacity</td>
