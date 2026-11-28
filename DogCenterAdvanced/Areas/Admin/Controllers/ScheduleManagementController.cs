@@ -55,4 +55,5 @@ public class ScheduleManagementController : Controller
 
         return RedirectToAction("Details", "Services", new { area = "", id = model.ServiceId });
     }
+
 }

@@ -1,4 +1,5 @@
 ﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
+using DogCenterAdvanced.Models.ViewModels;
 
 namespace DogCenterAdvanced.Services
 {
@@ -6,5 +7,6 @@ namespace DogCenterAdvanced.Services
     {
         Task<ScheduleCreateViewModel> GetScheduleCreateViewModelAsync();
         Task CreateScheduleAsync(ScheduleCreateViewModel model);
+        Task<IEnumerable<ScheduleListViewModel>> GetSchedulesAsync();
     }
 }

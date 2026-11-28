@@ -1,8 +1,8 @@
 ﻿using DogCenterAdvanced.Data;
 using DogCenterAdvanced.Areas.Admin.ViewModels;
+using DogCenterAdvanced.Models.ViewModels;
 using DogCenterAdvanced.Models.Entities;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace DogCenterAdvanced.Services
 {
@@ -62,6 +62,24 @@ namespace DogCenterAdvanced.Services
 
             _context.Schedules.Add(schedule);
             await _context.SaveChangesAsync();
+        }
+
+
+        public async Task<IEnumerable<ScheduleListViewModel>> GetSchedulesAsync()
+        {
+            return await _context.Schedules
+                .Include(s => s.Service)
+                .OrderBy(s => s.StartsAt)
+                .Select(s => new ScheduleListViewModel
+                {
+                    Id = s.Id,
+                    ServiceName = s.Service.ServiceName,
+                    StartsAt = s.StartsAt,
+                    EndsAt = s.EndsAt,
+                    Capacity = s.Capacity,
+                    Location = s.Location
+                })
+                .ToListAsync();
         }
     }
 }

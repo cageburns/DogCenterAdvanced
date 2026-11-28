@@ -1,0 +1,50 @@
+﻿@model IEnumerable<DogCenterAdvanced.Models.ViewModels.ScheduleListViewModel>
+
+@{
+    ViewData["Title"] = "Schedule";
+}
+
+<h1>Schedule</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="mb-3">
+        <a asp-area="Admin"
+           asp-controller="ScheduleManagement"
+           asp-action="Create"
+           class="btn btn-primary">
+            Add Schedule
+        </a>
+    </div>
+}
+
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Service</th>
+                <th>Starts</th>
+                <th>Ends</th>
+                <th>Capacity</th>
+                <th>Location</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var schedule in Model)
+            {
+                <tr>
+                    <td>@schedule.ServiceName</td>
+                    <td>@schedule.StartsAt.ToString("dddd, dd MMM yyyy HH:mm")</td>
+                    <td>@schedule.EndsAt.ToString("dddd, dd MMM yyyy HH:mm")</td>
+                    <td>@schedule.Capacity</td>
+                    <td>@schedule.Location</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No scheduled sessions found.</p>
+}
