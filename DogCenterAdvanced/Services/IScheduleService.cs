@@ -8,6 +8,8 @@ namespace DogCenterAdvanced.Services
         Task<IEnumerable<ScheduleListViewModel>> GetSchedulesAsync();
         Task<ScheduleDetailsViewModel> GetScheduleDetailsByIdAsync(int id);
         Task<ScheduleCreateViewModel> GetScheduleCreateViewModelAsync();
-        Task CreateScheduleAsync(ScheduleCreateViewModel model);        
+        Task CreateScheduleAsync(ScheduleCreateViewModel model);
+        Task<ScheduleEditViewModel> GetScheduleForEditAsync(int id);
+        Task EditScheduleAsync(ScheduleEditViewModel model);
     }
 }

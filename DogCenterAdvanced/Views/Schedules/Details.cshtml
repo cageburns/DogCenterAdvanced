@@ -44,6 +44,17 @@
 
 </div>
 
+@if (User.IsInRole("Admin"))
+{
+    <a asp-area="Admin"
+       asp-controller="ScheduleManagement"
+       asp-action="Edit"
+       asp-route-id="@Model.Id"
+       class="btn btn-primary mt-3">
+        Edit Schedule
+    </a>
+}
+
 <a asp-action="Index" class="btn btn-secondary mt-3">
     Back to Schedule
 </a>

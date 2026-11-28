@@ -56,4 +56,52 @@ public class ScheduleManagementController : Controller
         return RedirectToAction("Details", "Services", new { area = "", id = model.ServiceId });
     }
 
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id)
+    {
+        try
+        {
+            var schedule = await _scheduleService.GetScheduleForEditAsync(id);
+
+            return View(schedule);
+        }
+        catch (ArgumentException)
+        {
+            return NotFound();
+        }
+    }
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit([FromRoute] int id, ScheduleEditViewModel model)
+    {
+        if (id != model.Id)
+        {
+            return BadRequest();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            var createModel = await _scheduleService.GetScheduleCreateViewModelAsync();
+            model.AvailableServices = createModel.AvailableServices;
+
+            return View(model);
+        }
+
+        try
+        {
+            await _scheduleService.EditScheduleAsync(model);
+
+            TempData["SuccessMessage"] = "Schedule updated";
+
+            return RedirectToAction("Details", "Schedules", new { area = "", id = model.Id });
+        }
+        catch (ArgumentException)
+        {
+            return NotFound();
+        }
+    }
+
 }

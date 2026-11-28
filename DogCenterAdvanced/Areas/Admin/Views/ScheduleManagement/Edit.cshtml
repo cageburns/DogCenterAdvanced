@@ -1,0 +1,84 @@
+﻿@using Microsoft.AspNetCore.Mvc.Rendering
+@model DogCenterAdvanced.Areas.Admin.ViewModels.ScheduleEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Schedule";
+}
+
+<h1>Edit Schedule</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="ServiceId" class="form-label">Service</label>
+        <select asp-for="ServiceId"
+                asp-items="@(new SelectList(Model.AvailableServices, "Id", "ServiceName"))"
+                class="form-select">
+            <option value="0">Select a service</option>
+        </select>
+        <span asp-validation-for="ServiceId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="StartsAt" class="form-label">Start Date and Time</label>
+        <input asp-for="StartsAt" class="form-control" type="datetime-local" />
+        <span asp-validation-for="StartsAt" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DurationMinutes" class="form-label">Duration (minutes)</label>
+        <input asp-for="DurationMinutes" class="form-control" type="number" />
+        <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Capacity" class="form-label">Maximum Capacity</label>
+        <input asp-for="Capacity" class="form-control" type="number" />
+        <span asp-validation-for="Capacity" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Location" class="form-label">Location</label>
+        <input asp-for="Location" class="form-control" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label">Notes</label>
+        <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+            Save
+        </button>
+
+        <a asp-area=""
+           asp-controller="Schedules"
+           asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const services = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AvailableServices));
+
+        $("#ServiceId").on("change", function() {
+            const selectedService = services.find(s => s.Id.toString() === this.value);
+
+            $("#DurationMinutes").val(selectedService ? selectedService.DurationMinutes : "");
+            $("#Capacity").val(selectedService ? selectedService.Capacity : "");
+        });
+    </script>
+}

@@ -106,6 +106,63 @@ namespace DogCenterAdvanced.Services
 
             _context.Schedules.Add(schedule);
             await _context.SaveChangesAsync();
-        }        
+        }
+
+
+        public async Task<ScheduleEditViewModel> GetScheduleForEditAsync(int id)
+        {
+            var schedule = await _context.Schedules.FirstOrDefaultAsync(s => s.Id == id);
+
+            if (schedule == null)
+            {
+                throw new ArgumentException("Schedule not found.");
+            }
+
+            var createModel = await GetScheduleCreateViewModelAsync();
+
+            return new ScheduleEditViewModel
+            {
+                Id = schedule.Id,
+                ServiceId = schedule.ServiceId,
+                AvailableServices = createModel.AvailableServices,
+                StartsAt = schedule.StartsAt,
+                DurationMinutes = (int)(schedule.EndsAt - schedule.StartsAt).TotalMinutes,
+                Capacity = schedule.Capacity,
+                Location = schedule.Location,
+                Notes = schedule.Notes
+            };
+        }
+
+
+        public async Task EditScheduleAsync(ScheduleEditViewModel model)
+        {
+            var schedule = await _context.Schedules.FirstOrDefaultAsync(s => s.Id == model.Id);
+
+            if (schedule == null)
+            {
+                throw new ArgumentException("schedule not found");
+            }
+
+            var service = await _context.Services.FirstOrDefaultAsync(s => s.Id == model.ServiceId);
+
+            if (service == null)
+            {
+                throw new ArgumentException("service not found");
+            }
+
+            if (!model.StartsAt.HasValue || !model.DurationMinutes.HasValue || !model.Capacity.HasValue)
+            {
+                throw new ArgumentException("Add start, duration, capacity");
+            }
+
+            schedule.ServiceId = model.ServiceId;
+            schedule.StartsAt = model.StartsAt.Value;
+            schedule.EndsAt = model.StartsAt.Value.AddMinutes(model.DurationMinutes.Value);
+            schedule.Capacity = model.Capacity.Value;
+            schedule.Location = model.Location;
+            schedule.Notes = model.Notes;
+
+            await _context.SaveChangesAsync();
+        }
     }
 }
