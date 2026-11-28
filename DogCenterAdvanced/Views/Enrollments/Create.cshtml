@@ -1,0 +1,78 @@
+﻿@model DogCenterAdvanced.Models.ViewModels.EnrollmentCreateViewModel
+
+@{
+    ViewData["Title"] = "Enroll Dog";
+}
+
+<h1>Enroll Dog</h1>
+
+<p>Select the dog you want to enroll.</p>
+
+<form asp-action="Create" method="post">
+
+    <input type="hidden" asp-for="ScheduleId" />
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    
+    <div class="mb-3">
+        <label asp-for="DogId" class="form-label">Dog</label>
+
+        <input asp-for="DogId" type="hidden" />
+
+        <input type="text"
+               id="dogSearch"
+               list="dogOptions"
+               class="form-control"
+               placeholder="Search for a dog..."
+               autocomplete="off"
+               required />
+
+        <datalist id="dogOptions">
+            @foreach (var dog in Model.AvailableDogs)
+            {
+                <option value="@dog.Text" data-id="@dog.Value"></option>
+            }
+        </datalist>
+
+        <span asp-validation-for="DogId" class="text-danger"></span>
+    </div>
+
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+            Enroll
+        </button>
+
+        <a asp-controller="Schedules"
+           asp-action="Details"
+           asp-route-id="@Model.ScheduleId"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+    </div>
+
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const dogSearch = document.getElementById("dogSearch");
+        const dogId = document.getElementById("DogId");
+        const dogOptions = document.getElementById("dogOptions").options;
+
+        dogSearch.addEventListener("input", function() {
+            const selected = Array.from(dogOptions).find(option => option.value === dogSearch.value);
+
+            dogId.value = selected ? selected.dataset.id : "";
+
+            dogSearch.setCustomValidity(dogSearch.value.trim() && !selected
+                ? "Select a dog from the suggestions."
+                : ""
+            );
+        });
+    </script>
+}
+

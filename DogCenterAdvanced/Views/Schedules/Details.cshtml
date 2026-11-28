@@ -105,6 +105,17 @@
     </div>
 }
 
+
+@if (User.IsInRole("Admin") || User.IsInRole("User"))
+{
+    <a asp-controller="Enrollments"
+       asp-action="Create"
+       asp-route-scheduleId="@Model.Id"
+       class="btn btn-primary mt-3">
+        Enroll
+    </a>
+}
+
 <a asp-action="Index" class="btn btn-secondary mt-3">
     Back to Schedule
 </a>
