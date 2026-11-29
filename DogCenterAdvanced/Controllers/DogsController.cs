@@ -13,12 +13,14 @@ public class DogsController : Controller
     private readonly IDogService _dogService;
     private readonly IMedicalRecordService _medicalRecordService;
     private readonly UserManager<IdentityUser> _userManager;
+    private readonly IEnrollmentService _enrollmentService;
 
-    public DogsController(IDogService dogService, IMedicalRecordService medicalRecordService, UserManager<IdentityUser> userManager)
+    public DogsController(IDogService dogService, IMedicalRecordService medicalRecordService, IEnrollmentService enrollmentService, UserManager<IdentityUser> userManager)
     {
         _dogService = dogService;
-        _medicalRecordService = medicalRecordService;
+        _medicalRecordService = medicalRecordService;        
         _userManager = userManager;
+        _enrollmentService = enrollmentService;
     }
 
 
@@ -76,6 +78,8 @@ public class DogsController : Controller
             var dog = await _dogService.GetDogDetailsByIdAsync(id);
 
             dog.MedicalRecords = await _medicalRecordService.GetMedicalRecordsByDogIdAsync(id);
+
+            dog.Enrollments = await _enrollmentService.GetDogEnrollmentsAsync(id);
 
             return View(dog);
         }

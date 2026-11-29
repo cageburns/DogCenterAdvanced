@@ -208,5 +208,24 @@ namespace DogCenterAdvanced.Services
                 })
                 .ToListAsync();
         }
+
+
+        public async Task<List<DogDetailsEnrollmentViewModel>> GetDogEnrollmentsAsync(int dogId)
+        {
+            return await _context.DogSchedules
+                .Include(ds => ds.Schedule)
+                .ThenInclude(s => s.Service)
+                .Where(ds => ds.DogId == dogId)
+                .OrderByDescending(ds => ds.Schedule.StartsAt)
+                .Select(ds => new DogDetailsEnrollmentViewModel
+                {
+                    ScheduleId = ds.ScheduleId,
+                    ServiceName = ds.Schedule.Service.ServiceName,
+                    StartsAt = ds.Schedule.StartsAt,
+                    Status = ds.Status,
+                    HasAttended = ds.HasAttended
+                })
+                .ToListAsync();
+        }
     }
 }

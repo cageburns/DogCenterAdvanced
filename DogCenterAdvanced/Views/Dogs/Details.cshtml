@@ -166,3 +166,41 @@ else
         No medical records registered for this dog.
     </p>
 }
+
+
+<h3 class="mt-4">Enrollments</h3>
+
+@if (Model.Enrollments.Any())
+{
+    <ul class="list-group"
+        style="max-height: 210px; overflow-y: auto;">
+        @foreach (var enrollment in Model.Enrollments)
+        {
+            <li class="list-group-item">
+                <a asp-controller="Schedules"
+                   asp-action="Details"
+                   asp-route-id="@enrollment.ScheduleId">
+                    @enrollment.ServiceName
+                </a>
+
+                <span class="text-muted">
+                    (@enrollment.StartsAt.ToString("dd MMM yyyy, HH:mm"))
+                </span>
+
+                <span class="ms-2">
+                    Status: @enrollment.Status
+                </span>
+
+                <span class="ms-2">
+                    Attended: @(enrollment.HasAttended ? "Yes" : "No")
+                </span>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p class="text-muted">
+        No enrollments
+    </p>
+}

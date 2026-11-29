@@ -23,4 +23,6 @@ public class DogDetailsViewModel
     public string OwnerName { get; set; } = null!;
 
     public IEnumerable<MedicalRecordListViewModel> MedicalRecords { get; set; } = new List<MedicalRecordListViewModel>();
+
+    public IEnumerable<DogDetailsEnrollmentViewModel> Enrollments { get; set; } = new List<DogDetailsEnrollmentViewModel>();
 }
