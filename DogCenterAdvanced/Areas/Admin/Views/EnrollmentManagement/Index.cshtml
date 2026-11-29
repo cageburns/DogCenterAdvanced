@@ -1,0 +1,73 @@
+﻿@using DogCenterAdvanced.Models.Enums
+
+@model DogCenterAdvanced.Areas.Admin.ViewModels.EnrollmentManagementViewModel
+
+@{
+    ViewData["Title"] = "Manage Enrollments";
+}
+
+<h1>Manage Enrollments</h1>
+
+<h4>@Model.ServiceName</h4>
+<p class="text-muted">
+    @Model.StartsAt.ToString("dd MMM yyyy, HH:mm")
+</p>
+
+@if (Model.Enrollments.Any())
+{
+    <form asp-action="Index" method="post" class="d-inline">
+        <input type="hidden" asp-for="ScheduleId" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Dog</th>
+                    <th>Owner</th>
+                    <th>Status</th>
+                    <th>Attended</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Enrollments.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            <input type="hidden" asp-for="Enrollments[i].DogId" />
+                            @Model.Enrollments[i].DogName
+                        </td>
+                        <td>@Model.Enrollments[i].OwnerName</td>
+                        <td>
+                            <select asp-for="Enrollments[i].Status"
+                                    asp-items="Html.GetEnumSelectList<EnrollmentStatus>()"
+                                    class="form-select">
+                            </select>
+                        </td>
+                        <td>
+                            <input asp-for="Enrollments[i].HasAttended"
+                                   class="form-check-input"
+                                   aria-label="Attendance for @Model.Enrollments[i].DogName" />
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-primary">
+            Save
+        </button>
+    </form>
+}
+else
+{
+    <p class="text-muted">No dogs</p>
+}
+
+<a asp-area=""
+   asp-controller="Schedules"
+   asp-action="Details"
+   asp-route-id="@Model.ScheduleId"
+   class="btn btn-secondary">
+    Back to Schedule
+</a>

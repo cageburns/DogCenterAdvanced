@@ -61,6 +61,14 @@
         Delete
     </button>
 
+    <a asp-area="Admin"
+       asp-controller="EnrollmentManagement"
+       asp-action="Index"
+       asp-route-scheduleId="@Model.Id"
+       class="btn btn-primary mt-3">
+        Manage Enrollments
+    </a>
+
     <div class="modal fade" id="deleteScheduleModal" tabindex="-1"
          aria-labelledby="deleteScheduleModalLabel" aria-hidden="true">
 

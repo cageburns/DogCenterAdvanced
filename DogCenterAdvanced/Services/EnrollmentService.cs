@@ -2,6 +2,7 @@
 using DogCenterAdvanced.Models.Entities;
 using DogCenterAdvanced.Models.Enums;
 using DogCenterAdvanced.Models.ViewModels;
+using DogCenterAdvanced.Areas.Admin.ViewModels;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
@@ -93,6 +94,95 @@ namespace DogCenterAdvanced.Services
             };
 
             _context.DogSchedules.Add(enrollment);
+            await _context.SaveChangesAsync();
+        }
+
+
+        public async Task<EnrollmentManagementViewModel> GetEnrollmentManagementViewModelAsync(int scheduleId)
+        {
+            var schedule = await _context.Schedules
+                .Where(s => s.Id == scheduleId)
+                .Select(s => new
+                {
+                    s.StartsAt,
+                    ServiceName = s.Service.ServiceName
+                })
+                .FirstOrDefaultAsync();
+
+            if (schedule == null)
+            {
+                throw new ArgumentException("Schedule not found");
+            }
+
+            var enrollments = await _context.DogSchedules
+                .Where(ds => ds.ScheduleId == scheduleId)
+                .OrderBy(ds => ds.Dog.Name)
+                .Select(ds => new EnrollmentListItemViewModel
+                {
+                    DogId = ds.DogId,
+                    DogName = ds.Dog.Name,
+                    OwnerName = ds.Dog.Owner.FirstName + " " + ds.Dog.Owner.LastName,
+                    Status = ds.Status,
+                    HasAttended = ds.HasAttended
+                })
+                .ToListAsync();
+
+            return new EnrollmentManagementViewModel
+            {
+                ScheduleId = scheduleId,
+                ServiceName = schedule.ServiceName,
+                StartsAt = schedule.StartsAt,
+                Enrollments = enrollments
+            };
+        }
+
+
+        public async Task UpdateEnrollmentsAsync(EnrollmentManagementViewModel model)
+        {
+            var schedule = await _context.Schedules
+                .Include(s => s.DogSchedules)
+                .FirstOrDefaultAsync(s => s.Id == model.ScheduleId);
+
+            if (schedule == null)
+            {
+                throw new ArgumentException("Schedule not found");
+            }
+
+            var submittedDogIds = model.Enrollments.Select(e => e.DogId).ToList();
+
+            if (submittedDogIds.Count != schedule.DogSchedules.Count ||
+                submittedDogIds.Distinct().Count() != submittedDogIds.Count ||
+                schedule.DogSchedules.Any(ds => !submittedDogIds.Contains(ds.DogId)))
+            {
+                throw new ArgumentException("invalid or outdated");
+            }
+
+
+            if (model.Enrollments.Any(e => !Enum.IsDefined(e.Status)))
+            {
+                throw new ArgumentException("Invalid status");
+            }
+
+            if (model.Enrollments.Any(e => e.HasAttended && e.Status != EnrollmentStatus.Approved))
+            {
+                throw new InvalidOperationException("Was not approved");
+            }
+                        
+            int approvedCount = model.Enrollments.Count(e => e.Status == EnrollmentStatus.Approved);
+
+            if (approvedCount > schedule.Capacity)
+            {
+                throw new InvalidOperationException("Session capacity exceeded.");
+            }
+
+            foreach (var enrollment in schedule.DogSchedules)
+            {
+                var updated = model.Enrollments.Single(e => e.DogId == enrollment.DogId);
+
+                enrollment.Status = updated.Status;
+                enrollment.HasAttended = updated.HasAttended;
+            }
+
             await _context.SaveChangesAsync();
         }
     }
