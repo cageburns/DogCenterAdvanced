@@ -44,6 +44,44 @@
 
 </div>
 
+@if (User.IsInRole("Admin") || User.IsInRole("User"))
+{
+    <h3 class="mt-4">Participants</h3>
+
+    @if (Model.Enrollments.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Dog</th>
+                    <th>Owner</th>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <th>Status</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var enrollment in Model.Enrollments)
+                {
+                    <tr>
+                        <td>@enrollment.DogName</td>
+                        <td>@enrollment.OwnerName</td>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <td>@enrollment.Status</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">No enrollments</p>
+    }
+}
+
 @if (User.IsInRole("Admin"))
 {
     <a asp-area="Admin"

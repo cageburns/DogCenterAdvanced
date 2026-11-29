@@ -185,5 +185,28 @@ namespace DogCenterAdvanced.Services
 
             await _context.SaveChangesAsync();
         }
+
+
+        public async Task<List<EnrolledDogsViewModel>> GetScheduleEnrollmentsAsync(int scheduleId, bool isAdmin)
+        {
+            var enrollments = _context.DogSchedules .Where(ds => ds.ScheduleId == scheduleId);
+
+            if (!isAdmin)
+            {
+                enrollments = enrollments.Where(ds => ds.Status == EnrollmentStatus.Approved);
+            }
+
+            return await enrollments
+                .OrderBy(ds => ds.Dog.Name)
+                .Select(ds => new EnrolledDogsViewModel
+                {
+                    DogId = ds.DogId,
+                    DogName = ds.Dog.Name,
+                    OwnerName = ds.Dog.Owner.FirstName,
+                    Status = ds.Status,
+                    HasAttended = ds.HasAttended
+                })
+                .ToListAsync();
+        }
     }
 }

@@ -1,4 +1,6 @@
-﻿namespace DogCenterAdvanced.Models.ViewModels
+﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
+
+namespace DogCenterAdvanced.Models.ViewModels
 {
     public class ScheduleDetailsViewModel
     {
@@ -17,5 +19,7 @@
         public string Location { get; set; } = null!;
 
         public string? Notes { get; set; }
+
+        public IEnumerable<EnrolledDogsViewModel> Enrollments { get; set; } = new List<EnrolledDogsViewModel>();
     }
 }
