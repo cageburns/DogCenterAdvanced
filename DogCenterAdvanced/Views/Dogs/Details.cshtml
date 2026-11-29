@@ -188,15 +188,88 @@ else
                 </span>
 
                 <span class="ms-2">
-                    Status: @enrollment.Status
+                    Status @enrollment.Status
                 </span>
 
                 <span class="ms-2">
-                    Attended: @(enrollment.HasAttended ? "Yes" : "No")
+                    Attended @(enrollment.HasAttended ? "Yes" : "No")
                 </span>
+
+                @if ((User.IsInRole("Admin") || User.IsInRole("User")) && enrollment.StartsAt > DateTime.Now && !enrollment.HasAttended)
+                {
+                    <form asp-controller="Enrollments"
+                          asp-action="Cancel"
+                          method="post"
+                          class="d-inline ms-2">
+
+                        <input type="hidden" name="dogId" value="@Model.Id" />
+                        <input type="hidden" name="scheduleId" value="@enrollment.ScheduleId" />
+
+                        <button type="button"
+                                class="btn btn-danger ms-2"
+                                data-bs-toggle="modal"
+                                data-bs-target="#cancelEnrollmentModal-@enrollment.ScheduleId">
+                            Cancel
+                        </button>
+                    </form>
+                }
             </li>
         }
     </ul>
+
+    @foreach (var enrollment in Model.Enrollments)
+    {
+        <div class="modal fade"
+             id="cancelEnrollmentModal-@enrollment.ScheduleId"
+             tabindex="-1"
+             aria-labelledby="cancelEnrollmentLabel-@enrollment.ScheduleId"
+             aria-hidden="true">
+
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title"
+                            id="cancelEnrollmentLabel-@enrollment.ScheduleId">
+							Enrollment Cancellation
+                        </h5>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+                        Are you sure you want to cancel the enrollment for
+                        <strong>@enrollment.ServiceName</strong>?
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button"
+                                class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Keep Enrollment
+                        </button>
+
+                        <form asp-controller="Enrollments"
+                              asp-action="Cancel"
+                              method="post">
+
+                            <input type="hidden" name="dogId" value="@Model.Id" />
+                            <input type="hidden" name="scheduleId" value="@enrollment.ScheduleId" />
+
+                            <button type="submit" class="btn btn-danger">
+                                Cancel Enrollment
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    }
 }
 else
 {

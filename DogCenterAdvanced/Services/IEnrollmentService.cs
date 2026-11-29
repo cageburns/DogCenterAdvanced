@@ -11,5 +11,6 @@ namespace DogCenterAdvanced.Services
         Task UpdateEnrollmentsAsync(EnrollmentManagementViewModel model);
         Task<List<EnrolledDogsViewModel>> GetScheduleEnrollmentsAsync(int scheduleId, bool isAdmin);
         Task<List<DogDetailsEnrollmentViewModel>> GetDogEnrollmentsAsync(int dogId);
+        Task CancelEnrollmentAsync(int dogId, int scheduleId, string identityUserId, bool isAdmin);
     }
 }

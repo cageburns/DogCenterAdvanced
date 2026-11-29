@@ -227,5 +227,38 @@ namespace DogCenterAdvanced.Services
                 })
                 .ToListAsync();
         }
+
+
+        public async Task CancelEnrollmentAsync(int dogId, int scheduleId, string identityUserId, bool isAdmin)
+        {
+            var enrollment = await _context.DogSchedules
+                .Include(ds => ds.Dog)
+                .ThenInclude(d => d.Owner)
+                .Include(ds => ds.Schedule)
+                .FirstOrDefaultAsync(ds => ds.DogId == dogId && ds.ScheduleId == scheduleId);
+
+            if (enrollment == null)
+            {
+                throw new ArgumentException("Not found");
+            }
+
+            if (!isAdmin && enrollment.Dog.Owner.IdentityUserId != identityUserId)
+            {
+                throw new ArgumentException("Not found.");
+            }
+
+            if (enrollment.Schedule.StartsAt <= DateTime.Now)
+            {
+                throw new InvalidOperationException("Class has started");
+            }
+
+            if (enrollment.HasAttended)
+            {
+                throw new InvalidOperationException("Already attended");
+            }
+
+            _context.DogSchedules.Remove(enrollment);
+            await _context.SaveChangesAsync();
+        }
     }
 }

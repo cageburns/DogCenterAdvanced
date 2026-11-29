@@ -92,4 +92,34 @@ public class EnrollmentsController : Controller
         }
     }
 
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Cancel(int dogId, int scheduleId)
+    {
+        var identityUserId = _userManager.GetUserId(User);
+
+        if (identityUserId == null)
+        {
+            return Unauthorized();
+        }
+
+        try
+        {
+            await _enrollmentService.CancelEnrollmentAsync(dogId, scheduleId, identityUserId, User.IsInRole("Admin"));
+
+            TempData["SuccessMessage"] = "Cancelled successfully";
+        }
+        catch (ArgumentException)
+        {
+            return NotFound();
+        }
+        catch (InvalidOperationException ex)
+        {
+            TempData["ErrorMessage"] = ex.Message;
+        }
+
+        return RedirectToAction("Details", "Dogs", new { id = dogId });
+    }
+
 }

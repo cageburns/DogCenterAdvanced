@@ -115,7 +115,7 @@
 
                 <div class="modal-header">
                     <h5 class="modal-title" id="deleteScheduleModalLabel">
-                        Delete
+                        Cancel Session
                     </h5>
 
                     <button type="button" class="btn-close"
@@ -125,7 +125,7 @@
 
                 <div class="modal-body">
                     <p>
-                        Are you sure you want to delete the <strong>@Model.ServiceName</strong> session
+                        Are you sure you want to cancel the <strong>@Model.ServiceName</strong> session
                         scheduled for <strong>@Model.StartsAt.ToString("dddd, dd MMM yyyy HH:mm")</strong>?
                     </p>
                 </div>
@@ -133,7 +133,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary"
                             data-bs-dismiss="modal">
-                        Cancel
+						Keep Session
                     </button>
 
                     <form asp-area="Admin"
