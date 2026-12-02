@@ -152,7 +152,7 @@
 }
 
 
-@if (User.IsInRole("Admin") || User.IsInRole("User"))
+@if (User.IsInRole("Admin") || (User.IsInRole("User") && Model.StartsAt > DateTime.Now))
 {
     <a asp-controller="Enrollments"
        asp-action="Create"

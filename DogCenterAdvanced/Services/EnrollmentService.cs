@@ -62,6 +62,11 @@ namespace DogCenterAdvanced.Services
                 throw new ArgumentException("Schedule not found");
             }
 
+            if (!isAdmin && schedule.StartsAt <= DateTime.Now)
+            {
+                throw new InvalidOperationException("past session");
+            }
+
             bool dogExists = await _context.Dogs.AnyAsync(d => d.Id == model.DogId && (isAdmin || d.Owner.IdentityUserId == identityUserId));
 
             if (!dogExists)
@@ -156,7 +161,6 @@ namespace DogCenterAdvanced.Services
             {
                 throw new ArgumentException("invalid or outdated");
             }
-
 
             if (model.Enrollments.Any(e => !Enum.IsDefined(e.Status)))
             {
