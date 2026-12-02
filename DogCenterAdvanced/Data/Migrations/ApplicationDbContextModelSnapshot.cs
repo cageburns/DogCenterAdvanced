@@ -1220,7 +1220,7 @@ namespace DogCenterAdvanced.Data.Migrations
                         new
                         {
                             Id = 4,
-                            Description = "Monthly subscription including unlimited daycare and overnight stays, plus a 5% discount on all other services.",
+                            Description = "Monthly subscription including unlimited daycare and overnight stays, plus a 5% discount on all other services. The subscription covers one specific dog, which is selected during enrollment.",
                             Price = 600m,
                             ServiceName = "VIP Subscription",
                             ServiceType = "Misc"
@@ -1299,7 +1299,7 @@ namespace DogCenterAdvanced.Data.Migrations
                         {
                             Id = 1008,
                             Capacity = 12,
-                            Description = "Practical first aid training for dog owners.",
+                            Description = "Practical first aid training for dog owners. Registration: Please select one of your registered dogs when enrolling. This is required for administrative purposes only. Dogs do not need to attend.",
                             DurationMinutes = 480,
                             Price = 65m,
                             ServiceName = "Canine First Aid Workshop",

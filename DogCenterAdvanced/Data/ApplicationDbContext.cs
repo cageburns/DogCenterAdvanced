@@ -92,7 +92,7 @@ namespace DogCenterAdvanced.Data
                     ServiceName = "VIP Subscription",
                     ServiceType = "Misc",
                     Price = 600,
-                    Description = "Monthly subscription including unlimited daycare and overnight stays, plus a 5% discount on all other services."
+                    Description = "Monthly subscription including unlimited daycare and overnight stays, plus a 5% discount on all other services. The subscription covers one specific dog, which is selected during enrollment."
                 }
             );
 
@@ -330,7 +330,7 @@ namespace DogCenterAdvanced.Data
                     ServiceName = "Canine First Aid Workshop",
                     ServiceType = "Misc",
                     Price = 65m,
-                    Description = "Practical first aid training for dog owners.",
+                    Description = "Practical first aid training for dog owners. Registration: Please select one of your registered dogs when enrolling. This is required for administrative purposes only. Dogs do not need to attend.",
                     DurationMinutes = 480,
                     Capacity = 12
                 }
