@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="DogCenterAdvanced.Tests/DogCenterAdvanced.Tests.csproj" Id="8acd1712-aae4-48e0-997c-31af506fdacb" />
   <Project Path="DogCenterAdvanced\DogCenterAdvanced.csproj" />
 </Solution>
