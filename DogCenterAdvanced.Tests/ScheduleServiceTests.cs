@@ -1,0 +1,223 @@
+﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
+using DogCenterAdvanced.Data;
+using DogCenterAdvanced.Services;
+using Microsoft.EntityFrameworkCore;
+using Xunit;
+
+namespace DogCenterAdvanced.Tests;
+
+public class ScheduleServiceTests
+{
+    [Fact]
+    public async Task CreateScheduleAsync_WithValidData_SavesSchedule()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new DogCenterAdvanced.Models.Entities.Service
+        {
+            ServiceName = "Puppy Training",
+            ServiceType = "School",
+            Price = 100.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Training classes for puppies."
+        };
+
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var scheduleService = new ScheduleService(context);
+
+        var startTime = new DateTime(2027, 1, 15, 10, 0, 0);
+
+        var model = new ScheduleCreateViewModel
+        {
+            ServiceId = service.Id,
+            StartsAt = startTime,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Location = "Training Field A",
+            Notes = "Bring treats and a leash."
+        };
+
+        await scheduleService.CreateScheduleAsync(model);
+
+        var savedSchedule = await context.Schedules.SingleAsync();
+
+        Assert.Equal(service.Id, savedSchedule.ServiceId);
+        Assert.Equal(startTime, savedSchedule.StartsAt);
+        Assert.Equal(startTime.AddMinutes(60), savedSchedule.EndsAt);
+        Assert.Equal(10, savedSchedule.Capacity);
+        Assert.Equal("Training Field A", savedSchedule.Location);
+        Assert.Equal("Bring treats and a leash.", savedSchedule.Notes);
+    }
+
+
+    [Fact]
+    public async Task EditScheduleAsync_WithValidData_UpdatesSchedule()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new DogCenterAdvanced.Models.Entities.Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 150.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var schedule = new DogCenterAdvanced.Models.Entities.Schedule
+        {
+            ServiceId = service.Id,
+            StartsAt = new DateTime(2027, 2, 10, 10, 0, 0),
+            EndsAt = new DateTime(2027, 2, 10, 11, 0, 0),
+            Capacity = 10,
+            Location = "Training Field A",
+            Notes = "Morning class."
+        };
+
+        context.Schedules.Add(schedule);
+        await context.SaveChangesAsync();
+
+        var scheduleService = new ScheduleService(context);
+
+        var newStartTime = new DateTime(2027, 2, 10, 14, 0, 0);
+
+        var model = new ScheduleEditViewModel
+        {
+            Id = schedule.Id,
+            ServiceId = service.Id,
+            StartsAt = newStartTime,
+            DurationMinutes = 90,
+            Capacity = 8,
+            Location = "Training Field B",
+            Notes = "Afternoon class."
+        };
+
+        await scheduleService.EditScheduleAsync(model);
+
+        var updatedSchedule = await context.Schedules.SingleAsync();
+
+        Assert.Equal(schedule.Id, updatedSchedule.Id);
+        Assert.Equal(service.Id, updatedSchedule.ServiceId);
+        Assert.Equal(newStartTime, updatedSchedule.StartsAt);
+        Assert.Equal(newStartTime.AddMinutes(90), updatedSchedule.EndsAt);
+        Assert.Equal(8, updatedSchedule.Capacity);
+        Assert.Equal("Training Field B", updatedSchedule.Location);
+        Assert.Equal("Afternoon class.", updatedSchedule.Notes);
+    }
+
+
+
+    [Fact]
+    public async Task GetScheduleDetailsByIdAsync_WithExistingSchedule_ReturnsScheduleDetails()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new DogCenterAdvanced.Models.Entities.Service
+        {
+            ServiceName = "Agility Training",
+            ServiceType = "School",
+            Price = 120.00m,
+            DurationMinutes = 90,
+            Capacity = 8,
+            Description = "Agility training for active dogs."
+        };
+
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var startTime = new DateTime(2027, 3, 15, 10, 0, 0);
+
+        var schedule = new DogCenterAdvanced.Models.Entities.Schedule
+        {
+            ServiceId = service.Id,
+            StartsAt = startTime,
+            EndsAt = startTime.AddMinutes(90),
+            Capacity = 8,
+            Location = "Agility Field",
+            Notes = "Bring water for your dog."
+        };
+
+        context.Schedules.Add(schedule);
+        await context.SaveChangesAsync();
+
+        var scheduleService = new ScheduleService(context);
+
+        var result = await scheduleService.GetScheduleDetailsByIdAsync(schedule.Id);
+
+        Assert.Equal(schedule.Id, result.Id);
+        Assert.Equal(service.Id, result.ServiceId);
+        Assert.Equal("Agility Training", result.ServiceName);
+        Assert.Equal(startTime, result.StartsAt);
+        Assert.Equal(startTime.AddMinutes(90), result.EndsAt);
+        Assert.Equal(8, result.Capacity);
+        Assert.Equal("Agility Field", result.Location);
+        Assert.Equal("Bring water for your dog.", result.Notes);
+    }
+
+
+
+    [Fact]
+    public async Task DeleteScheduleAsync_WithExistingSchedule_RemovesSchedule()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new DogCenterAdvanced.Models.Entities.Service
+        {
+            ServiceName = "Behavior Training",
+            ServiceType = "School",
+            Price = 100.00m,
+            DurationMinutes = 60,
+            Capacity = 6,
+            Description = "Behavior training for dogs."
+        };
+
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var startTime = new DateTime(2027, 4, 10, 10, 0, 0);
+
+        var schedule = new DogCenterAdvanced.Models.Entities.Schedule
+        {
+            ServiceId = service.Id,
+            StartsAt = startTime,
+            EndsAt = startTime.AddMinutes(60),
+            Capacity = 6,
+            Location = "Training Field C",
+            Notes = "Small group session."
+        };
+
+        context.Schedules.Add(schedule);
+        await context.SaveChangesAsync();
+
+        var scheduleService = new ScheduleService(context);
+
+        await scheduleService.DeleteScheduleAsync(schedule.Id);
+
+        var deletedSchedule = await context.Schedules.FindAsync(schedule.Id);
+
+        Assert.Null(deletedSchedule);
+    }
+}
