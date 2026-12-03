@@ -1,0 +1,240 @@
+﻿using DogCenterAdvanced.Data;
+using DogCenterAdvanced.Models.Entities;
+using DogCenterAdvanced.Models.ViewModels;
+using DogCenterAdvanced.Services;
+using Microsoft.EntityFrameworkCore;
+using Xunit;
+
+namespace DogCenterAdvanced.Tests;
+
+public class MedicalRecordServiceTests
+{
+    [Fact]
+    public async Task CreateMedicalRecordAsync_WithValidData_SavesMedicalRecord()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Sophie",
+            LastName = "Becker",
+            PhoneNumber = "+4917654321098",
+            Email = "sophie.becker@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Kira",
+            Breed = "Husky",
+            Birthday = new DateTime(2022, 4, 15),
+            MicrochipId = "276098100123456",
+            RegistrationDate = new DateTime(2025, 5, 10),
+            Owner = owner
+        };
+
+        context.Dogs.Add(dog);
+        await context.SaveChangesAsync();
+
+        var medicalRecordService = new MedicalRecordService(context);
+
+        var model = new MedicalRecordCreateViewModel
+        {
+            DogId = dog.Id,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Brand = "Rabisin",
+            NextDueDate = new DateTime(2028, 6, 15),
+            Notes = "Vaccination completed successfully"
+        };
+
+        await medicalRecordService.CreateMedicalRecordAsync(model);
+
+        var savedRecord = await context.MedicalRecords.SingleAsync();
+
+        Assert.Equal(dog.Id, savedRecord.DogId);
+        Assert.Equal("Vaccination", savedRecord.RecordType);
+        Assert.Equal("Rabies Vaccination", savedRecord.Name);
+        Assert.Equal("Rabisin", savedRecord.Brand);
+        Assert.Equal(new DateTime(2028, 6, 15), savedRecord.NextDueDate);
+        Assert.Equal(DateTime.Today, savedRecord.Date);
+    }
+
+
+
+    [Fact]
+    public async Task EditMedicalRecordAsync_WithValidData_UpdatesMedicalRecord()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Julia",
+            LastName = "Hoffmann",
+            PhoneNumber = "+4917654321098",
+            Email = "julia.hoffmann@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Loki",
+            Breed = "Border Collie",
+            Birthday = new DateTime(2021, 6, 12),
+            MicrochipId = "276098100123456",
+            RegistrationDate = new DateTime(2025, 3, 10),
+            Owner = owner
+        };
+
+        var record = new MedicalRecord
+        {
+            Dog = dog,
+            RecordType = "Treatment",
+            Name = "Ear Infection",
+            Date = new DateTime(2026, 5, 10),
+            Brand = "Original Medication",
+            Notes = "Initial treatment"
+        };
+
+        context.MedicalRecords.Add(record);
+        await context.SaveChangesAsync();
+
+        var medicalRecordService = new MedicalRecordService(context);
+
+        var model = new MedicalRecordEditViewModel
+        {
+            Id = record.Id,
+            DogId = dog.Id,
+            RecordType = "Treatment",
+            Name = "Ear Infection Follow-up",
+            Brand = "Updated Medication",
+            Notes = "Treatment completed"
+        };
+
+        await medicalRecordService.EditMedicalRecordAsync(model);
+
+        var updatedRecord = await context.MedicalRecords.SingleAsync();
+
+        Assert.Equal(record.Id, updatedRecord.Id);
+        Assert.Equal(dog.Id, updatedRecord.DogId);
+        Assert.Equal("Ear Infection Follow-up", updatedRecord.Name);
+        Assert.Equal("Updated Medication", updatedRecord.Brand);
+        Assert.Equal("Treatment completed", updatedRecord.Notes);
+        Assert.Equal(new DateTime(2026, 5, 10), updatedRecord.Date);
+    }
+
+
+
+    [Fact]
+    public async Task GetMedicalRecordDetailsByIdAsync_WithExistingRecord_ReturnsMedicalRecordDetails()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Stefan",
+            LastName = "Wagner",
+            PhoneNumber = "+4917654321098",
+            Email = "stefan.wagner@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Nala",
+            Breed = "Labrador",
+            Birthday = new DateTime(2022, 7, 18),
+            MicrochipId = "276098100123456",
+            RegistrationDate = new DateTime(2025, 4, 12),
+            Owner = owner
+        };
+
+        var record = new MedicalRecord
+        {
+            Dog = dog,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Date = new DateTime(2026, 8, 15),
+            Brand = "Rabisin",
+            NextDueDate = new DateTime(2029, 8, 15),
+            Notes = "No adverse reactions"
+        };
+
+        context.MedicalRecords.Add(record);
+        await context.SaveChangesAsync();
+
+        var medicalRecordService = new MedicalRecordService(context);
+
+        var result = await medicalRecordService.GetMedicalRecordDetailsByIdAsync(record.Id);
+
+        Assert.Equal(record.Id, result.Id);
+        Assert.Equal(dog.Id, result.DogId);
+        Assert.Equal("Nala", result.DogName);
+        Assert.Equal("Vaccination", result.RecordType);
+        Assert.Equal("Rabies Vaccination", result.Name);
+        Assert.Equal(new DateTime(2026, 8, 15), result.Date);
+        Assert.Equal("Rabisin", result.Brand);
+        Assert.Equal(new DateTime(2029, 8, 15), result.NextDueDate);
+        Assert.Equal("No adverse reactions", result.Notes);
+    }
+
+
+
+    [Fact]
+    public async Task DeleteMedicalRecordAsync_WithExistingRecord_RemovesRecord()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Martin",
+            LastName = "Schulz",
+            PhoneNumber = "+4917654321098",
+            Email = "martin.schulz@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Oscar",
+            Breed = "Beagle",
+            Birthday = new DateTime(2022, 3, 10),
+            MicrochipId = "276098100123456",
+            RegistrationDate = new DateTime(2025, 6, 12),
+            Owner = owner
+        };
+
+        var record = new MedicalRecord
+        {
+            Dog = dog,
+            RecordType = "Treatment",
+            Name = "Paw Injury",
+            Date = new DateTime(2026, 6, 15),
+            Notes = "Minor injury treated successfully"
+        };
+
+        context.MedicalRecords.Add(record);
+        await context.SaveChangesAsync();
+
+        var medicalRecordService = new MedicalRecordService(context);
+
+        var returnedDogId = await medicalRecordService.DeleteMedicalRecordAsync(record.Id);
+
+        var deletedRecord = await context.MedicalRecords.FindAsync(record.Id);
+
+        Assert.Null(deletedRecord);
+        Assert.Equal(dog.Id, returnedDogId);
+    }
+}

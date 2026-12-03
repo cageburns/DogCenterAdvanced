@@ -1,7 +1,6 @@
 ﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
 using DogCenterAdvanced.Data;
 using DogCenterAdvanced.Models.Entities;
-using DogCenterAdvanced.Models.ViewModels;
 using DogCenterAdvanced.Services;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
