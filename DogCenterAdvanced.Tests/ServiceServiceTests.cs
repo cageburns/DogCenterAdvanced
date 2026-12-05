@@ -160,4 +160,118 @@ public class ServiceServiceTests
 
         Assert.Null(deletedService);
     }
+
+
+
+    [Fact]
+    public async Task GetServicesAsync_WithSearchQuery_ReturnsMatchingServices()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var services = new List<DogCenterAdvanced.Models.Entities.Service>
+        {
+            new DogCenterAdvanced.Models.Entities.Service
+            {
+                ServiceName = "Basic Grooming",
+                ServiceType = "Salon",
+                Price = 40.00m,
+                DurationMinutes = 60,
+                Capacity = 1,
+                Description = "Bathing and brushing"
+            },
+            new DogCenterAdvanced.Models.Entities.Service
+            {
+                ServiceName = "Puppy Training",
+                ServiceType = "School",
+                Price = 120.00m,
+                DurationMinutes = 60,
+                Capacity = 10,
+                Description = "Training for young puppies"
+            },
+            new DogCenterAdvanced.Models.Entities.Service
+            {
+                ServiceName = "Nail Trimming",
+                ServiceType = "Salon",
+                Price = 25.00m,
+                DurationMinutes = 30,
+                Capacity = 1,
+                Description = "Nail care for dogs"
+            }
+        };
+
+        context.Services.AddRange(services);
+        await context.SaveChangesAsync();
+
+        var serviceService = new ServiceService(context);
+
+        var result = await serviceService.GetServicesAsync(
+            searchQuery: "Grooming");
+
+        var matchingService = Assert.Single(result);
+
+        Assert.Equal("Basic Grooming", matchingService.ServiceName);
+        Assert.Equal("Salon", matchingService.ServiceType);
+    }
+
+
+
+    [Fact]
+    public async Task GetServicesAsync_WithServiceType_ReturnsMatchingServices()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var services = new List<DogCenterAdvanced.Models.Entities.Service>
+        {
+            new DogCenterAdvanced.Models.Entities.Service
+            {
+                ServiceName = "Puppy Training",
+                ServiceType = "School",
+                Price = 120.00m,
+                DurationMinutes = 60,
+                Capacity = 10,
+                Description = "Basic training for puppies"
+            },
+            new DogCenterAdvanced.Models.Entities.Service
+            {
+                ServiceName = "Advanced Obedience",
+                ServiceType = "School",
+                Price = 250.00m,
+                DurationMinutes = 90,
+                Capacity = 8,
+                Description = "Advanced training for experienced dogs"
+            },
+            new DogCenterAdvanced.Models.Entities.Service
+            {
+                ServiceName = "Basic Grooming",
+                ServiceType = "Salon",
+                Price = 40.00m,
+                DurationMinutes = 60,
+                Capacity = 1,
+                Description = "Bathing and brushing"
+            }
+        };
+
+        context.Services.AddRange(services);
+        await context.SaveChangesAsync();
+
+        var serviceService = new ServiceService(context);
+
+        var result = (await serviceService.GetServicesAsync(
+            serviceType: "School")).ToList();
+
+        Assert.Equal(2, result.Count);
+        Assert.Equal("Advanced Obedience", result[0].ServiceName);
+        Assert.Equal("Puppy Training", result[1].ServiceName);
+        Assert.All(result, service => Assert.Equal("School", service.ServiceType));
+    }
+
+
 }

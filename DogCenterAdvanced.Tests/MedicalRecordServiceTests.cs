@@ -237,4 +237,82 @@ public class MedicalRecordServiceTests
         Assert.Null(deletedRecord);
         Assert.Equal(dog.Id, returnedDogId);
     }
+
+
+
+    [Fact]
+    public async Task GetMedicalRecordsByDogIdAsync_WithExistingRecords_ReturnsDogMedicalHistory()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Anna",
+            LastName = "Müller",
+            PhoneNumber = "123456789",
+            Email = "anna@example.com"
+        };
+
+        var kira = new Dog
+        {
+            Name = "Kira",
+            Breed = "Husky",
+            Birthday = new DateTime(2022, 4, 15),
+            MicrochipId = "276098100123456",
+            RegistrationDate = new DateTime(2025, 5, 10),
+            Owner = owner
+        };
+
+        var bruno = new Dog
+        {
+            Name = "Bruno",
+            Breed = "Labrador",
+            Birthday = new DateTime(2021, 6, 12),
+            MicrochipId = "276098100987654",
+            RegistrationDate = new DateTime(2025, 4, 10),
+            Owner = owner
+        };
+
+        var olderRecord = new MedicalRecord
+        {
+            Dog = kira,
+            RecordType = "Treatment",
+            Name = "Deworming",
+            Date = new DateTime(2026, 2, 10)
+        };
+
+        var newerRecord = new MedicalRecord
+        {
+            Dog = kira,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Date = new DateTime(2026, 6, 15)
+        };
+
+        var otherDogRecord = new MedicalRecord
+        {
+            Dog = bruno,
+            RecordType = "Treatment",
+            Name = "Paw Injury",
+            Date = new DateTime(2026, 8, 20)
+        };
+
+        context.MedicalRecords.AddRange(
+            olderRecord, newerRecord, otherDogRecord);
+
+        await context.SaveChangesAsync();
+
+        var medicalRecordService = new MedicalRecordService(context);
+
+        var result = (await medicalRecordService
+            .GetMedicalRecordsByDogIdAsync(kira.Id)).ToList();
+
+        Assert.Equal(2, result.Count);
+        Assert.Equal(newerRecord.Id, result[0].Id);
+        Assert.Equal(olderRecord.Id, result[1].Id);
+    }
 }

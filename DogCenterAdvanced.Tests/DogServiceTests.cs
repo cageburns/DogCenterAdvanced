@@ -204,4 +204,100 @@ public class DogServiceTests
     }
 
 
+
+    [Fact]
+    public async Task IsDogOwnedByUserAsync_WithDifferentUser_ReturnsFalse()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Laura",
+            LastName = "Schneider",
+            PhoneNumber = "123456789",
+            Email = "laura@example.com",
+            IdentityUserId = "user-123"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Rocky",
+            Breed = "German Shepherd",
+            Birthday = new DateTime(2022, 4, 10),
+            MicrochipId = "276098100123456",
+            RegistrationDate = DateTime.Today,
+            Owner = owner
+        };
+
+        context.Dogs.Add(dog);
+        await context.SaveChangesAsync();
+
+        var dogService = new DogService(context);
+
+        var result = await dogService.IsDogOwnedByUserAsync(
+            dog.Id, "user-456");
+
+        Assert.False(result);
+    }
+
+
+
+
+    [Fact]
+    public async Task GetAllDogsAsync_WithSearchQuery_ReturnsMatchingDogs()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Thomas",
+            LastName = "Müller",
+            PhoneNumber = "123456789",
+            Email = "thomas@example.com"
+        };
+
+        var dogs = new List<Dog>
+        {
+            new Dog
+            {
+                Name = "Luna",
+                Breed = "Border Collie",
+                Birthday = new DateTime(2022, 4, 20),
+                MicrochipId = "276098100123456",
+                RegistrationDate = DateTime.Today,
+                Owner = owner
+            },
+            new Dog
+            {
+                Name = "Rocky",
+                Breed = "German Shepherd",
+                Birthday = new DateTime(2021, 8, 12),
+                MicrochipId = "276098100987654",
+                RegistrationDate = DateTime.Today,
+                Owner = owner
+            }
+        };
+
+        context.Dogs.AddRange(dogs);
+        await context.SaveChangesAsync();
+
+        var dogService = new DogService(context);
+
+        var result = await dogService.GetAllDogsAsync("Luna", 1, 10);
+
+        var matchingDog = Assert.Single(result);
+
+        Assert.Equal("Luna", matchingDog.Name);
+        Assert.Equal("Border Collie", matchingDog.Breed);
+        Assert.Equal("Thomas Müller", matchingDog.OwnerName);
+    }
+
 }
