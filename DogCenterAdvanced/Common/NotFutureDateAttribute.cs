@@ -8,7 +8,7 @@ public class NotFutureDateAttribute : ValidationAttribute
     {
         if (value is not DateTime date || date == default || date.Date > DateTime.Today)
         {
-            return new ValidationResult("Date cannot be in the future");
+            return new ValidationResult("The date cannot be in the future.");
         }
 
         return ValidationResult.Success;

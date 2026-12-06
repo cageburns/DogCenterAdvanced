@@ -43,7 +43,7 @@ namespace DogCenterAdvanced.Services
 
             if (schedule == null)
             {
-                throw new ArgumentException("Schedule not found.");
+                throw new ArgumentException("Session not found.");
             }
 
             return new ScheduleDetailsViewModel
@@ -87,12 +87,12 @@ namespace DogCenterAdvanced.Services
 
             if (service == null || !service.DurationMinutes.HasValue || !service.Capacity.HasValue)
             {
-                throw new ArgumentException("N/A");
+                throw new ArgumentException("The selected service does not exist or is missing a duration or capacity.");
             }
 
             if (!model.StartsAt.HasValue || !model.DurationMinutes.HasValue || !model.Capacity.HasValue)
             {
-                throw new ArgumentException("Add start, duration, capacity");
+                throw new ArgumentException("Missing start time, duration, or capacity.");
             }
 
             var schedule = new Schedule
@@ -116,7 +116,7 @@ namespace DogCenterAdvanced.Services
 
             if (schedule == null)
             {
-                throw new ArgumentException("Schedule not found.");
+                throw new ArgumentException("Session not found.");
             }
 
             var createModel = await GetScheduleCreateViewModelAsync();
@@ -141,26 +141,26 @@ namespace DogCenterAdvanced.Services
 
             if (schedule == null)
             {
-                throw new ArgumentException("schedule not found");
+                throw new ArgumentException("Session not found.");
             }
 
             var service = await _context.Services.FirstOrDefaultAsync(s => s.Id == model.ServiceId);
 
             if (service == null)
             {
-                throw new ArgumentException("service not found");
+                throw new ArgumentException("The selected service does not exist.");
             }
 
             if (!model.StartsAt.HasValue || !model.DurationMinutes.HasValue || !model.Capacity.HasValue)
             {
-                throw new ArgumentException("Add start, duration, capacity");
+                throw new ArgumentException("Missing start time, duration, or capacity.");
             }
 
             int approvedCount = await _context.DogSchedules.CountAsync(ds => ds.ScheduleId == model.Id && ds.Status == EnrollmentStatus.Approved);
 
             if (model.Capacity.Value < approvedCount)
             {
-                throw new InvalidOperationException("Capacity exceeded");
+                throw new InvalidOperationException("Session capacity cannot be reduced below the number of approved enrollments.");
             }
 
             schedule.ServiceId = model.ServiceId;
@@ -180,7 +180,7 @@ namespace DogCenterAdvanced.Services
 
             if (schedule == null)
             {
-                throw new ArgumentException("Schedule not found");
+                throw new ArgumentException("Session not found.");
             }
 
             _context.Schedules.Remove(schedule);

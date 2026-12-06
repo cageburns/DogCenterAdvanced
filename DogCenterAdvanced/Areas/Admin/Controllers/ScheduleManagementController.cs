@@ -51,7 +51,7 @@ public class ScheduleManagementController : Controller
             return View(model);
         }
 
-        TempData["SuccessMessage"] = "Schedule created";
+        TempData["SuccessMessage"] = "Session created successfully!";
 
         return RedirectToAction("Details", "Services", new { area = "", id = model.ServiceId });
     }
@@ -94,7 +94,7 @@ public class ScheduleManagementController : Controller
         {
             await _scheduleService.EditScheduleAsync(model);
 
-            TempData["SuccessMessage"] = "Schedule updated";
+            TempData["SuccessMessage"] = "Session updated successfully!";
 
             return RedirectToAction("Details", "Schedules", new { area = "", id = model.Id });
         }
@@ -124,7 +124,7 @@ public class ScheduleManagementController : Controller
         {
             await _scheduleService.DeleteScheduleAsync(id);
 
-            TempData["SuccessMessage"] = "Schedule deleted successfully!";
+            TempData["SuccessMessage"] = "Session deleted successfully!";
 
             return RedirectToAction("Index", "Schedules", new { area = "" });
         }

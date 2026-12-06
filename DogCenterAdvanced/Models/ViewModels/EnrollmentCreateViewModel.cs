@@ -8,7 +8,7 @@ namespace DogCenterAdvanced.Models.ViewModels
         [Range(1, int.MaxValue)]
         public int ScheduleId { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "select dog")]
+        [Range(1, int.MaxValue, ErrorMessage = "Please select the dog you want to enroll.")]
         public int DogId { get; set; }
 
         public IEnumerable<SelectListItem> AvailableDogs { get; set; } = new List<SelectListItem>();

@@ -42,7 +42,7 @@ public class DogManagementController : Controller
 
         await _dogService.CreateDogAsync(model);
 
-        TempData["SuccessMessage"] = "Dog record created successfully!";
+        TempData["SuccessMessage"] = "Dog registered successfully!";
 
         return RedirectToAction("Index", "Dogs", new { area = "" });
     }
@@ -88,7 +88,7 @@ public class DogManagementController : Controller
 
             await _dogService.EditDogAsync(model);
 
-            TempData["SuccessMessage"] = "Dog updated successfully!";
+            TempData["SuccessMessage"] = "Dog information updated successfully!";
 
             return RedirectToAction("Index", "Dogs", new { area = "" });
         }
@@ -109,7 +109,7 @@ public class DogManagementController : Controller
         {
             await _dogService.DeleteDogAsync(id);
 
-            TempData["SuccessMessage"] = "Dog record deleted successfully!";
+            TempData["SuccessMessage"] = "Dog record deleted!";
 
             return RedirectToAction("Index", "Dogs", new { area = "" });
         }

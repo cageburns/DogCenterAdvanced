@@ -86,7 +86,7 @@ namespace DogCenterAdvanced.Services
 
             if (service == null)
             {
-                throw new ArgumentException("Service not found");
+                throw new ArgumentException("Service not found.");
             }
 
             return new ServiceEditViewModel
@@ -107,7 +107,7 @@ namespace DogCenterAdvanced.Services
 
             if (service == null)
             {
-                throw new ArgumentException("Service not found");
+                throw new ArgumentException("Service not found.");
             }
 
             service.ServiceName = model.ServiceName;

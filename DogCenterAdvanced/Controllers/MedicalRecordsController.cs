@@ -144,7 +144,7 @@ public class MedicalRecordsController : Controller
         {
             int dogId = await _medicalRecordService.DeleteMedicalRecordAsync(id);
 
-            TempData["SuccessMessage"] = "Medical record deleted successfully!";
+            TempData["SuccessMessage"] = "Medical record deleted!";
 
             return RedirectToAction("Details", "Dogs", new { id = dogId });
         }

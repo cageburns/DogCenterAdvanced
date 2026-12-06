@@ -108,7 +108,7 @@ public class EnrollmentsController : Controller
         {
             await _enrollmentService.CancelEnrollmentAsync(dogId, scheduleId, identityUserId, User.IsInRole("Admin"));
 
-            TempData["SuccessMessage"] = "Cancelled successfully";
+            TempData["SuccessMessage"] = "Enrollment cancelled successfully!";
         }
         catch (ArgumentException)
         {

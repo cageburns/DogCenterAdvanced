@@ -42,7 +42,7 @@ namespace DogCenterAdvanced.Areas.Admin.Controllers
                 {
                     await _enrollmentService.UpdateEnrollmentsAsync(model);
 
-                    TempData["SuccessMessage"] = "Enrollments updated successfully!";
+                    TempData["SuccessMessage"] = "Enrollment details updated successfully!";
 
                     return RedirectToAction(nameof(Index), new { scheduleId = model.ScheduleId });
                 }

@@ -6,7 +6,7 @@ namespace DogCenterAdvanced.Models.ViewModels;
 
 public class MedicalRecordCreateViewModel
 {
-    [Range(1, int.MaxValue, ErrorMessage = "Missing dog")]
+    [Range(1, int.MaxValue, ErrorMessage = "Select the dog this record will belong to.")]
     public int DogId { get; set; }
 
     [ValidateNever]

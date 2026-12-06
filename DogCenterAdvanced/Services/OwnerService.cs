@@ -78,7 +78,7 @@ public class OwnerService : IOwnerService
 
         if (owner == null)
         {
-            throw new ArgumentException("Person not found.");
+            throw new ArgumentException("Owner not found.");
         }
 
         return new OwnerDetailsViewModel
@@ -170,15 +170,14 @@ public class OwnerService : IOwnerService
 
             if (user == null || !await _userManager.IsInRoleAsync(user, "User"))
             {
-                throw new InvalidOperationException("Invalid user account");
+                throw new InvalidOperationException("This is not a valid login account.");
             }
 
             bool alreadyLinked = await _context.Owners.AnyAsync(o => o.IdentityUserId == model.IdentityUserId);
 
             if (alreadyLinked)
             {
-                throw new InvalidOperationException(
-                    "This login account is already linked to another owner.");
+                throw new InvalidOperationException("This login account is already linked to another owner.");
             }
         }
 
@@ -204,7 +203,7 @@ public class OwnerService : IOwnerService
 
         if (owner == null)
         {
-            throw new ArgumentException("Person not found.");
+            throw new ArgumentException("Owner not found.");
         }
         var users = await _userManager.GetUsersInRoleAsync("User");
 
@@ -241,7 +240,7 @@ public class OwnerService : IOwnerService
 
         if (owner == null)
         {
-            throw new ArgumentException("Person no longer exists.");
+            throw new ArgumentException("Owner no longer exists.");
         }
 
         if (!string.IsNullOrEmpty(model.IdentityUserId))
@@ -250,7 +249,7 @@ public class OwnerService : IOwnerService
 
             if (user == null || !await _userManager.IsInRoleAsync(user, "User"))
             {
-                throw new InvalidOperationException("Invalid login account");
+                throw new InvalidOperationException("This is not a valid login account.");
             }
 
             bool alreadyLinked = await _context.Owners
@@ -258,8 +257,7 @@ public class OwnerService : IOwnerService
 
             if (alreadyLinked)
             {
-                throw new InvalidOperationException(
-                    "This login account is already linked to another owner");
+                throw new InvalidOperationException("This login account is already linked to another owner.");
             }
         }
 

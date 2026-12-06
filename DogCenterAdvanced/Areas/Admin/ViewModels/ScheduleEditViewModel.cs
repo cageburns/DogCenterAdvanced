@@ -8,7 +8,7 @@ namespace DogCenterAdvanced.Areas.Admin.ViewModels
     {
         public int Id { get; set; }
 
-        [Range(1, int.MaxValue, ErrorMessage = "Select a service")]
+        [Range(1, int.MaxValue, ErrorMessage = "Please select a service.")]
         public int ServiceId { get; set; }
 
         public IEnumerable<ScheduleServiceOptionViewModel> AvailableServices { get; set; } = new List<ScheduleServiceOptionViewModel>();

@@ -100,7 +100,7 @@ public class ServiceManagementController : Controller
         {
             await _serviceService.DeleteServiceAsync(id);
 
-            TempData["SuccessMessage"] = "Service deleted successfully!";
+            TempData["SuccessMessage"] = "Service deleted!";
 
             return RedirectToAction("Index", "Services", new { area = "" });
         }

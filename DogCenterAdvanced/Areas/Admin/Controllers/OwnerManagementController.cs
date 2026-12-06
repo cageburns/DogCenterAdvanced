@@ -53,7 +53,7 @@ public class OwnerManagementController : Controller
             return View(model);
         }
 
-        TempData["SuccessMessage"] = "Person recordcreated successfully!";
+        TempData["SuccessMessage"] = "Owner record created successfully!";
 
         return RedirectToAction("Index", "Owners", new { area = "" });
     }
@@ -98,7 +98,7 @@ public class OwnerManagementController : Controller
 
             await _ownerService.EditOwnerAsync(model);
 
-            TempData["SuccessMessage"] = "Person record updated successfully!";
+            TempData["SuccessMessage"] = "Owner record updated successfully!";
 
             return RedirectToAction("Index", "Owners", new { area = "" });
         }

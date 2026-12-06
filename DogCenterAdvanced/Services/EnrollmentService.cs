@@ -24,7 +24,7 @@ namespace DogCenterAdvanced.Services
 
             if (!scheduleExists)
             {
-                throw new ArgumentException("not found");
+                throw new ArgumentException("The selected session could not be found. Refresh the session list and try again.");
             }
 
             var dogsQuery = _context.Dogs.AsQueryable();
@@ -59,26 +59,26 @@ namespace DogCenterAdvanced.Services
 
             if (schedule == null)
             {
-                throw new ArgumentException("Schedule not found");
+                throw new ArgumentException("Session not found.");
             }
 
             if (!isAdmin && schedule.StartsAt <= DateTime.Now)
             {
-                throw new InvalidOperationException("past session");
+                throw new InvalidOperationException("Enrollment is not allowed after the session has started.");
             }
 
             bool dogExists = await _context.Dogs.AnyAsync(d => d.Id == model.DogId && (isAdmin || d.Owner.IdentityUserId == identityUserId));
 
             if (!dogExists)
             {
-                throw new ArgumentException("Dog not found");
+                throw new ArgumentException("Dog not found.");
             }
 
             bool alreadyEnrolled = await _context.DogSchedules.AnyAsync(ds => ds.DogId == model.DogId && ds.ScheduleId == model.ScheduleId);
 
             if (alreadyEnrolled)
             {
-                throw new InvalidOperationException("already enrolled");
+                throw new InvalidOperationException("This dog is already enrolled in this session.");
             }
 
             if (isAdmin)
@@ -87,7 +87,7 @@ namespace DogCenterAdvanced.Services
 
                 if (approvedCount >= schedule.Capacity)
                 {
-                    throw new InvalidOperationException("already at maximum capacity");
+                    throw new InvalidOperationException("This session is already full.");
                 }
             }
 
@@ -116,7 +116,7 @@ namespace DogCenterAdvanced.Services
 
             if (schedule == null)
             {
-                throw new ArgumentException("Schedule not found");
+                throw new ArgumentException("Session not found.");
             }
 
             var enrollments = await _context.DogSchedules
@@ -150,7 +150,7 @@ namespace DogCenterAdvanced.Services
 
             if (schedule == null)
             {
-                throw new ArgumentException("Schedule not found");
+                throw new ArgumentException("Session not found.");
             }
 
             var submittedDogIds = model.Enrollments.Select(e => e.DogId).ToList();
@@ -159,24 +159,24 @@ namespace DogCenterAdvanced.Services
                 submittedDogIds.Distinct().Count() != submittedDogIds.Count ||
                 schedule.DogSchedules.Any(ds => !submittedDogIds.Contains(ds.DogId)))
             {
-                throw new ArgumentException("invalid or outdated");
+                throw new ArgumentException("The enrollment list has changed. Please refresh the page.");
             }
 
             if (model.Enrollments.Any(e => !Enum.IsDefined(e.Status)))
             {
-                throw new ArgumentException("Invalid status");
+                throw new ArgumentException("An invalid enrollment status was submitted.");
             }
 
             if (model.Enrollments.Any(e => e.HasAttended && e.Status != EnrollmentStatus.Approved))
             {
-                throw new InvalidOperationException("Was not approved");
+                throw new InvalidOperationException("Only approved dogs can be marked as having attended.");
             }
                         
             int approvedCount = model.Enrollments.Count(e => e.Status == EnrollmentStatus.Approved);
 
             if (approvedCount > schedule.Capacity)
             {
-                throw new InvalidOperationException("Session capacity exceeded.");
+                throw new InvalidOperationException("The number of approved enrollments exceeds the session capacity.");
             }
 
             foreach (var enrollment in schedule.DogSchedules)
@@ -241,24 +241,19 @@ namespace DogCenterAdvanced.Services
                 .Include(ds => ds.Schedule)
                 .FirstOrDefaultAsync(ds => ds.DogId == dogId && ds.ScheduleId == scheduleId);
 
-            if (enrollment == null)
+            if (enrollment == null || (!isAdmin && enrollment.Dog.Owner.IdentityUserId != identityUserId))
             {
-                throw new ArgumentException("Not found");
-            }
-
-            if (!isAdmin && enrollment.Dog.Owner.IdentityUserId != identityUserId)
-            {
-                throw new ArgumentException("Not found.");
+                throw new ArgumentException("Enrollment not found.");
             }
 
             if (enrollment.Schedule.StartsAt <= DateTime.Now)
             {
-                throw new InvalidOperationException("Class has started");
+                throw new InvalidOperationException("Enrollments cannot be cancelled after the session has started.");
             }
 
             if (enrollment.HasAttended)
             {
-                throw new InvalidOperationException("Already attended");
+                throw new InvalidOperationException("This dog has already attended the session. Enrollment cannot be cancelled.");
             }
 
             _context.DogSchedules.Remove(enrollment);

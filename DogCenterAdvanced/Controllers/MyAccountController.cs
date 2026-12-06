@@ -86,7 +86,7 @@ public class MyAccountController : Controller
         {
             await _ownerService.EditMyAccountAsync(identityUserId, model);
 
-            TempData["SuccessMessage"] = "Contact information updated successfully!";
+            TempData["SuccessMessage"] = "Your contact information has been updated!";
 
             return RedirectToAction(nameof(Index));
         }
