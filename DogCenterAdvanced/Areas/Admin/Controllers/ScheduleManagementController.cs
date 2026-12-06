@@ -98,6 +98,16 @@ public class ScheduleManagementController : Controller
 
             return RedirectToAction("Details", "Schedules", new { area = "", id = model.Id });
         }
+        catch (InvalidOperationException ex)
+        {
+            ModelState.AddModelError(nameof(model.Capacity), ex.Message);
+
+            var createModel = await _scheduleService.GetScheduleCreateViewModelAsync();
+
+            model.AvailableServices = createModel.AvailableServices;
+
+            return View(model);
+        }
         catch (ArgumentException)
         {
             return NotFound();

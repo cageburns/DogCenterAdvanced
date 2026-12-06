@@ -1,5 +1,7 @@
 ﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
 using DogCenterAdvanced.Data;
+using DogCenterAdvanced.Models.Entities;
+using DogCenterAdvanced.Models.Enums;
 using DogCenterAdvanced.Services;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
@@ -326,4 +328,103 @@ public class ScheduleServiceTests
 
         Assert.Empty(context.Schedules);
     }
+
+
+    [Fact]
+    public async Task EditScheduleAsync_WithCapacityBelowApprovedEnrollmentCount_ThrowsInvalidOperationException()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Laura",
+            LastName = "Schneider",
+            PhoneNumber = "123456789",
+            Email = "laura@example.com"
+        };
+
+        var firstDog = new Dog
+        {
+            Name = "Rocky",
+            Breed = "German Shepherd",
+            Birthday = DateTime.Today.AddYears(-4),
+            RegistrationDate = DateTime.Today,
+            Owner = owner
+        };
+
+        var secondDog = new Dog
+        {
+            Name = "Bella",
+            Breed = "Labrador",
+            Birthday = DateTime.Today.AddYears(-3),
+            RegistrationDate = DateTime.Today,
+            Owner = owner
+        };
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 100m,
+            DurationMinutes = 60,
+            Capacity = 5
+        };
+
+        var schedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(10),
+            EndsAt = DateTime.Now.AddDays(10).AddHours(1),
+            Capacity = 5,
+            Location = "Training Field"
+        };
+
+        context.Dogs.AddRange(firstDog, secondDog);
+        context.Schedules.Add(schedule);
+        await context.SaveChangesAsync();
+
+        context.DogSchedules.AddRange(
+            new DogSchedule
+            {
+                DogId = firstDog.Id,
+                ScheduleId = schedule.Id,
+                Status = EnrollmentStatus.Approved
+            },
+            new DogSchedule
+            {
+                DogId = secondDog.Id,
+                ScheduleId = schedule.Id,
+                Status = EnrollmentStatus.Approved
+            });
+
+        await context.SaveChangesAsync();
+
+        var scheduleService = new ScheduleService(context);
+
+        var model = new ScheduleEditViewModel
+        {
+            Id = schedule.Id,
+            ServiceId = service.Id,
+            StartsAt = schedule.StartsAt,
+            DurationMinutes = 60,
+            Capacity = 1,
+            Location = schedule.Location
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => scheduleService.EditScheduleAsync(model));
+
+        var savedSchedule = await context.Schedules.SingleAsync();
+
+        Assert.Equal(5, savedSchedule.Capacity);
+
+        var enrollments = await context.DogSchedules.ToListAsync();
+
+        Assert.Equal(2, enrollments.Count);
+        Assert.All(enrollments, e => Assert.Equal(EnrollmentStatus.Approved, e.Status));
+    }
+
 }

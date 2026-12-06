@@ -2,6 +2,7 @@
 using DogCenterAdvanced.Areas.Admin.ViewModels;
 using DogCenterAdvanced.Models.ViewModels;
 using DogCenterAdvanced.Models.Entities;
+using DogCenterAdvanced.Models.Enums;
 using Microsoft.EntityFrameworkCore;
 
 namespace DogCenterAdvanced.Services
@@ -153,6 +154,13 @@ namespace DogCenterAdvanced.Services
             if (!model.StartsAt.HasValue || !model.DurationMinutes.HasValue || !model.Capacity.HasValue)
             {
                 throw new ArgumentException("Add start, duration, capacity");
+            }
+
+            int approvedCount = await _context.DogSchedules.CountAsync(ds => ds.ScheduleId == model.Id && ds.Status == EnrollmentStatus.Approved);
+
+            if (model.Capacity.Value < approvedCount)
+            {
+                throw new InvalidOperationException("Capacity exceeded");
             }
 
             schedule.ServiceId = model.ServiceId;
