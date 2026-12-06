@@ -377,4 +377,113 @@ public class OwnerServiceTests
         Assert.Equal("Laura", updatedOwner.FirstName);
         Assert.Equal("Schneider", updatedOwner.LastName);
     }
+
+
+    
+    [Fact]
+    public async Task CreateOwnerAsync_WithAlreadyLinkedUser_ThrowsInvalidOperationException()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        context.Owners.Add(new Owner
+        {
+            FirstName = "Laura",
+            LastName = "Schneider",
+            PhoneNumber = "123456789",
+            Email = "laura@example.com",
+            IdentityUserId = "user-123"
+        });
+
+        await context.SaveChangesAsync();
+
+        var identityUser = new IdentityUser
+        {
+            Id = "user-123",
+            Email = "laura@example.com"
+        };
+
+        var userStore = new Mock<IUserStore<IdentityUser>>();
+
+        var userManager = new Mock<UserManager<IdentityUser>>(
+            userStore.Object,
+            null!, null!, null!, null!,
+            null!, null!, null!, null!
+        );
+
+        userManager
+            .Setup(m => m.FindByIdAsync("user-123"))
+            .ReturnsAsync(identityUser);
+
+        userManager
+            .Setup(m => m.IsInRoleAsync(identityUser, "User"))
+            .ReturnsAsync(true);
+
+        var ownerService = new OwnerService(context, userManager.Object);
+
+        var model = new OwnerCreateViewModel
+        {
+            FirstName = "Anna",
+            LastName = "Weber",
+            PhoneNumber = "987654321",
+            Email = "anna@example.com",
+            IdentityUserId = "user-123"
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => ownerService.CreateOwnerAsync(model));
+
+        Assert.Single(context.Owners);
+    }
+
+
+
+    [Fact]
+    public async Task CreateOwnerAsync_WithUserWithoutUserRole_ThrowsInvalidOperationException()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var identityUser = new IdentityUser
+        {
+            Id = "admin-123",
+            Email = "admin@example.com"
+        };
+
+        var userStore = new Mock<IUserStore<IdentityUser>>();
+
+        var userManager = new Mock<UserManager<IdentityUser>>(
+            userStore.Object,
+            null!, null!, null!, null!,
+            null!, null!, null!, null!
+        );
+
+        userManager
+            .Setup(m => m.FindByIdAsync("admin-123"))
+            .ReturnsAsync(identityUser);
+
+        userManager
+            .Setup(m => m.IsInRoleAsync(identityUser, "User"))
+            .ReturnsAsync(false);
+
+        var ownerService = new OwnerService(context, userManager.Object);
+
+        var model = new OwnerCreateViewModel
+        {
+            FirstName = "Anna",
+            LastName = "Weber",
+            PhoneNumber = "123456789",
+            Email = "anna@example.com",
+            IdentityUserId = "admin-123"
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => ownerService.CreateOwnerAsync(model));
+
+        Assert.Empty(context.Owners);
+    }
 }
