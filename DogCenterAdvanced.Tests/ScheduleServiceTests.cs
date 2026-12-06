@@ -352,6 +352,7 @@ public class ScheduleServiceTests
             Name = "Rocky",
             Breed = "German Shepherd",
             Birthday = DateTime.Today.AddYears(-4),
+            MicrochipId = "123456789012345",
             RegistrationDate = DateTime.Today,
             Owner = owner
         };
@@ -361,6 +362,7 @@ public class ScheduleServiceTests
             Name = "Bella",
             Breed = "Labrador",
             Birthday = DateTime.Today.AddYears(-3),
+            MicrochipId = "123456789012346",
             RegistrationDate = DateTime.Today,
             Owner = owner
         };
@@ -371,7 +373,8 @@ public class ScheduleServiceTests
             ServiceType = "School",
             Price = 100m,
             DurationMinutes = 60,
-            Capacity = 5
+            Capacity = 5,
+            Description = "Basic obedience training for dogs."
         };
 
         var schedule = new Schedule

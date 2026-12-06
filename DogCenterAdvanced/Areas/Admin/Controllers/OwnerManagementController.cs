@@ -84,18 +84,18 @@ public class OwnerManagementController : Controller
         if (id != model.Id)
         {
             return BadRequest();
-        }
-
-        if (!ModelState.IsValid)
-        {
-            var editModel = await _ownerService.GetOwnerForEditAsync(id);
-            model.AvailableUsers = editModel.AvailableUsers;
-
-            return View(model);
-        }
+        }        
 
         try
         {
+            if (!ModelState.IsValid)
+            {
+                var editModel = await _ownerService.GetOwnerForEditAsync(id);
+                model.AvailableUsers = editModel.AvailableUsers;
+
+                return View(model);
+            }
+
             await _ownerService.EditOwnerAsync(model);
 
             TempData["SuccessMessage"] = "Person record updated successfully!";

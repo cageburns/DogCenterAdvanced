@@ -55,19 +55,19 @@ public class EnrollmentsController : Controller
             return Unauthorized();
         }
 
-        bool isAdmin = User.IsInRole("Admin");
-
-        if (!ModelState.IsValid)
-        {
-            var createModel = await _enrollmentService.GetEnrollmentCreateViewModelAsync(model.ScheduleId, identityUserId, isAdmin);
-
-            model.AvailableDogs = createModel.AvailableDogs;
-
-            return View(model);
-        }
+        bool isAdmin = User.IsInRole("Admin");              
 
         try
         {
+            if (!ModelState.IsValid)
+            {
+                var createModel = await _enrollmentService.GetEnrollmentCreateViewModelAsync(model.ScheduleId, identityUserId, isAdmin);
+
+                model.AvailableDogs = createModel.AvailableDogs;
+
+                return View(model);
+            }
+
             await _enrollmentService.CreateEnrollmentAsync(model, identityUserId, isAdmin);
 
             TempData["SuccessMessage"] = isAdmin
