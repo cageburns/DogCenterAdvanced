@@ -486,4 +486,75 @@ public class OwnerServiceTests
 
         Assert.Empty(context.Owners);
     }
+
+
+
+    [Fact]
+    public async Task EditOwnerAsync_WithAlreadyLinkedUser_ThrowsInvalidOperationException()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var firstOwner = new Owner
+        {
+            FirstName = "Laura",
+            LastName = "Schneider",
+            PhoneNumber = "123456789",
+            Email = "laura@example.com",
+            IdentityUserId = "user-123"
+        };
+
+        var secondOwner = new Owner
+        {
+            FirstName = "Anna",
+            LastName = "Weber",
+            PhoneNumber = "987654321",
+            Email = "anna@example.com"
+        };
+
+        context.Owners.AddRange(firstOwner, secondOwner);
+        await context.SaveChangesAsync();
+
+        var identityUser = new IdentityUser
+        {
+            Id = "user-123",
+            Email = "laura@example.com"
+        };
+
+        var userStore = new Mock<IUserStore<IdentityUser>>();
+
+        var userManager = new Mock<UserManager<IdentityUser>>(
+            userStore.Object,
+            null!, null!, null!, null!,
+            null!, null!, null!, null!);
+
+        userManager
+            .Setup(m => m.FindByIdAsync("user-123"))
+            .ReturnsAsync(identityUser);
+
+        userManager
+            .Setup(m => m.IsInRoleAsync(identityUser, "User"))
+            .ReturnsAsync(true);
+
+        var ownerService = new OwnerService(context, userManager.Object);
+
+        var model = new OwnerEditViewModel
+        {
+            Id = secondOwner.Id,
+            FirstName = "Anna",
+            LastName = "Weber",
+            PhoneNumber = "987654321",
+            Email = "anna@example.com",
+            IdentityUserId = "user-123"
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => ownerService.EditOwnerAsync(model));
+
+        var unchangedOwner = await context.Owners.SingleAsync(o => o.Id == secondOwner.Id);
+
+        Assert.Null(unchangedOwner.IdentityUserId);
+    }
 }
