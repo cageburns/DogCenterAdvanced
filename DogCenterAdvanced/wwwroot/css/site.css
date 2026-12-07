@@ -94,6 +94,16 @@ a:not(.btn):not(.nav-link):not(.navbar-brand) {
     color: #315b40;
 }
 
-    a:not(.btn):not(.nav-link):not(.navbar-brand):hover {
-        color: #234630;
-    }
+a:not(.btn):not(.nav-link):not(.navbar-brand):hover {
+    color: #234630;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+.validation-summary-errors ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}

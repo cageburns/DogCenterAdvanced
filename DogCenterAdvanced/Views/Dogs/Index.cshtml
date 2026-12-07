@@ -11,13 +11,6 @@
 </p>
 
 
-@if (TempData["SuccessMessage"] is string message)
-{
-    <div class="alert alert-success" role="alert">
-        @message
-    </div>
-}
-
 <form asp-controller="Dogs"
       asp-action="Index"
       method="get"

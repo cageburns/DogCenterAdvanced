@@ -6,12 +6,6 @@
 
 <h1>Find out more about our services by clicking on a category below:</h1>
 
-@if (TempData["SuccessMessage"] is string message)
-{
-    <div class="alert alert-success" role="alert">
-        @message
-    </div>
-}
 
 @if (Model.Any())
 {
