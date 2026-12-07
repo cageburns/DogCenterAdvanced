@@ -20,31 +20,121 @@
 
 @if (Model.Any())
 {
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Service</th>
-                <th>Starts</th>
-                <th>Ends</th>
-                <th>Capacity</th>
-                <th>Location</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var schedule in Model)
-            {
+    <div class="table-responsive rounded border">
+        <table class="table table-striped mb-0 align-middle">
+            <thead>
                 <tr>
-                    <td>
-                        <a asp-action="Details" asp-route-id="@schedule.Id"> @schedule.ServiceName </a>
-                    </td>
-                    <td>@schedule.StartsAt.ToString("dddd, dd MMM yyyy HH:mm")</td>
-                    <td>@schedule.EndsAt.ToString("dddd, dd MMM yyyy HH:mm")</td>
-                    <td>@schedule.Capacity</td>
-                    <td>@schedule.Location</td>
+                    <th>Service</th>
+                    <th>Starts</th>
+                    <th>Location</th>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <th style="width: 1%;">Manage</th>
+                    }
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var schedule in Model)
+                {
+                    <tr>
+                        <td>
+                            <a asp-action="Details"
+                               asp-route-id="@schedule.Id">
+                                @schedule.ServiceName
+                            </a>
+                        </td>
+                        <td>@schedule.StartsAt.ToString("dddd, dd MMM yyyy HH:mm")</td>
+                        <td>@schedule.Location</td>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <td>
+                                <div class="d-flex gap-2 text-nowrap">
+                                    <a asp-area="Admin"
+                                       asp-controller="ScheduleManagement"
+                                       asp-action="Edit"
+                                       asp-route-id="@schedule.Id"
+                                       class="btn btn-primary btn-sm">
+                                        Edit
+                                    </a>
+
+                                    <button type="button"
+                                            class="btn btn-danger btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#cancelScheduleModal-@schedule.Id">
+                                        Cancel
+                                    </button>
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@schedule.Id"
+                                       class="btn btn-secondary btn-sm">
+                                        More
+                                    </a>
+                                </div>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (User.IsInRole("Admin"))
+    {
+        @foreach (var schedule in Model)
+        {
+            <div class="modal fade"
+                 id="cancelScheduleModal-@schedule.Id"
+                 tabindex="-1"
+                 aria-hidden="true">
+
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+
+                        <div class="modal-header">
+                            <h5 class="modal-title">Cancel Session</h5>
+
+                            <button type="button"
+                                    class="btn-close"
+                                    data-bs-dismiss="modal"
+                                    aria-label="Close">
+                            </button>
+                        </div>
+
+                        <div class="modal-body">
+                            <p>
+                                Are you sure you want to cancel the
+                                <strong>@schedule.ServiceName</strong>
+                                session scheduled for
+                                <strong>@schedule.StartsAt.ToString("dddd, dd MMM yyyy HH:mm")</strong>?
+                            </p>
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    data-bs-dismiss="modal">
+                                Keep Session
+                            </button>
+
+                            <form asp-area="Admin"
+                                  asp-controller="ScheduleManagement"
+                                  asp-action="Delete"
+                                  asp-route-id="@schedule.Id"
+                                  method="post">
+                                <button type="submit"
+                                        class="btn btn-danger">
+                                    Confirm
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        }
+    }
 }
 else
 {

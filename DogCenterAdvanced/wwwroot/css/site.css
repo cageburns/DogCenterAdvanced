@@ -47,9 +47,14 @@ body {
     --dc-brown: #754830;
 }
 
-.card, .list-group-item, .modal-content,
+.card, .list-group-item,
 .bg-white, .bg-light {
     background-color: var(--dc-sage) !important;
+    border-color: #aabca4;
+}
+
+.modal-content {
+    background-color: rgba(220, 234, 211, 0.85);
     border-color: #aabca4;
 }
 
@@ -90,6 +95,18 @@ body {
     --bs-btn-hover-border-color: var(--dc-brown);
 }
 
+.btn-manage {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #92743f;
+    --bs-btn-border-color: #92743f;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #765d32;
+    --bs-btn-hover-border-color: #765d32;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #765d32;
+    --bs-btn-active-border-color: #765d32;
+}
+
 a:not(.btn):not(.nav-link):not(.navbar-brand) {
     color: #315b40;
 }
@@ -106,4 +123,13 @@ a:not(.btn):not(.nav-link):not(.navbar-brand):hover {
     list-style: none;
     padding-left: 0;
     margin-bottom: 0;
+}
+
+
+input.form-control[list] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 16px 12px;
+    padding-right: 2.25rem;
 }
