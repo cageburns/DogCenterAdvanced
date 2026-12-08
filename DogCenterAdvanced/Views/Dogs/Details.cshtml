@@ -7,7 +7,7 @@
 <h1>Dog Details</h1>
 
 <p class="text-muted">
-    View dog information and owner details.
+    View the dog's profile, medical records and enrollment history.
 </p>
 
 <div class="bg-white p-4 rounded mt-3" style="max-width: 650px;">
@@ -188,11 +188,11 @@ else
                 </span>
 
                 <span class="ms-2">
-                    Status @enrollment.Status
+                    Status: @enrollment.Status
                 </span>
 
                 <span class="ms-2">
-                    Attended @(enrollment.HasAttended ? "Yes" : "No")
+                    Attended: @(enrollment.HasAttended ? "Yes" : "No")
                 </span>
 
                 @if ((User.IsInRole("Admin") || User.IsInRole("User")) && enrollment.StartsAt > DateTime.Now && !enrollment.HasAttended)
@@ -274,6 +274,6 @@ else
 else
 {
     <p class="text-muted">
-        No enrollments
+        No enrollments recorded for this dog.
     </p>
 }
