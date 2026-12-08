@@ -33,4 +33,6 @@ public class Dog
     public ICollection<MedicalRecord> MedicalRecords { get; set; } = new List<MedicalRecord>();
 
     public ICollection<DogSchedule> DogSchedules { get; set; } = new List<DogSchedule>();
+
+    public bool IsArchived { get; set; } = false;
 }

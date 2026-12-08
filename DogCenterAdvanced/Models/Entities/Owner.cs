@@ -33,4 +33,6 @@ public class Owner
 
     [MaxLength(ValidationConstants.LongTextMaxLength)]
     public string? Notes { get; set; }
+
+    public bool IsArchived { get; set; } = false;
 }

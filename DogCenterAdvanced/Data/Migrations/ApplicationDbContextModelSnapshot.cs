@@ -38,6 +38,9 @@ namespace DogCenterAdvanced.Data.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
                     b.Property<bool>("IsVip")
                         .HasColumnType("bit");
 
@@ -76,6 +79,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1,
                             Birthday = new DateTime(2023, 3, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = true,
                             MicrochipId = "276098100123456",
                             Name = "Onyx",
@@ -88,6 +92,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1001,
                             Birthday = new DateTime(2021, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = true,
                             MicrochipId = "276098100300000",
                             Name = "Rex",
@@ -100,6 +105,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1002,
                             Birthday = new DateTime(2022, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300001",
                             Name = "Luna",
@@ -112,6 +118,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1003,
                             Birthday = new DateTime(2023, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300002",
                             Name = "Bella",
@@ -124,6 +131,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1004,
                             Birthday = new DateTime(2024, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300003",
                             Name = "Rocky",
@@ -136,6 +144,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1005,
                             Birthday = new DateTime(2021, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300004",
                             Name = "Charlie",
@@ -148,6 +157,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1006,
                             Birthday = new DateTime(2022, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300005",
                             Name = "Milo",
@@ -160,6 +170,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1007,
                             Birthday = new DateTime(2023, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = true,
                             MicrochipId = "276098100300006",
                             Name = "Nala",
@@ -172,6 +183,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1008,
                             Birthday = new DateTime(2024, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300007",
                             Name = "Bruno",
@@ -184,6 +196,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1009,
                             Birthday = new DateTime(2021, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300008",
                             Name = "Kira",
@@ -196,6 +209,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1010,
                             Birthday = new DateTime(2022, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300009",
                             Name = "Buddy",
@@ -208,6 +222,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1011,
                             Birthday = new DateTime(2023, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300010",
                             Name = "Zeus",
@@ -220,6 +235,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1012,
                             Birthday = new DateTime(2024, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300011",
                             Name = "Ruby",
@@ -232,6 +248,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1013,
                             Birthday = new DateTime(2021, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = true,
                             MicrochipId = "276098100300012",
                             Name = "Oscar",
@@ -244,6 +261,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1014,
                             Birthday = new DateTime(2022, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300013",
                             Name = "Maya",
@@ -256,6 +274,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1015,
                             Birthday = new DateTime(2023, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "German Shepherd",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300014",
                             Name = "Leo",
@@ -268,6 +287,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1016,
                             Birthday = new DateTime(2024, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Labrador Retriever",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300015",
                             Name = "Max",
@@ -280,6 +300,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1017,
                             Birthday = new DateTime(2021, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Golden Retriever",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300016",
                             Name = "Daisy",
@@ -292,6 +313,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1018,
                             Birthday = new DateTime(2022, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Border Collie",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300017",
                             Name = "Cooper",
@@ -304,6 +326,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1019,
                             Birthday = new DateTime(2023, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Beagle",
+                            IsArchived = false,
                             IsVip = true,
                             MicrochipId = "276098100300018",
                             Name = "Shadow",
@@ -316,6 +339,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1020,
                             Birthday = new DateTime(2024, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Rottweiler",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300019",
                             Name = "Teddy",
@@ -328,6 +352,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1021,
                             Birthday = new DateTime(2021, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Labrador Retriever",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300020",
                             Name = "Nova",
@@ -340,6 +365,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1022,
                             Birthday = new DateTime(2022, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Golden Retriever",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300021",
                             Name = "Simba",
@@ -352,6 +378,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1023,
                             Birthday = new DateTime(2023, 11, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Border Collie",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300022",
                             Name = "Bailey",
@@ -364,6 +391,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1024,
                             Birthday = new DateTime(2024, 12, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Beagle",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300023",
                             Name = "Coco",
@@ -376,6 +404,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1025,
                             Birthday = new DateTime(2021, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Rottweiler",
+                            IsArchived = false,
                             IsVip = true,
                             MicrochipId = "276098100300024",
                             Name = "Finn",
@@ -388,6 +417,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1026,
                             Birthday = new DateTime(2022, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Labrador Retriever",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300025",
                             Name = "Loki",
@@ -400,6 +430,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1027,
                             Birthday = new DateTime(2023, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Golden Retriever",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300026",
                             Name = "Molly",
@@ -412,6 +443,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1028,
                             Birthday = new DateTime(2024, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Border Collie",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300027",
                             Name = "Archie",
@@ -424,6 +456,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1029,
                             Birthday = new DateTime(2021, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Beagle",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300028",
                             Name = "Zara",
@@ -436,6 +469,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1030,
                             Birthday = new DateTime(2022, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Breed = "Rottweiler",
+                            IsArchived = false,
                             IsVip = false,
                             MicrochipId = "276098100300029",
                             Name = "Toby",
@@ -484,6 +518,9 @@ namespace DogCenterAdvanced.Data.Migrations
                     b.Property<int>("DogId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -514,6 +551,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2025, 5, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2028, 5, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications. Recommended supplements for joint health.",
@@ -525,6 +563,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1001,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -535,6 +574,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1002,
                             Date = new DateTime(2026, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1002,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -546,6 +586,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1003,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -556,6 +597,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1004,
                             Date = new DateTime(2026, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1004,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -567,6 +609,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1005,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -577,6 +620,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1006,
                             Date = new DateTime(2026, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1006,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -588,6 +632,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1007,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -598,6 +643,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1008,
                             Date = new DateTime(2026, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1008,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -609,6 +655,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1009,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -619,6 +666,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1010,
                             Date = new DateTime(2026, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1010,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -630,6 +678,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1011,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -640,6 +689,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1012,
                             Date = new DateTime(2026, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1012,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -651,6 +701,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1013,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -661,6 +712,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1014,
                             Date = new DateTime(2026, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1014,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -672,6 +724,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1015,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -682,6 +735,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1016,
                             Date = new DateTime(2026, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1016,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -693,6 +747,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1017,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -703,6 +758,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1018,
                             Date = new DateTime(2026, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1018,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -714,6 +770,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1019,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -724,6 +781,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1020,
                             Date = new DateTime(2026, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1020,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -735,6 +793,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1021,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 1, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -745,6 +804,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1022,
                             Date = new DateTime(2026, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1022,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -756,6 +816,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1023,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -766,6 +827,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1024,
                             Date = new DateTime(2026, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1024,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 4, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -777,6 +839,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1025,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -787,6 +850,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1026,
                             Date = new DateTime(2026, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1026,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 6, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -798,6 +862,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1027,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 7, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -808,6 +873,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1028,
                             Date = new DateTime(2026, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1028,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 8, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -819,6 +885,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Brand = "Rabisin",
                             Date = new DateTime(2026, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1029,
+                            IsArchived = false,
                             Name = "Rabies Vaccination",
                             NextDueDate = new DateTime(2029, 9, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "Routine vaccination completed without complications.",
@@ -829,6 +896,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1030,
                             Date = new DateTime(2026, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             DogId = 1030,
+                            IsArchived = false,
                             Name = "Annual Health Examination",
                             NextDueDate = new DateTime(2027, 10, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             Notes = "General health examination completed. No significant abnormalities.",
@@ -856,6 +924,9 @@ namespace DogCenterAdvanced.Data.Migrations
 
                     b.Property<string>("IdentityUserId")
                         .HasColumnType("nvarchar(450)");
+
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
 
                     b.Property<string>("LastName")
                         .IsRequired()
@@ -885,6 +956,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1,
                             Email = "elena.fischer@example.com",
                             FirstName = "Elena",
+                            IsArchived = false,
                             LastName = "Fischer",
                             Notes = "Responsible owner. Actively involved in training and socialization. No outstanding payments.",
                             PhoneNumber = "+4935900000000"
@@ -894,6 +966,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1001,
                             Email = "anna.schneider@example.com",
                             FirstName = "Anna",
+                            IsArchived = false,
                             LastName = "Schneider",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000001"
@@ -903,6 +976,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1002,
                             Email = "markus.weber@example.com",
                             FirstName = "Markus",
+                            IsArchived = false,
                             LastName = "Weber",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000002"
@@ -912,6 +986,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1003,
                             Email = "sophie.hoffmann@example.com",
                             FirstName = "Sophie",
+                            IsArchived = false,
                             LastName = "Hoffmann",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000003"
@@ -921,6 +996,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1004,
                             Email = "daniel.wagner@example.com",
                             FirstName = "Daniel",
+                            IsArchived = false,
                             LastName = "Wagner",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000004"
@@ -930,6 +1006,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1005,
                             Email = "laura.becker@example.com",
                             FirstName = "Laura",
+                            IsArchived = false,
                             LastName = "Becker",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000005"
@@ -939,6 +1016,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1006,
                             Email = "thomas.schulz@example.com",
                             FirstName = "Thomas",
+                            IsArchived = false,
                             LastName = "Schulz",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000006"
@@ -948,6 +1026,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1007,
                             Email = "emma.fischer@example.com",
                             FirstName = "Emma",
+                            IsArchived = false,
                             LastName = "Fischer",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000007"
@@ -957,6 +1036,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1008,
                             Email = "felix.meyer@example.com",
                             FirstName = "Felix",
+                            IsArchived = false,
                             LastName = "Meyer",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000008"
@@ -966,6 +1046,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1009,
                             Email = "julia.keller@example.com",
                             FirstName = "Julia",
+                            IsArchived = false,
                             LastName = "Keller",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000009"
@@ -975,6 +1056,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1010,
                             Email = "oliver.braun@example.com",
                             FirstName = "Oliver",
+                            IsArchived = false,
                             LastName = "Braun",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000010"
@@ -984,6 +1066,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1011,
                             Email = "mia.richter@example.com",
                             FirstName = "Mia",
+                            IsArchived = false,
                             LastName = "Richter",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000011"
@@ -993,6 +1076,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1012,
                             Email = "leon.wolf@example.com",
                             FirstName = "Leon",
+                            IsArchived = false,
                             LastName = "Wolf",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000012"
@@ -1002,6 +1086,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1013,
                             Email = "clara.neumann@example.com",
                             FirstName = "Clara",
+                            IsArchived = false,
                             LastName = "Neumann",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+4915100000013"
@@ -1011,6 +1096,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1014,
                             Email = "georgi.dimitrov@example.com",
                             FirstName = "Georgi",
+                            IsArchived = false,
                             LastName = "Dimitrov",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000001"
@@ -1020,6 +1106,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1015,
                             Email = "desislava.ivanova@example.com",
                             FirstName = "Desislava",
+                            IsArchived = false,
                             LastName = "Ivanova",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000002"
@@ -1029,6 +1116,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1016,
                             Email = "ivan.petrov@example.com",
                             FirstName = "Ivan",
+                            IsArchived = false,
                             LastName = "Petrov",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000003"
@@ -1038,6 +1126,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1017,
                             Email = "maria.georgieva@example.com",
                             FirstName = "Maria",
+                            IsArchived = false,
                             LastName = "Georgieva",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000004"
@@ -1047,6 +1136,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1018,
                             Email = "nikolay.stoyanov@example.com",
                             FirstName = "Nikolay",
+                            IsArchived = false,
                             LastName = "Stoyanov",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000005"
@@ -1056,6 +1146,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1019,
                             Email = "elena.nikolova@example.com",
                             FirstName = "Elena",
+                            IsArchived = false,
                             LastName = "Nikolova",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000006"
@@ -1065,6 +1156,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1020,
                             Email = "dimitar.kolev@example.com",
                             FirstName = "Dimitar",
+                            IsArchived = false,
                             LastName = "Kolev",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000007"
@@ -1074,6 +1166,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1021,
                             Email = "petya.todorova@example.com",
                             FirstName = "Petya",
+                            IsArchived = false,
                             LastName = "Todorova",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000008"
@@ -1083,6 +1176,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1022,
                             Email = "hristo.hristov@example.com",
                             FirstName = "Hristo",
+                            IsArchived = false,
                             LastName = "Hristov",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000009"
@@ -1092,6 +1186,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1023,
                             Email = "gergana.pavlova@example.com",
                             FirstName = "Gergana",
+                            IsArchived = false,
                             LastName = "Pavlova",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000010"
@@ -1101,6 +1196,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1024,
                             Email = "borislav.vasilev@example.com",
                             FirstName = "Borislav",
+                            IsArchived = false,
                             LastName = "Vasilev",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000011"
@@ -1110,6 +1206,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Id = 1025,
                             Email = "tsvetelina.angelova@example.com",
                             FirstName = "Tsvetelina",
+                            IsArchived = false,
                             LastName = "Angelova",
                             Notes = "Demo customer for testing and demonstration.",
                             PhoneNumber = "+359880000012"
@@ -1171,6 +1268,9 @@ namespace DogCenterAdvanced.Data.Migrations
                     b.Property<int?>("DurationMinutes")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("bit");
+
                     b.Property<decimal>("Price")
                         .HasPrecision(7, 2)
                         .HasColumnType("decimal(7,2)");
@@ -1197,6 +1297,7 @@ namespace DogCenterAdvanced.Data.Migrations
                         {
                             Id = 1,
                             Description = "10 group lessons for puppies up to 8 months. Fixed schedule, covering basic obedience, socialization, and building a strong relationship with your puppy.",
+                            IsArchived = false,
                             Price = 550m,
                             ServiceName = "Puppy Group Training",
                             ServiceType = "School"
@@ -1205,6 +1306,7 @@ namespace DogCenterAdvanced.Data.Migrations
                         {
                             Id = 2,
                             Description = "Professional nail trimming to keep your dog's paws healthy and comfortable.",
+                            IsArchived = false,
                             Price = 30m,
                             ServiceName = "Nail Trimming",
                             ServiceType = "Salon"
@@ -1213,6 +1315,7 @@ namespace DogCenterAdvanced.Data.Migrations
                         {
                             Id = 3,
                             Description = "Supervised daytime care in a safe and welcoming environment. Available daily from 08:00 to 19:00. Price per day.",
+                            IsArchived = false,
                             Price = 15m,
                             ServiceName = "Daycare",
                             ServiceType = "Hotel"
@@ -1221,6 +1324,7 @@ namespace DogCenterAdvanced.Data.Migrations
                         {
                             Id = 4,
                             Description = "Monthly subscription including unlimited daycare and overnight stays, plus a 5% discount on all other services. The subscription covers one specific dog, which is selected during enrollment.",
+                            IsArchived = false,
                             Price = 600m,
                             ServiceName = "VIP Subscription",
                             ServiceType = "Misc"
@@ -1231,6 +1335,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Capacity = 10,
                             Description = "Group training covering basic commands and good manners.",
                             DurationMinutes = 60,
+                            IsArchived = false,
                             Price = 250m,
                             ServiceName = "Basic Obedience Training",
                             ServiceType = "School"
@@ -1241,6 +1346,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Capacity = 8,
                             Description = "Advanced obedience, recall and off-leash training.",
                             DurationMinutes = 90,
+                            IsArchived = false,
                             Price = 350m,
                             ServiceName = "Advanced Training",
                             ServiceType = "School"
@@ -1251,6 +1357,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Capacity = 1,
                             Description = "Professional bathing, drying and coat brushing.",
                             DurationMinutes = 120,
+                            IsArchived = false,
                             Price = 45m,
                             ServiceName = "Bath and Brush",
                             ServiceType = "Salon"
@@ -1261,6 +1368,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Capacity = 1,
                             Description = "Complete grooming including bathing, brushing and nail care.",
                             DurationMinutes = 180,
+                            IsArchived = false,
                             Price = 80m,
                             ServiceName = "Full Grooming",
                             ServiceType = "Salon"
@@ -1271,6 +1379,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Capacity = 10,
                             Description = "Comfortable overnight accommodation with supervised care.",
                             DurationMinutes = 720,
+                            IsArchived = false,
                             Price = 45m,
                             ServiceName = "Overnight Boarding",
                             ServiceType = "Hotel"
@@ -1281,6 +1390,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Capacity = 10,
                             Description = "A day of supervised care, playtime, exercise, and socialization in a safe and welcoming environment.",
                             DurationMinutes = 720,
+                            IsArchived = false,
                             Price = 35m,
                             ServiceName = "Daycare",
                             ServiceType = "Hotel"
@@ -1291,6 +1401,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Capacity = 1,
                             Description = "Individual consultation about canine nutrition and feeding.",
                             DurationMinutes = 60,
+                            IsArchived = false,
                             Price = 50m,
                             ServiceName = "Dog Nutrition Consultation",
                             ServiceType = "Misc"
@@ -1301,6 +1412,7 @@ namespace DogCenterAdvanced.Data.Migrations
                             Capacity = 12,
                             Description = "Practical first aid training for dog owners. Registration: Please select one of your registered dogs when enrolling. This is required for administrative purposes only. Dogs do not need to attend.",
                             DurationMinutes = 480,
+                            IsArchived = false,
                             Price = 65m,
                             ServiceName = "Canine First Aid Workshop",
                             ServiceType = "Misc"

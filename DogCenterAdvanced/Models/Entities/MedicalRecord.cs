@@ -28,4 +28,6 @@ public class MedicalRecord
     public string? Notes { get; set; }
 
     public Dog Dog { get; set; } = null!;
+
+    public bool IsArchived { get; set; } = false;
 }

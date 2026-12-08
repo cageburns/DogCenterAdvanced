@@ -29,4 +29,6 @@ public class Service
     public string Description { get; set; } = null!;
 
     public ICollection<Schedule> Schedules { get; set; } = new List<Schedule>();
+
+    public bool IsArchived { get; set; } = false;
 }
