@@ -81,7 +81,7 @@ namespace DogCenterAdvanced.Services
         }
 
 
-        public async Task CreateScheduleAsync(ScheduleCreateViewModel model)
+        public async Task<int> CreateScheduleAsync(ScheduleCreateViewModel model)
         {
             var service = await _context.Services.FirstOrDefaultAsync(s => s.Id == model.ServiceId);
 
@@ -107,6 +107,8 @@ namespace DogCenterAdvanced.Services
 
             _context.Schedules.Add(schedule);
             await _context.SaveChangesAsync();
+
+            return schedule.Id;
         }
 
 

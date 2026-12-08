@@ -51,10 +51,11 @@ public class MedicalRecordServiceTests
             Notes = "Vaccination completed successfully"
         };
 
-        await medicalRecordService.CreateMedicalRecordAsync(model);
+        int recordId = await medicalRecordService.CreateMedicalRecordAsync(model);
 
         var savedRecord = await context.MedicalRecords.SingleAsync();
 
+        Assert.Equal(savedRecord.Id, recordId);
         Assert.Equal(dog.Id, savedRecord.DogId);
         Assert.Equal("Vaccination", savedRecord.RecordType);
         Assert.Equal("Rabies Vaccination", savedRecord.Name);

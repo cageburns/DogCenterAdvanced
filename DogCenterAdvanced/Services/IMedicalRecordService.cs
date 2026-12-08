@@ -10,7 +10,7 @@ public interface IMedicalRecordService
 
     Task<MedicalRecordCreateViewModel> GetMedicalRecordCreateViewModelAsync(int dogId);
 
-    Task CreateMedicalRecordAsync(MedicalRecordCreateViewModel model);
+    Task<int> CreateMedicalRecordAsync(MedicalRecordCreateViewModel model);
 
     Task<MedicalRecordEditViewModel> GetMedicalRecordForEditAsync(int id);
 

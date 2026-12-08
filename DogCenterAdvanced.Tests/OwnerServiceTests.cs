@@ -38,10 +38,11 @@ public class OwnerServiceTests
             Email = "anna@example.com"
         };
 
-        await ownerService.CreateOwnerAsync(model);
+        int ownerId = await ownerService.CreateOwnerAsync(model);
 
         var savedOwner = await context.Owners.SingleAsync();
 
+        Assert.Equal(savedOwner.Id, ownerId);
         Assert.Equal("Anna", savedOwner.FirstName);
         Assert.Equal("Smith", savedOwner.LastName);
         Assert.Equal("anna@example.com", savedOwner.Email);

@@ -6,11 +6,17 @@ namespace DogCenterAdvanced.Services
     public interface IScheduleService
     {
         Task<IEnumerable<ScheduleListViewModel>> GetSchedulesAsync();
+
         Task<ScheduleDetailsViewModel> GetScheduleDetailsByIdAsync(int id);
+
         Task<ScheduleCreateViewModel> GetScheduleCreateViewModelAsync();
-        Task CreateScheduleAsync(ScheduleCreateViewModel model);
+
+        Task<int> CreateScheduleAsync(ScheduleCreateViewModel model);
+
         Task<ScheduleEditViewModel> GetScheduleForEditAsync(int id);
+
         Task EditScheduleAsync(ScheduleEditViewModel model);
+
         Task DeleteScheduleAsync(int id);
     }
 }

@@ -15,7 +15,7 @@ public interface IOwnerService
 
     Task<OwnerCreateViewModel> GetOwnerCreateViewModelAsync();
 
-    Task CreateOwnerAsync(OwnerCreateViewModel model);
+    Task<int> CreateOwnerAsync(OwnerCreateViewModel model);
 
     Task<OwnerEditViewModel> GetOwnerForEditAsync(int id);
 

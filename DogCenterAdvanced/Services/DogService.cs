@@ -121,7 +121,7 @@ public class DogService : IDogService
     }
 
 
-    public async Task CreateDogAsync(DogCreateViewModel model)
+    public async Task<int> CreateDogAsync(DogCreateViewModel model)
     {
         var dog = new Dog
         {
@@ -137,6 +137,8 @@ public class DogService : IDogService
 
         _context.Dogs.Add(dog);
         await _context.SaveChangesAsync();
+
+        return dog.Id;
     }
 
 

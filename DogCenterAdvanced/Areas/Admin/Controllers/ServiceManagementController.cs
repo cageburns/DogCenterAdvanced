@@ -35,11 +35,11 @@ public class ServiceManagementController : Controller
             return View(model);
         }
 
-        await _serviceService.CreateServiceAsync(model);
+        int serviceId = await _serviceService.CreateServiceAsync(model);
 
         TempData["SuccessMessage"] = "Service created successfully!";
 
-        return RedirectToAction("ByType", "Services", new { area = "", serviceType = model.ServiceType });
+        return RedirectToAction("Details", "Services", new { area = "", id = serviceId });
     }
 
 

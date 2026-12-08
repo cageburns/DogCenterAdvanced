@@ -29,10 +29,11 @@ public class ServiceServiceTests
             Description = "Advanced obedience training for experienced dogs."
         };
 
-        await serviceService.CreateServiceAsync(model);
+        int serviceId = await serviceService.CreateServiceAsync(model);
 
         var savedService = await context.Services.SingleAsync();
 
+        Assert.Equal(savedService.Id, serviceId);
         Assert.Equal("Advanced Obedience Training", savedService.ServiceName);
         Assert.Equal("School", savedService.ServiceType);
         Assert.Equal(250.00m, savedService.Price);

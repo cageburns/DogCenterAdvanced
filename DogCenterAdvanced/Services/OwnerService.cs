@@ -162,7 +162,7 @@ public class OwnerService : IOwnerService
     }
 
 
-    public async Task CreateOwnerAsync(OwnerCreateViewModel model)
+    public async Task<int> CreateOwnerAsync(OwnerCreateViewModel model)
     {
         if (!string.IsNullOrEmpty(model.IdentityUserId))
         {
@@ -192,7 +192,9 @@ public class OwnerService : IOwnerService
         };
 
         _context.Owners.Add(owner);
-        await _context.SaveChangesAsync();
+        await _context.SaveChangesAsync();        
+
+        return owner.Id;
     }
 
 

@@ -39,7 +39,11 @@ public class ScheduleManagementController : Controller
 
         try
         {
-            await _scheduleService.CreateScheduleAsync(model);
+            int scheduleId = await _scheduleService.CreateScheduleAsync(model);
+
+            TempData["SuccessMessage"] = "Session created successfully!";
+
+            return RedirectToAction("Details", "Schedules", new { area = "", id = scheduleId });
         }
         catch (ArgumentException ex)
         {
@@ -50,10 +54,6 @@ public class ScheduleManagementController : Controller
 
             return View(model);
         }
-
-        TempData["SuccessMessage"] = "Session created successfully!";
-
-        return RedirectToAction("Details", "Services", new { area = "", id = model.ServiceId });
     }
 
 

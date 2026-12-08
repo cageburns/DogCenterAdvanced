@@ -42,10 +42,11 @@ public class DogServiceTests
             Notes = "Friendly and energetic"
         };
 
-        await dogService.CreateDogAsync(model);
+        int dogId = await dogService.CreateDogAsync(model);
 
         var savedDog = await context.Dogs.SingleAsync();
 
+        Assert.Equal(savedDog.Id, dogId);
         Assert.Equal("Bruno", savedDog.Name);
         Assert.Equal("German Shepherd", savedDog.Breed);
         Assert.Equal(owner.Id, savedDog.OwnerId);

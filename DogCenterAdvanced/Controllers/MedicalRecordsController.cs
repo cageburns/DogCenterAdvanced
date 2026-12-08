@@ -79,11 +79,11 @@ public class MedicalRecordsController : Controller
             return View(model);
         }
 
-        await _medicalRecordService.CreateMedicalRecordAsync(model);
+        int recordId = await _medicalRecordService.CreateMedicalRecordAsync(model);
 
         TempData["SuccessMessage"] = "Medical record created successfully!";
 
-        return RedirectToAction("Details", "Dogs", new { id = model.DogId });
+        return RedirectToAction(nameof(Details), new { id = recordId });
     }
 
 
@@ -125,7 +125,7 @@ public class MedicalRecordsController : Controller
 
             TempData["SuccessMessage"] = "Medical record updated successfully!";
 
-            return RedirectToAction("Details", "Dogs", new { id = model.DogId });
+            return RedirectToAction(nameof(Details), new { id = model.Id });
         }
         catch (ArgumentException)
         {

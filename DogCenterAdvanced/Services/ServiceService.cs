@@ -64,7 +64,7 @@ namespace DogCenterAdvanced.Services
             };
         }
 
-        public async Task CreateServiceAsync(ServiceCreateViewModel model)
+        public async Task<int> CreateServiceAsync(ServiceCreateViewModel model)
         {
             var service = new Service
             {
@@ -78,6 +78,8 @@ namespace DogCenterAdvanced.Services
 
             _context.Services.Add(service);
             await _context.SaveChangesAsync();
+
+            return service.Id;
         }
 
         public async Task<ServiceEditViewModel> GetServiceForEditAsync(int id)

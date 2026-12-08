@@ -41,7 +41,11 @@ public class OwnerManagementController : Controller
 
         try
         {
-            await _ownerService.CreateOwnerAsync(model);
+            int ownerId = await _ownerService.CreateOwnerAsync(model);
+
+            TempData["SuccessMessage"] = "Owner record created successfully!";
+
+            return RedirectToAction("Details", "Owners", new { area = "", id = ownerId });
         }
         catch (InvalidOperationException ex)
         {
@@ -52,10 +56,6 @@ public class OwnerManagementController : Controller
 
             return View(model);
         }
-
-        TempData["SuccessMessage"] = "Owner record created successfully!";
-
-        return RedirectToAction("Index", "Owners", new { area = "" });
     }
 
 
@@ -100,7 +100,7 @@ public class OwnerManagementController : Controller
 
             TempData["SuccessMessage"] = "Owner record updated successfully!";
 
-            return RedirectToAction("Index", "Owners", new { area = "" });
+            return RedirectToAction("Details", "Owners", new { area = "", id = model.Id });
         }
         catch (InvalidOperationException ex)
         {

@@ -9,7 +9,7 @@ namespace DogCenterAdvanced.Services
 
         Task<ServiceDetailsViewModel> GetServiceDetailsByIdAsync(int id);
 
-        Task CreateServiceAsync(ServiceCreateViewModel model);
+        Task<int> CreateServiceAsync(ServiceCreateViewModel model);
 
         Task<ServiceEditViewModel> GetServiceForEditAsync(int id);
 

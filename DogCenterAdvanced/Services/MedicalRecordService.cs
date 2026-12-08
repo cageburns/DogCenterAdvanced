@@ -74,7 +74,7 @@ public class MedicalRecordService : IMedicalRecordService
     }
 
 
-    public async Task CreateMedicalRecordAsync(MedicalRecordCreateViewModel model)
+    public async Task<int> CreateMedicalRecordAsync(MedicalRecordCreateViewModel model)
     {
         var record = new MedicalRecord
         {
@@ -90,6 +90,8 @@ public class MedicalRecordService : IMedicalRecordService
         _context.MedicalRecords.Add(record);
 
         await _context.SaveChangesAsync();
+
+        return record.Id;
     }
 
 

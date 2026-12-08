@@ -40,11 +40,11 @@ public class DogManagementController : Controller
             return View(model);
         }
 
-        await _dogService.CreateDogAsync(model);
+        int dogId = await _dogService.CreateDogAsync(model);
 
         TempData["SuccessMessage"] = "Dog registered successfully!";
 
-        return RedirectToAction("Index", "Dogs", new { area = "" });
+        return RedirectToAction("Details", "Dogs", new { area = "", id = dogId });
     }
 
 
@@ -90,7 +90,7 @@ public class DogManagementController : Controller
 
             TempData["SuccessMessage"] = "Dog information updated successfully!";
 
-            return RedirectToAction("Index", "Dogs", new { area = "" });
+            return RedirectToAction("Details", "Dogs", new { area = "", id = model.Id });
         }
         catch (ArgumentException)
         {

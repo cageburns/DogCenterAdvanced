@@ -46,10 +46,11 @@ public class ScheduleServiceTests
             Notes = "Bring treats and a leash."
         };
 
-        await scheduleService.CreateScheduleAsync(model);
+        int scheduleId = await scheduleService.CreateScheduleAsync(model);
 
         var savedSchedule = await context.Schedules.SingleAsync();
 
+        Assert.Equal(savedSchedule.Id, scheduleId);
         Assert.Equal(service.Id, savedSchedule.ServiceId);
         Assert.Equal(startTime, savedSchedule.StartsAt);
         Assert.Equal(startTime.AddMinutes(60), savedSchedule.EndsAt);

@@ -16,7 +16,7 @@ public interface IDogService
 
     Task<DogCreateViewModel> GetDogCreateViewModelAsync();
 
-    Task CreateDogAsync(DogCreateViewModel model);
+    Task<int> CreateDogAsync(DogCreateViewModel model);
 
     Task<DogEditViewModel> GetDogForEditAsync(int id);
 
