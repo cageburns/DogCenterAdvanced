@@ -29,11 +29,11 @@ public class MedicalRecordsController : Controller
         {
             var record = await _medicalRecordService.GetMedicalRecordDetailsByIdAsync(id);
 
-            if (User.IsInRole("User"))
+            if (!User.IsInRole("Admin") && !User.IsInRole("Doctor"))
             {
                 var identityUserId = _userManager.GetUserId(User);
 
-                if (identityUserId == null || !await _dogService.IsDogOwnedByUserAsync(record.DogId, identityUserId))
+                if (record.IsArchived || identityUserId == null || !await _dogService.IsDogOwnedByUserAsync(record.DogId, identityUserId))
                 {
                     return NotFound();
                 }
@@ -70,20 +70,27 @@ public class MedicalRecordsController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(MedicalRecordCreateViewModel model)
     {
-        if (!ModelState.IsValid)
+        try
         {
-            var createModel = await _medicalRecordService.GetMedicalRecordCreateViewModelAsync(model.DogId);
+            if (!ModelState.IsValid)
+            {
+                var createModel = await _medicalRecordService.GetMedicalRecordCreateViewModelAsync(model.DogId);
 
-            model.DogName = createModel.DogName;
+                model.DogName = createModel.DogName;
 
-            return View(model);
+                return View(model);
+            }
+
+            int recordId = await _medicalRecordService.CreateMedicalRecordAsync(model);
+
+            TempData["SuccessMessage"] = "Medical record created successfully!";
+
+            return RedirectToAction(nameof(Details), new { id = recordId });
         }
-
-        int recordId = await _medicalRecordService.CreateMedicalRecordAsync(model);
-
-        TempData["SuccessMessage"] = "Medical record created successfully!";
-
-        return RedirectToAction(nameof(Details), new { id = recordId });
+        catch (ArgumentException)
+        {
+            return NotFound();
+        }
     }
 
 
@@ -130,6 +137,12 @@ public class MedicalRecordsController : Controller
         catch (ArgumentException)
         {
             return NotFound();
+        }
+        catch (InvalidOperationException ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+
+            return View(model);
         }
     }
 

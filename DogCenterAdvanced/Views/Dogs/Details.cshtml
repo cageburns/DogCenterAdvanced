@@ -11,43 +11,43 @@
 </p>
 
 <div class="bg-white p-4 rounded mt-3" style="max-width: 650px;">
-<dl class="row">
-    <dt class="col-sm-3">Name</dt>
-    <dd class="col-sm-9">@Model.Name</dd>
+    <dl class="row">
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
 
-    <dt class="col-sm-3">Breed</dt>
-    <dd class="col-sm-9">@Model.Breed</dd>
+        <dt class="col-sm-3">Breed</dt>
+        <dd class="col-sm-9">@Model.Breed</dd>
 
-    <dt class="col-sm-3">Birthday</dt>
-    <dd class="col-sm-9">@Model.Birthday.ToString("dd MMM yyyy")</dd>
+        <dt class="col-sm-3">Birthday</dt>
+        <dd class="col-sm-9">@Model.Birthday.ToString("dd MMM yyyy")</dd>
 
-    <dt class="col-sm-3">Microchip ID</dt>
-    <dd class="col-sm-9">@Model.MicrochipId</dd>
+        <dt class="col-sm-3">Microchip ID</dt>
+        <dd class="col-sm-9">@Model.MicrochipId</dd>
 
-    <dt class="col-sm-3">Registration Date</dt>
-    <dd class="col-sm-9">@Model.RegistrationDate.ToString("dd MMM yyyy")</dd>
+        <dt class="col-sm-3">Registration Date</dt>
+        <dd class="col-sm-9">@Model.RegistrationDate.ToString("dd MMM yyyy")</dd>
 
-    <dt class="col-sm-3">VIP Status</dt>
-    <dd class="col-sm-9">@(Model.IsVip ? "Yes" : "No")</dd>
+        <dt class="col-sm-3">VIP Status</dt>
+        <dd class="col-sm-9">@(Model.IsVip ? "Yes" : "No")</dd>
 
-    @if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
-        {
-            <dt class="col-sm-3">Owner</dt>
-            <dd class="col-sm-9">
-                <a asp-controller="Owners"
-                asp-action="Details"
-                asp-route-id="@Model.OwnerId">
-                    @Model.OwnerName
-                </a>
-            </dd>            
-        }
+        @if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+            {
+                <dt class="col-sm-3">Owner</dt>
+                <dd class="col-sm-9">
+                    <a asp-controller="Owners"
+                    asp-action="Details"
+                    asp-route-id="@Model.OwnerId">
+                        @Model.OwnerName
+                    </a>
+                </dd>            
+            }
 
-    @if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
-        {
-            <dt class="col-sm-3">Notes</dt>
-            <dd class="col-sm-9">@Model.Notes</dd>            
-        }
-</dl>
+        @if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+            {
+                <dt class="col-sm-3">Notes</dt>
+                <dd class="col-sm-9">@Model.Notes</dd>            
+            }
+    </dl>
 </div>
 
 <div class="mt-4 d-flex align-items-center flex-wrap gap-2">
@@ -142,6 +142,21 @@
     </p>
 }
 
+@if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+{
+    <div class="btn-group mb-3">
+        @foreach (var filter in new[] { "Active", "Archived", "All" })
+        {
+            <a asp-action="Details"
+               asp-route-id="@Model.Id"
+               asp-route-medicalRecordFilter="@filter"
+               class="btn btn-sm @(Model.MedicalRecordFilter == filter ? "btn-primary" : "btn-outline-primary")">
+                @filter
+            </a>
+        }
+    </div>
+}
+
 @if (Model.MedicalRecords.Any())
 {
     <ul class="list-group"
@@ -156,6 +171,11 @@
                 <span class="text-muted">
                     (@record.Date.ToString("dd MMM yyyy"))
                 </span>
+
+                @if (record.IsArchived)
+                {
+                    <span class="badge bg-secondary">Archived</span>
+                }
             </li>
         }
     </ul>
@@ -163,10 +183,9 @@
 else
 {
     <p class="text-muted">
-        No medical records registered for this dog.
+        No medical records found.
     </p>
 }
-
 
 <h3 class="mt-4">Enrollments</h3>
 

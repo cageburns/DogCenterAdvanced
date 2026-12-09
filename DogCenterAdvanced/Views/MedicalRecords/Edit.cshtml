@@ -46,6 +46,13 @@
         <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
         <span asp-validation-for="Notes" class="text-danger"></span>
     </div>
+
+    <div class="mb-3 form-check">
+        <input asp-for="IsArchived" class="form-check-input" />
+        <label asp-for="IsArchived" class="form-check-label">
+            Archived
+        </label>
+    </div>
     
     <div class="mt-4">
         <button type="submit" class="btn btn-primary me-2">

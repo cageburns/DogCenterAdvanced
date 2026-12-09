@@ -25,4 +25,6 @@ public class DogDetailsViewModel
     public IEnumerable<MedicalRecordListViewModel> MedicalRecords { get; set; } = new List<MedicalRecordListViewModel>();
 
     public IEnumerable<DogDetailsEnrollmentViewModel> Enrollments { get; set; } = new List<DogDetailsEnrollmentViewModel>();
+
+    public string MedicalRecordFilter { get; set; } = "Active";
 }

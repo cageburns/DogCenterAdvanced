@@ -26,4 +26,6 @@ public class MedicalRecordEditViewModel
 
     [StringLength(ValidationConstants.LongTextMaxLength)]
     public string? Notes { get; set; }
+
+    public bool IsArchived { get; set; }
 }

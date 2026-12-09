@@ -19,4 +19,6 @@ public class MedicalRecordDetailsViewModel
     public DateTime? NextDueDate { get; set; }
 
     public string? Notes { get; set; }
+
+    public bool IsArchived { get; set; }
 }

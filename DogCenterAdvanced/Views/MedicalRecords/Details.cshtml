@@ -11,24 +11,32 @@
 </p>
 
 <div class="bg-white p-4 rounded mt-3" style="max-width: 650px;">
-<dl class="row">
-    <dt class="col-sm-3">Record Type</dt>
-    <dd class="col-sm-9">@Model.RecordType</dd>
+    <dl class="row">
+        <dt class="col-sm-3">Record Type</dt>
+        <dd class="col-sm-9">@Model.RecordType</dd>
 
-    <dt class="col-sm-3">Dog</dt>
-    <dd class="col-sm-9">@Model.DogName</dd>
+        <dt class="col-sm-3">Dog</dt>
+        <dd class="col-sm-9">@Model.DogName</dd>
 
-    <dt class="col-sm-3">Brand</dt>
-    <dd class="col-sm-9">@(Model.Brand ?? "")</dd>
+        <dt class="col-sm-3">Brand</dt>
+        <dd class="col-sm-9">@(Model.Brand ?? "")</dd>
 
-    <dt class="col-sm-3">Next Due Date</dt>
-    <dd class="col-sm-9">
-        @(Model.NextDueDate?.ToString("dd MMM yyyy") ?? "")
-    </dd>
+        <dt class="col-sm-3">Next Due Date</dt>
+        <dd class="col-sm-9">
+            @(Model.NextDueDate?.ToString("dd MMM yyyy") ?? "")
+        </dd>
 
-    <dt class="col-sm-3">Notes</dt>
-    <dd class="col-sm-9">@(Model.Notes ?? "")</dd>
-</dl>
+        <dt class="col-sm-3">Notes</dt>
+        <dd class="col-sm-9">@(Model.Notes ?? "")</dd>
+
+        @if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+        {
+            <dt class="col-sm-3">Archive Status</dt>
+            <dd class="col-sm-9">
+                @(Model.IsArchived ? "Archived" : "Active")
+            </dd>
+        }
+    </dl>
 </div>
 
 <div class="mt-4 d-flex align-items-center flex-wrap gap-2">

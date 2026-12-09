@@ -316,4 +316,279 @@ public class MedicalRecordServiceTests
         Assert.Equal(newerRecord.Id, result[0].Id);
         Assert.Equal(olderRecord.Id, result[1].Id);
     }
+
+
+    [Fact]
+    public async Task EditMedicalRecordAsync_WithArchiveStatusTrue_ArchivesMedicalRecord()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Julia",
+            LastName = "Hoffmann",
+            PhoneNumber = "+4917654321098",
+            Email = "julia.hoffmann@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Loki",
+            Breed = "Border Collie",
+            MicrochipId = "276098100123456",
+            Owner = owner
+        };
+
+        var record = new MedicalRecord
+        {
+            Dog = dog,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Date = new DateTime(2026, 5, 10),
+            IsArchived = false
+        };
+
+        context.MedicalRecords.Add(record);
+        await context.SaveChangesAsync();
+
+        var medicalRecordService = new MedicalRecordService(context);
+
+        var model = new MedicalRecordEditViewModel
+        {
+            Id = record.Id,
+            DogId = dog.Id,
+            RecordType = record.RecordType,
+            Name = record.Name,
+            IsArchived = true
+        };
+
+        await medicalRecordService.EditMedicalRecordAsync(model);
+
+        var updatedRecord = await context.MedicalRecords.SingleAsync();
+
+        Assert.True(updatedRecord.IsArchived);
+        Assert.Equal(record.Id, updatedRecord.Id);
+    }
+
+
+
+    [Fact]
+    public async Task EditMedicalRecordAsync_WithArchiveStatusFalse_RestoresMedicalRecord()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Julia",
+            LastName = "Hoffmann",
+            PhoneNumber = "+4917654321098",
+            Email = "julia.hoffmann@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Loki",
+            Breed = "Border Collie",
+            MicrochipId = "276098100123456",
+            Owner = owner
+        };
+
+        var record = new MedicalRecord
+        {
+            Dog = dog,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Date = new DateTime(2026, 5, 10),
+            IsArchived = true
+        };
+
+        context.MedicalRecords.Add(record);
+        await context.SaveChangesAsync();
+
+        var medicalRecordService = new MedicalRecordService(context);
+
+        var model = new MedicalRecordEditViewModel
+        {
+            Id = record.Id,
+            DogId = dog.Id,
+            RecordType = record.RecordType,
+            Name = record.Name,
+            IsArchived = false
+        };
+
+        await medicalRecordService.EditMedicalRecordAsync(model);
+
+        var updatedRecord = await context.MedicalRecords.SingleAsync();
+
+        Assert.False(updatedRecord.IsArchived);
+        Assert.Equal(record.Id, updatedRecord.Id);
+    }
+
+
+
+    [Fact]
+    public async Task EditMedicalRecordAsync_WithArchivedDog_PreventsRestoration()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Julia",
+            LastName = "Hoffmann",
+            PhoneNumber = "+4917654321098",
+            Email = "julia.hoffmann@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Loki",
+            Breed = "Border Collie",
+            MicrochipId = "276098100123456",
+            Owner = owner,
+            IsArchived = true
+        };
+
+        var record = new MedicalRecord
+        {
+            Dog = dog,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Date = new DateTime(2026, 5, 10),
+            IsArchived = true
+        };
+
+        context.MedicalRecords.Add(record);
+        await context.SaveChangesAsync();
+
+        var medicalRecordService = new MedicalRecordService(context);
+
+        var model = new MedicalRecordEditViewModel
+        {
+            Id = record.Id,
+            DogId = dog.Id,
+            RecordType = record.RecordType,
+            Name = record.Name,
+            IsArchived = false
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => medicalRecordService.EditMedicalRecordAsync(model));
+
+        var savedRecord = await context.MedicalRecords.SingleAsync();
+
+        Assert.True(savedRecord.IsArchived);
+    }
+
+
+    [Fact]
+    public async Task EditMedicalRecordAsync_WithArchivedOwner_PreventsRestoration()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Julia",
+            LastName = "Hoffmann",
+            PhoneNumber = "+4917654321098",
+            Email = "julia.hoffmann@example.com",
+            IsArchived = true
+        };
+
+        var dog = new Dog
+        {
+            Name = "Loki",
+            Breed = "Border Collie",
+            MicrochipId = "276098100123456",
+            Owner = owner,
+            IsArchived = false
+        };
+
+        var record = new MedicalRecord
+        {
+            Dog = dog,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Date = new DateTime(2026, 5, 10),
+            IsArchived = true
+        };
+
+        context.MedicalRecords.Add(record);
+        await context.SaveChangesAsync();
+
+        var medicalRecordService = new MedicalRecordService(context);
+
+        var model = new MedicalRecordEditViewModel
+        {
+            Id = record.Id,
+            DogId = dog.Id,
+            RecordType = record.RecordType,
+            Name = record.Name,
+            IsArchived = false
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => medicalRecordService.EditMedicalRecordAsync(model));
+
+        var savedRecord = await context.MedicalRecords.SingleAsync();
+
+        Assert.True(savedRecord.IsArchived);
+    }
+
+
+    [Fact]
+    public async Task CreateMedicalRecordAsync_WithArchivedDog_ThrowsArgumentException()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Julia",
+            LastName = "Hoffmann",
+            PhoneNumber = "+4917654321098",
+            Email = "julia.hoffmann@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Loki",
+            Breed = "Border Collie",
+            MicrochipId = "276098100123456",
+            Owner = owner,
+            IsArchived = true
+        };
+
+        context.Dogs.Add(dog);
+        await context.SaveChangesAsync();
+
+        var medicalRecordService = new MedicalRecordService(context);
+
+        var model = new MedicalRecordCreateViewModel
+        {
+            DogId = dog.Id,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination"
+        };
+
+        await Assert.ThrowsAsync<ArgumentException>(() => medicalRecordService.CreateMedicalRecordAsync(model));
+
+        Assert.Empty(await context.MedicalRecords.ToListAsync());
+    }
 }

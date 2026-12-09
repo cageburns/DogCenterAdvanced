@@ -24,7 +24,8 @@ public class MedicalRecordService : IMedicalRecordService
             {
                 Id = m.Id,
                 Name = m.Name,
-                Date = m.Date
+                Date = m.Date,
+                IsArchived = m.IsArchived
             })
             .ToListAsync();
     }
@@ -51,15 +52,15 @@ public class MedicalRecordService : IMedicalRecordService
             Date = record.Date,
             Brand = record.Brand,
             NextDueDate = record.NextDueDate,
-            Notes = record.Notes
+            Notes = record.Notes,
+            IsArchived = record.IsArchived
         };
     }
 
 
     public async Task<MedicalRecordCreateViewModel> GetMedicalRecordCreateViewModelAsync(int dogId)
     {
-        var dog = await _context.Dogs
-            .FirstOrDefaultAsync(d => d.Id == dogId);
+        var dog = await _context.Dogs.FirstOrDefaultAsync(d => d.Id == dogId && !d.IsArchived && !d.Owner.IsArchived);
 
         if (dog == null)
         {
@@ -76,6 +77,13 @@ public class MedicalRecordService : IMedicalRecordService
 
     public async Task<int> CreateMedicalRecordAsync(MedicalRecordCreateViewModel model)
     {
+        bool dogExists = await _context.Dogs.AnyAsync(d => d.Id == model.DogId && !d.IsArchived && !d.Owner.IsArchived);
+
+        if (!dogExists)
+        {
+            throw new ArgumentException("Active dog not found.");
+        }
+
         var record = new MedicalRecord
         {
             DogId = model.DogId,
@@ -112,7 +120,8 @@ public class MedicalRecordService : IMedicalRecordService
             Name = record.Name,
             Brand = record.Brand,
             NextDueDate = record.NextDueDate,
-            Notes = record.Notes
+            Notes = record.Notes,
+            IsArchived = record.IsArchived
         };
     }
 
@@ -126,16 +135,27 @@ public class MedicalRecordService : IMedicalRecordService
             throw new ArgumentException("Medical record not found.");
         }
 
+        if (record.IsArchived && !model.IsArchived)
+        {
+            bool canRestore = await _context.Dogs.AnyAsync(d => d.Id == record.DogId && !d.IsArchived && !d.Owner.IsArchived);
+
+            if (!canRestore)
+            {
+                throw new InvalidOperationException("The medical record cannot be restored because the dog it belongs to is archived.");
+            }
+        }
+
         record.RecordType = model.RecordType;
         record.Name = model.Name;
         record.Brand = model.Brand;
         record.NextDueDate = model.NextDueDate;
         record.Notes = model.Notes;
+        record.IsArchived = model.IsArchived;
 
         await _context.SaveChangesAsync();
     }
 
-
+       
     public async Task<int> DeleteMedicalRecordAsync(int id)
     {
         var record = await _context.MedicalRecords.FirstOrDefaultAsync(m => m.Id == id);
