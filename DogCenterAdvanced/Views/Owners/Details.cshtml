@@ -31,6 +31,20 @@
 
 <h3 class="mt-4">Owned Dogs</h3>
 
+<div class="btn-group mb-3">
+    @foreach (var filter in new[] { "Active", "Archived", "All" })
+    {
+        <a asp-action="Details"
+           asp-route-id="@Model.Id"
+           asp-route-dogFilter="@filter"
+           class="btn btn-sm @(Model.DogFilter == filter ? "btn-primary" : "btn-outline-primary")">
+            @filter
+        </a>
+    }
+</div>
+
+
+
 @if (Model.Dogs.Any())
 {
     <ul class="list-group mb-4">
@@ -43,6 +57,10 @@
                     @dog.Name</a>
 
                 <span class="text-muted">(@dog.Breed)</span>
+                @if (dog.IsArchived)
+                {
+                    <span class="badge bg-secondary">Archived</span>
+                }
             </li>
         }
     </ul>
@@ -50,7 +68,7 @@
 else
 {
     <p class="text-muted">
-        No dogs registered for this owner.
+            No dogs found.
     </p>
 }
 

@@ -47,6 +47,14 @@
                 <dt class="col-sm-3">Notes</dt>
                 <dd class="col-sm-9">@Model.Notes</dd>            
             }
+
+        @if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+        {
+            <dt class="col-sm-3">Archive Status</dt>
+            <dd class="col-sm-9">
+                @(Model.IsArchived ? "Archived" : "Active")
+            </dd>
+        }
     </dl>
 </div>
 

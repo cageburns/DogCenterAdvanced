@@ -36,4 +36,6 @@ public class DogEditViewModel
 
     [StringLength(ValidationConstants.LongTextMaxLength)]
     public string? Notes { get; set; }
+
+    public bool IsArchived { get; set; }
 }

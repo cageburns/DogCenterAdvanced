@@ -13,4 +13,6 @@ public class DogListViewModel
     public string OwnerName { get; set; } = null!;
 
     public bool IsVip { get; set; }
+
+    public bool IsArchived { get; set; }
 }

@@ -1,6 +1,7 @@
 ﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
 using DogCenterAdvanced.Data;
 using DogCenterAdvanced.Models.Entities;
+using DogCenterAdvanced.Models.Enums;
 using DogCenterAdvanced.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,9 +16,18 @@ public class DogService : IDogService
         _context = context;
     }
 
-    public async Task<IEnumerable<DogListViewModel>> GetAllDogsAsync(string? searchQuery, int pageNumber, int pageSize)
+    public async Task<IEnumerable<DogListViewModel>> GetAllDogsAsync(string? searchQuery, int pageNumber, int pageSize,string archiveFilter = "Active")
     {
         var query = _context.Dogs.AsNoTracking().AsQueryable();
+
+        if (archiveFilter == "Archived")
+        {
+            query = query.Where(d => d.IsArchived);
+        }
+        else if (archiveFilter != "All")
+        {
+            query = query.Where(d => !d.IsArchived);
+        }
 
         if (!string.IsNullOrWhiteSpace(searchQuery))
         {
@@ -35,22 +45,32 @@ public class DogService : IDogService
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .Select(d => new DogListViewModel
-{
+            {
                 Id = d.Id,
                 Name = d.Name,
                 Breed = d.Breed,
                 Birthday = d.Birthday,
                 OwnerName = d.Owner.FirstName + " " + d.Owner.LastName,
-                IsVip = d.IsVip
+                IsVip = d.IsVip,
+                IsArchived = d.IsArchived
             })
             .ToListAsync();
     }
 
 
 
-    public async Task<int> GetDogsCountAsync(string? searchQuery = null)
+    public async Task<int> GetDogsCountAsync(string? searchQuery = null, string archiveFilter = "Active")
     {
         var query = _context.Dogs.AsNoTracking().AsQueryable();
+
+        if (archiveFilter == "Archived")
+        {
+            query = query.Where(d => d.IsArchived);
+        }
+        else if (archiveFilter != "All")
+        {
+            query = query.Where(d => !d.IsArchived);
+        }
 
         if (!string.IsNullOrWhiteSpace(searchQuery))
         {
@@ -88,19 +108,21 @@ public class DogService : IDogService
             IsVip = dog.IsVip,
             Notes = dog.Notes,
             OwnerId = dog.OwnerId,
-            OwnerName = dog.Owner.FirstName + " " + dog.Owner.LastName
+            OwnerName = dog.Owner.FirstName + " " + dog.Owner.LastName,
+            IsArchived = dog.IsArchived
         };
     }
 
 
     public async Task<bool> IsDogOwnedByUserAsync(int dogId, string identityUserId)
     {
-        return await _context.Dogs.AnyAsync(d => d.Id == dogId && d.Owner.IdentityUserId == identityUserId);
+        return await _context.Dogs.AnyAsync(d => d.Id == dogId && d.Owner.IdentityUserId == identityUserId && !d.IsArchived && !d.Owner.IsArchived);
     }
 
     public async Task<DogCreateViewModel> GetDogCreateViewModelAsync()
     {
         var owners = await _context.Owners
+            .Where(o => !o.IsArchived)
             .OrderBy(o => o.FirstName)
             .ThenBy(o => o.LastName)
             .Select(o => new OwnerListViewModel
@@ -123,6 +145,13 @@ public class DogService : IDogService
 
     public async Task<int> CreateDogAsync(DogCreateViewModel model)
     {
+        bool ownerExists = await _context.Owners.AnyAsync(o => o.Id == model.OwnerId && !o.IsArchived);
+
+        if (!ownerExists)
+        {
+            throw new InvalidOperationException("No active owner found.");
+        }
+
         var dog = new Dog
         {
             Name = model.Name,
@@ -144,8 +173,7 @@ public class DogService : IDogService
 
     public async Task<DogEditViewModel> GetDogForEditAsync(int id)
     {
-        var dog = await _context.Dogs
-            .FirstOrDefaultAsync(d => d.Id == id);
+        var dog = await _context.Dogs.FirstOrDefaultAsync(d => d.Id == id);
 
         if (dog == null)
         {
@@ -162,7 +190,9 @@ public class DogService : IDogService
             IsVip = dog.IsVip,
             Notes = dog.Notes,
             OwnerId = dog.OwnerId,
+            IsArchived = dog.IsArchived,
             Owners = await _context.Owners
+                .Where(o => !o.IsArchived || o.Id == dog.OwnerId)
                 .OrderBy(o => o.FirstName)
                 .ThenBy(o => o.LastName)
                 .Select(o => new OwnerListViewModel
@@ -179,12 +209,33 @@ public class DogService : IDogService
 
     public async Task EditDogAsync(DogEditViewModel model)
     {
-        var dog = await _context.Dogs
-            .FirstOrDefaultAsync(d => d.Id == model.Id);
+        var dog = await _context.Dogs.FirstOrDefaultAsync(d => d.Id == model.Id);
 
         if (dog == null)
         {
             throw new ArgumentException("Dog no longer exists.");
+        }
+
+        var owner = await _context.Owners.FirstOrDefaultAsync(o => o.Id == model.OwnerId);
+
+        if (owner == null)
+        {
+            throw new InvalidOperationException("Owner no longer exist.");
+        }
+
+        if (owner.IsArchived && (!model.IsArchived || dog.OwnerId != model.OwnerId))
+        {
+            throw new InvalidOperationException("The owner of this dog is archived. To activate the dog, please reactivate the owner, or assign a new active owner.");
+        }
+
+        if (!dog.IsArchived && model.IsArchived)
+        {
+            bool hasUpcomingEnrollments = await _context.DogSchedules.AnyAsync(ds => ds.DogId == dog.Id && ds.Schedule.EndsAt > DateTime.Now && (ds.Status == EnrollmentStatus.Pending || ds.Status == EnrollmentStatus.Approved));
+
+            if (hasUpcomingEnrollments)
+            {
+                throw new InvalidOperationException("The dog cannot be archived because it has outstanding enrollments.");
+            }
         }
 
         dog.Name = model.Name;
@@ -194,6 +245,20 @@ public class DogService : IDogService
         dog.OwnerId = model.OwnerId;
         dog.IsVip = model.IsVip;
         dog.Notes = model.Notes;
+
+        if (dog.IsArchived != model.IsArchived)
+        {
+            var records = await _context.MedicalRecords
+                .Where(m => m.DogId == dog.Id)
+                .ToListAsync();
+
+            foreach (var record in records)
+            {
+                record.IsArchived = model.IsArchived;
+            }
+        }
+
+        dog.IsArchived = model.IsArchived;
 
         await _context.SaveChangesAsync();
     }

@@ -13,4 +13,6 @@ public class DogsAllIndexViewModel
     public int ShowingPages { get; set; } = 3;
 
     public int StartPageIndex { get; set; } = 1;
+
+    public string ArchiveFilter { get; set; } = "Active";
 }

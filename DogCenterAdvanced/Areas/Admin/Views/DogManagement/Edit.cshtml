@@ -7,7 +7,7 @@
 <h1>Edit Dog</h1>
 
 <p class="text-muted">
-    Update the dog's information with any relevant details.
+	Update the dog's information with any relevant details. Before archiving, unenroll the dog from any future classes. Keep in mind that this action will also archive all associated medical records. When restoring, ensure that the owner of the dog is active. If the owner is archived, you will need to restore the owner first before restoring the dog.
 </p>
 
 
@@ -75,6 +75,13 @@
         <label asp-for="Notes" class="form-label"></label>
         <textarea asp-for="Notes" class="form-control" rows="4"></textarea>
         <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3 form-check">
+        <input asp-for="IsArchived" class="form-check-input" />
+        <label asp-for="IsArchived" class="form-check-label">
+            Archive
+        </label>
     </div>
 
     <div class="mt-4">

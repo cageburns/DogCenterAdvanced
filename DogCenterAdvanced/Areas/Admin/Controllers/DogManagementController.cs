@@ -40,11 +40,24 @@ public class DogManagementController : Controller
             return View(model);
         }
 
-        int dogId = await _dogService.CreateDogAsync(model);
+        try
+        {
+            int dogId = await _dogService.CreateDogAsync(model);
 
-        TempData["SuccessMessage"] = "Dog registered successfully!";
+            TempData["SuccessMessage"] = "Dog registered successfully!";
 
-        return RedirectToAction("Details", "Dogs", new { area = "", id = dogId });
+            return RedirectToAction("Details", "Dogs", new { area = "", id = dogId });
+        }
+        catch (InvalidOperationException ex)
+        {
+            ModelState.AddModelError(nameof(model.OwnerId), ex.Message);
+
+            var createModel = await _dogService.GetDogCreateViewModelAsync();
+
+            model.Owners = createModel.Owners;
+
+            return View(model);
+        }
     }
 
 
@@ -95,6 +108,16 @@ public class DogManagementController : Controller
         catch (ArgumentException)
         {
             return NotFound();
+        }
+        catch (InvalidOperationException ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+
+            var editModel = await _dogService.GetDogForEditAsync(id);
+
+            model.Owners = editModel.Owners;
+
+            return View(model);
         }
     }
 

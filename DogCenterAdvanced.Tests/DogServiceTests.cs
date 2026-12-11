@@ -1,6 +1,8 @@
 ﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
 using DogCenterAdvanced.Data;
 using DogCenterAdvanced.Models.Entities;
+using DogCenterAdvanced.Models.Enums;
+using DogCenterAdvanced.Models.ViewModels;
 using DogCenterAdvanced.Services;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
@@ -301,4 +303,555 @@ public class DogServiceTests
         Assert.Equal("Thomas Müller", matchingDog.OwnerName);
     }
 
+
+    [Fact]
+    public async Task EditDogAsync_WithArchiveStatusTrue_ArchivesDogAndMedicalRecords()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Laura",
+            LastName = "Schneider",
+            PhoneNumber = "+4917654321098",
+            Email = "laura.schneider@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Rex",
+            Breed = "German Shepherd",
+            Birthday = new DateTime(2021, 4, 12),
+            MicrochipId = "276098100123456",
+            Owner = owner,
+            IsArchived = false
+        };
+
+        var record = new MedicalRecord
+        {
+            Dog = dog,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Date = new DateTime(2026, 5, 10),
+            IsArchived = false
+        };
+
+        context.MedicalRecords.Add(record);
+        await context.SaveChangesAsync();
+
+        var dogService = new DogService(context);
+
+        var model = new DogEditViewModel
+        {
+            Id = dog.Id,
+            Name = dog.Name,
+            Breed = dog.Breed,
+            Birthday = dog.Birthday,
+            MicrochipId = dog.MicrochipId,
+            OwnerId = owner.Id,
+            IsArchived = true
+        };
+
+        await dogService.EditDogAsync(model);
+
+        var updatedDog = await context.Dogs.SingleAsync();
+        var updatedRecord = await context.MedicalRecords.SingleAsync();
+
+        Assert.True(updatedDog.IsArchived);
+        Assert.True(updatedRecord.IsArchived);
+    }
+
+
+    [Fact]
+    public async Task EditDogAsync_WithArchiveStatusFalse_RestoresDogAndMedicalRecords()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Laura",
+            LastName = "Schneider",
+            PhoneNumber = "+4917654321098",
+            Email = "laura.schneider@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Rex",
+            Breed = "German Shepherd",
+            Birthday = new DateTime(2021, 4, 12),
+            MicrochipId = "276098100123456",
+            Owner = owner,
+            IsArchived = true
+        };
+
+        var record = new MedicalRecord
+        {
+            Dog = dog,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Date = new DateTime(2026, 5, 10),
+            IsArchived = true
+        };
+
+        context.MedicalRecords.Add(record);
+        await context.SaveChangesAsync();
+
+        var dogService = new DogService(context);
+
+        var model = new DogEditViewModel
+        {
+            Id = dog.Id,
+            Name = dog.Name,
+            Breed = dog.Breed,
+            Birthday = dog.Birthday,
+            MicrochipId = dog.MicrochipId,
+            OwnerId = owner.Id,
+            IsArchived = false
+        };
+
+        await dogService.EditDogAsync(model);
+
+        var updatedDog = await context.Dogs.SingleAsync();
+        var updatedRecord = await context.MedicalRecords.SingleAsync();
+
+        Assert.False(updatedDog.IsArchived);
+        Assert.False(updatedRecord.IsArchived);
+    }
+
+
+    [Fact]
+    public async Task EditDogAsync_WithUpcomingApprovedEnrollment_PreventsArchiving()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Dimitar",
+            LastName = "Petrov",
+            PhoneNumber = "+359888123456",
+            Email = "dimitar.petrov@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Balkan",
+            Breed = "German Shepherd",
+            Birthday = new DateTime(2022, 4, 12),
+            MicrochipId = "100098100123456",
+            Owner = owner
+        };
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 50.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        context.Dogs.Add(dog);
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var startTime = DateTime.Now.AddDays(7);
+
+        var schedule = new Schedule
+        {
+            ServiceId = service.Id,
+            StartsAt = startTime,
+            EndsAt = startTime.AddMinutes(60),
+            Capacity = 10,
+            Location = "Training Field A"
+        };
+
+        context.Schedules.Add(schedule);
+        await context.SaveChangesAsync();
+
+        var enrollment = new DogSchedule
+        {
+            DogId = dog.Id,
+            ScheduleId = schedule.Id,
+            Status = EnrollmentStatus.Approved
+        };
+
+        context.DogSchedules.Add(enrollment);
+        await context.SaveChangesAsync();
+
+        var dogService = new DogService(context);
+
+        var model = new DogEditViewModel
+        {
+            Id = dog.Id,
+            Name = dog.Name,
+            Breed = dog.Breed,
+            Birthday = dog.Birthday,
+            MicrochipId = dog.MicrochipId,
+            OwnerId = owner.Id,
+            IsArchived = true
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => dogService.EditDogAsync(model));
+
+        var savedDog = await context.Dogs.SingleAsync();
+
+        Assert.False(savedDog.IsArchived);
+    }
+
+
+    [Fact]
+    public async Task EditDogAsync_WithUpcomingPendingEnrollment_PreventsArchiving()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Elena",
+            LastName = "Dimitrova",
+            PhoneNumber = "+359888123456",
+            Email = "elena.dimitrova@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Balkan",
+            Breed = "German Shepherd",
+            Birthday = new DateTime(2022, 4, 12),
+            MicrochipId = "100098100123456",
+            Owner = owner
+        };
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 50.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        context.Dogs.Add(dog);
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var startTime = DateTime.Now.AddDays(7);
+
+        var schedule = new Schedule
+        {
+            ServiceId = service.Id,
+            StartsAt = startTime,
+            EndsAt = startTime.AddMinutes(60),
+            Capacity = 10,
+            Location = "Training Field A"
+        };
+
+        context.Schedules.Add(schedule);
+        await context.SaveChangesAsync();
+
+        var enrollment = new DogSchedule
+        {
+            DogId = dog.Id,
+            ScheduleId = schedule.Id,
+            Status = EnrollmentStatus.Pending
+        };
+
+        context.DogSchedules.Add(enrollment);
+        await context.SaveChangesAsync();
+
+        var dogService = new DogService(context);
+
+        var model = new DogEditViewModel
+        {
+            Id = dog.Id,
+            Name = dog.Name,
+            Breed = dog.Breed,
+            Birthday = dog.Birthday,
+            MicrochipId = dog.MicrochipId,
+            OwnerId = owner.Id,
+            IsArchived = true
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => dogService.EditDogAsync(model));
+
+        var savedDog = await context.Dogs.SingleAsync();
+
+        Assert.False(savedDog.IsArchived);
+    }
+
+
+    [Fact]
+    public async Task EditDogAsync_WithArchivedOwner_PreventsRestoration()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Georgi",
+            LastName = "Ivanov",
+            PhoneNumber = "+359887654321",
+            Email = "georgi.ivanov@example.com",
+            IsArchived = true
+        };
+
+        var dog = new Dog
+        {
+            Name = "Raya",
+            Breed = "Labrador",
+            Birthday = new DateTime(2022, 6, 15),
+            MicrochipId = "100098100123456",
+            Owner = owner,
+            IsArchived = true
+        };
+
+        context.Dogs.Add(dog);
+        await context.SaveChangesAsync();
+
+        var dogService = new DogService(context);
+
+        var model = new DogEditViewModel
+        {
+            Id = dog.Id,
+            Name = dog.Name,
+            Breed = dog.Breed,
+            Birthday = dog.Birthday,
+            MicrochipId = dog.MicrochipId,
+            OwnerId = owner.Id,
+            IsArchived = false
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => dogService.EditDogAsync(model));
+
+        var savedDog = await context.Dogs.SingleAsync();
+
+        Assert.True(savedDog.IsArchived);
+    }
+
+
+    [Fact]
+    public async Task CreateDogAsync_WithArchivedOwner_ThrowsInvalidOperationException()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Maria",
+            LastName = "Stoyanova",
+            PhoneNumber = "+359889123456",
+            Email = "maria.stoyanova@example.com",
+            IsArchived = true
+        };
+
+        context.Owners.Add(owner);
+        await context.SaveChangesAsync();
+
+        var dogService = new DogService(context);
+
+        var model = new DogCreateViewModel
+        {
+            Name = "Maya",
+            Breed = "Golden Retriever",
+            Birthday = new DateTime(2023, 5, 15),
+            MicrochipId = "100098100123456",
+            OwnerId = owner.Id
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => dogService.CreateDogAsync(model));
+
+        Assert.Empty(await context.Dogs.ToListAsync());
+    }
+
+
+    [Fact]
+    public async Task CreateEnrollmentAsync_WithArchivedDog_ThrowsArgumentException()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Nikolay",
+            LastName = "Todorov",
+            PhoneNumber = "+359888123456",
+            Email = "nikolay.todorov@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Max",
+            Breed = "German Shepherd",
+            MicrochipId = "100098100123456",
+            Owner = owner,
+            IsArchived = true
+        };
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 50.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        context.Dogs.Add(dog);
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var startTime = DateTime.Now.AddDays(7);
+
+        var schedule = new Schedule
+        {
+            ServiceId = service.Id,
+            StartsAt = startTime,
+            EndsAt = startTime.AddMinutes(60),
+            Capacity = 10,
+            Location = "Training Field A"
+        };
+
+        context.Schedules.Add(schedule);
+        await context.SaveChangesAsync();
+
+        var enrollmentService = new EnrollmentService(context);
+
+        var model = new EnrollmentCreateViewModel
+        {
+            DogId = dog.Id,
+            ScheduleId = schedule.Id
+        };
+
+        await Assert.ThrowsAsync<ArgumentException>(() => enrollmentService.CreateEnrollmentAsync(model, "admin-user", true));
+
+        Assert.Empty(await context.DogSchedules.ToListAsync());
+    }
+
+
+    [Fact]
+    public async Task EditDogAsync_WithPastAndRejectedEnrollments_AllowsArchiving()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Viktoria",
+            LastName = "Koleva",
+            PhoneNumber = "+359888123456",
+            Email = "viktoria.koleva@example.com"
+        };
+
+        var dog = new Dog
+        {
+            Name = "Boris",
+            Breed = "German Shepherd",
+            MicrochipId = "100098100123456",
+            Owner = owner
+        };
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 50.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        context.Dogs.Add(dog);
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var pastSchedule = new Schedule
+        {
+            ServiceId = service.Id,
+            StartsAt = DateTime.Now.AddDays(-7),
+            EndsAt = DateTime.Now.AddDays(-7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field A"
+        };
+
+        var upcomingSchedule = new Schedule
+        {
+            ServiceId = service.Id,
+            StartsAt = DateTime.Now.AddDays(7),
+            EndsAt = DateTime.Now.AddDays(7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field A"
+        };
+
+        context.Schedules.AddRange(pastSchedule, upcomingSchedule);
+        await context.SaveChangesAsync();
+
+        var pastEnrollment = new DogSchedule
+        {
+            DogId = dog.Id,
+            ScheduleId = pastSchedule.Id,
+            Status = EnrollmentStatus.Approved,
+            HasAttended = true
+        };
+
+        var rejectedEnrollment = new DogSchedule
+        {
+            DogId = dog.Id,
+            ScheduleId = upcomingSchedule.Id,
+            Status = EnrollmentStatus.Rejected
+        };
+
+        context.DogSchedules.AddRange(pastEnrollment, rejectedEnrollment);
+        await context.SaveChangesAsync();
+
+        var dogService = new DogService(context);
+
+        var model = new DogEditViewModel
+        {
+            Id = dog.Id,
+            Name = dog.Name,
+            Breed = dog.Breed,
+            Birthday = dog.Birthday,
+            MicrochipId = dog.MicrochipId,
+            OwnerId = owner.Id,
+            IsArchived = true
+        };
+
+        await dogService.EditDogAsync(model);
+
+        var savedDog = await context.Dogs.SingleAsync();
+
+        Assert.True(savedDog.IsArchived);
+        Assert.Equal(2, await context.DogSchedules.CountAsync());
+    }
 }

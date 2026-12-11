@@ -13,7 +13,7 @@ public class OwnerService : IOwnerService
     private readonly ApplicationDbContext _context;
     private readonly UserManager<IdentityUser> _userManager;
 
-    public OwnerService(ApplicationDbContext context, UserManager<IdentityUser> userManager )
+    public OwnerService(ApplicationDbContext context, UserManager<IdentityUser> userManager)
     {
         _context = context;
         _userManager = userManager;
@@ -42,7 +42,7 @@ public class OwnerService : IOwnerService
             .Skip((pageNumber - 1) * pageSize)
             .Take(pageSize)
             .Select(o => new OwnerListViewModel
-{
+            {
                 Id = o.Id,
                 FirstName = o.FirstName,
                 LastName = o.LastName,
@@ -61,7 +61,7 @@ public class OwnerService : IOwnerService
         {
             searchQuery = searchQuery.Trim();
 
-            query = query.Where(o =>o.FirstName.Contains(searchQuery) || o.LastName.Contains(searchQuery) ||
+            query = query.Where(o => o.FirstName.Contains(searchQuery) || o.LastName.Contains(searchQuery) ||
                 (o.FirstName + " " + o.LastName).Contains(searchQuery) || o.Email.Contains(searchQuery) || o.PhoneNumber.Contains(searchQuery));
         }
 
@@ -98,7 +98,8 @@ public class OwnerService : IOwnerService
                     Breed = d.Breed,
                     Birthday = d.Birthday,
                     OwnerName = $"{owner.FirstName} {owner.LastName}",
-                    IsVip = d.IsVip
+                    IsVip = d.IsVip,
+                    IsArchived = d.IsArchived
                 })
                 .ToList()
         };
@@ -123,6 +124,7 @@ public class OwnerService : IOwnerService
             PhoneNumber = owner.PhoneNumber,
             Email = owner.Email,
             Dogs = owner.Dogs
+                .Where(d => !d.IsArchived)
                 .OrderBy(d => d.Name)
                 .Select(d => new DogListViewModel
                 {
@@ -192,7 +194,7 @@ public class OwnerService : IOwnerService
         };
 
         _context.Owners.Add(owner);
-        await _context.SaveChangesAsync();        
+        await _context.SaveChangesAsync();
 
         return owner.Id;
     }
@@ -232,7 +234,7 @@ public class OwnerService : IOwnerService
                     Text = u.Email
                 })
                 .ToList(),
-            };
+        };
     }
 
 

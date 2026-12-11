@@ -6,9 +6,9 @@ namespace DogCenterAdvanced.Services;
 
 public interface IDogService
 {
-    Task<IEnumerable<DogListViewModel>> GetAllDogsAsync(string? searchQuery, int pageNumber, int pageSize);
+    Task<IEnumerable<DogListViewModel>> GetAllDogsAsync(string? searchQuery, int pageNumber, int pageSize, string archiveFilter = "Active");
 
-    Task<int> GetDogsCountAsync(string? searchQuery = null);
+    Task<int> GetDogsCountAsync(string? searchQuery = null, string archiveFilter = "Active");
 
     Task<DogDetailsViewModel> GetDogDetailsByIdAsync(int id);
 

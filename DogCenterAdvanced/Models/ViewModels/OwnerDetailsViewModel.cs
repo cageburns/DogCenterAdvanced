@@ -15,4 +15,6 @@ public class OwnerDetailsViewModel
     public string? Notes { get; set; }
 
     public IEnumerable<DogListViewModel> Dogs { get; set; } = new List<DogListViewModel>();
+
+    public string DogFilter { get; set; } = "Active";
 }

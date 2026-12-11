@@ -45,11 +45,28 @@ public class OwnersController : Controller
     }
 
 
-    public async Task<IActionResult> Details(int id)
+    public async Task<IActionResult> Details(int id, string dogFilter = "Active")
     {
         try
         {
             var owner = await _ownerService.GetOwnerDetailsByIdAsync(id);
+
+            if (dogFilter == "Archived")
+            {
+                owner.Dogs = owner.Dogs
+                    .Where(d => d.IsArchived)
+                    .ToList();
+            }
+            else if (dogFilter != "All")
+            {
+                dogFilter = "Active";
+
+                owner.Dogs = owner.Dogs
+                    .Where(d => !d.IsArchived)
+                    .ToList();
+            }
+
+            owner.DogFilter = dogFilter;
 
             return View(owner);
         }

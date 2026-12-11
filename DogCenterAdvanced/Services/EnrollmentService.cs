@@ -27,7 +27,7 @@ namespace DogCenterAdvanced.Services
                 throw new ArgumentException("The selected session could not be found. Refresh the session list and try again.");
             }
 
-            var dogsQuery = _context.Dogs.AsQueryable();
+            var dogsQuery = _context.Dogs.Where(d => !d.IsArchived && !d.Owner.IsArchived);
 
             if (!isAdmin)
             {
@@ -67,7 +67,7 @@ namespace DogCenterAdvanced.Services
                 throw new InvalidOperationException("Enrollment is not allowed after the session has started.");
             }
 
-            bool dogExists = await _context.Dogs.AnyAsync(d => d.Id == model.DogId && (isAdmin || d.Owner.IdentityUserId == identityUserId));
+            bool dogExists = await _context.Dogs.AnyAsync(d => d.Id == model.DogId && !d.IsArchived && !d.Owner.IsArchived && (isAdmin || d.Owner.IdentityUserId == identityUserId));
 
             if (!dogExists)
             {

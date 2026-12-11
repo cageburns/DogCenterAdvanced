@@ -25,11 +25,11 @@ public class DogsController : Controller
 
 
     [Authorize(Roles = "Admin,Doctor")]
-    public async Task<IActionResult> Index(string? searchQuery, int pageNumber = 1)
+    public async Task<IActionResult> Index(string? searchQuery, int pageNumber = 1, string archiveFilter = "Active")
     {
         const int pageSize = 6;
 
-        int totalDogs = await _dogService.GetDogsCountAsync(searchQuery);
+        int totalDogs = await _dogService.GetDogsCountAsync(searchQuery, archiveFilter);
 
         int totalPages = (int)Math.Ceiling(totalDogs / (double)pageSize);
 
@@ -38,14 +38,15 @@ public class DogsController : Controller
             pageNumber = 1;
         }
 
-        var dogs = await _dogService.GetAllDogsAsync(searchQuery, pageNumber, pageSize);
+        var dogs = await _dogService.GetAllDogsAsync(searchQuery, pageNumber, pageSize, archiveFilter);
 
         var model = new DogsAllIndexViewModel
         {
             Dogs = dogs,
             SearchQuery = searchQuery,
             PageNumber = pageNumber,
-            TotalPages = totalPages
+            TotalPages = totalPages,
+            ArchiveFilter = archiveFilter
         };
 
         model.StartPageIndex = Math.Max(

@@ -16,6 +16,8 @@
       method="get"
       class="mb-4">
 
+    <input type="hidden" name="archiveFilter" value="@Model.ArchiveFilter" />
+
     <div class="input-group">
         <input type="text"
                name="searchQuery"
@@ -35,6 +37,19 @@
     </div>
 
 </form>
+
+<div class="btn-group mb-3">
+    @foreach (var filter in new[] { "Active", "Archived", "All" })
+    {
+        <a asp-action="Index"
+           asp-route-archiveFilter="@filter"
+           asp-route-searchQuery="@Model.SearchQuery"
+           asp-route-archiveFilter="@Model.ArchiveFilter"
+           class="btn btn-sm @(Model.ArchiveFilter == filter ? "btn-primary" : "btn-outline-primary")">
+            @filter
+        </a>
+    }
+</div>
 
 <p>
     @if (User.IsInRole("Admin"))
@@ -66,6 +81,11 @@
                             <span class="badge bg-warning text-dark">VIP</span>
                         }
                     </h5>
+
+                    @if (dog.IsArchived)
+                    {
+                        <span class="badge bg-secondary">Archived</span>
+                    }
 
                     <p class="card-text">
                         <strong>Breed:</strong> @dog.Breed
@@ -121,7 +141,8 @@
                 <a class="page-link"
                    asp-action="Index"
                    asp-route-pageNumber="@(Model.PageNumber - 1)"
-                   asp-route-searchQuery="@Model.SearchQuery">
+                   asp-route-searchQuery="@Model.SearchQuery"
+                   asp-route-archiveFilter="@Model.ArchiveFilter">
                     Previous
                 </a>
             </li>
@@ -134,7 +155,8 @@
                     <a class="page-link"
                        asp-action="Index"
                        asp-route-pageNumber="@i"
-                       asp-route-searchQuery="@Model.SearchQuery">
+                       asp-route-searchQuery="@Model.SearchQuery"
+                       asp-route-archiveFilter="@Model.ArchiveFilter">
                         @i
                     </a>
                 </li>

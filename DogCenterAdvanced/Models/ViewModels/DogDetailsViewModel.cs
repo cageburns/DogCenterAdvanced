@@ -27,4 +27,6 @@ public class DogDetailsViewModel
     public IEnumerable<DogDetailsEnrollmentViewModel> Enrollments { get; set; } = new List<DogDetailsEnrollmentViewModel>();
 
     public string MedicalRecordFilter { get; set; } = "Active";
+
+    public bool IsArchived { get; set; }
 }
