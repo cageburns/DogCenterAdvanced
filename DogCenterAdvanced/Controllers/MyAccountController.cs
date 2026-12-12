@@ -51,7 +51,7 @@ public class MyAccountController : Controller
 
         var account = await _ownerService.GetMyAccountAsync(identityUserId);
 
-        if (account == null)
+        if (account == null || account.IsArchived)
         {
             return NotFound();
         }

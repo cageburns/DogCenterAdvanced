@@ -12,4 +12,6 @@ public class OwnerListViewModel
     public string PhoneNumber { get; set; } = null!;
 
     public string Email { get; set; } = null!;
+
+    public bool IsArchived { get; set; }
 }

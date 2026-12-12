@@ -1,10 +1,11 @@
-﻿using DogCenterAdvanced.Data;
+﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
+using DogCenterAdvanced.Data;
 using DogCenterAdvanced.Models.Entities;
+using DogCenterAdvanced.Models.Enums;
 using DogCenterAdvanced.Models.ViewModels;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using DogCenterAdvanced.Areas.Admin.ViewModels;
+using Microsoft.EntityFrameworkCore;
 
 namespace DogCenterAdvanced.Services;
 
@@ -19,9 +20,18 @@ public class OwnerService : IOwnerService
         _userManager = userManager;
     }
 
-    public async Task<IEnumerable<OwnerListViewModel>> GetAllOwnersAsync(string? searchQuery, int pageNumber, int pageSize)
+    public async Task<IEnumerable<OwnerListViewModel>> GetAllOwnersAsync(string? searchQuery, int pageNumber, int pageSize, string archiveFilter = "Active")
     {
         var query = _context.Owners.AsNoTracking().AsQueryable();
+
+        if (archiveFilter == "Archived")
+        {
+            query = query.Where(o => o.IsArchived);
+        }
+        else if (archiveFilter != "All")
+        {
+            query = query.Where(o => !o.IsArchived);
+        }
 
         if (!string.IsNullOrWhiteSpace(searchQuery))
         {
@@ -47,15 +57,25 @@ public class OwnerService : IOwnerService
                 FirstName = o.FirstName,
                 LastName = o.LastName,
                 PhoneNumber = o.PhoneNumber,
-                Email = o.Email
+                Email = o.Email,
+                IsArchived = o.IsArchived
             })
             .ToListAsync();
     }
 
 
-    public async Task<int> GetOwnersCountAsync(string? searchQuery = null)
+    public async Task<int> GetOwnersCountAsync(string? searchQuery = null, string archiveFilter = "Active")
     {
         var query = _context.Owners.AsNoTracking().AsQueryable();
+
+        if (archiveFilter == "Archived")
+        {
+            query = query.Where(o => o.IsArchived);
+        }
+        else if (archiveFilter != "All")
+        {
+            query = query.Where(o => !o.IsArchived);
+        }
 
         if (!string.IsNullOrWhiteSpace(searchQuery))
         {
@@ -89,6 +109,7 @@ public class OwnerService : IOwnerService
             PhoneNumber = owner.PhoneNumber,
             Email = owner.Email,
             Notes = owner.Notes,
+            IsArchived = owner.IsArchived,
             Dogs = owner.Dogs
                 .OrderBy(d => d.Name)
                 .Select(d => new DogListViewModel
@@ -123,6 +144,7 @@ public class OwnerService : IOwnerService
             LastName = owner.LastName,
             PhoneNumber = owner.PhoneNumber,
             Email = owner.Email,
+            IsArchived = owner.IsArchived,
             Dogs = owner.Dogs
                 .Where(d => !d.IsArchived)
                 .OrderBy(d => d.Name)
@@ -225,6 +247,7 @@ public class OwnerService : IOwnerService
             Email = owner.Email,
             Notes = owner.Notes,
             IdentityUserId = owner.IdentityUserId,
+            IsArchived = owner.IsArchived,
             AvailableUsers = users
                 .Where(u => !linkedUserIds.Contains(u.Id))
                 .OrderBy(u => u.Email)
@@ -245,6 +268,20 @@ public class OwnerService : IOwnerService
         if (owner == null)
         {
             throw new ArgumentException("Owner no longer exists.");
+        }
+
+        if (!owner.IsArchived && model.IsArchived)
+        {
+            var dogsWithUpcomingEnrollments = await _context.DogSchedules
+                .Where(ds => ds.Dog.OwnerId == owner.Id && ds.Schedule.EndsAt > DateTime.Now && (ds.Status == EnrollmentStatus.Pending || ds.Status == EnrollmentStatus.Approved))
+                .Select(ds => ds.Dog.Name)
+                .Distinct()
+                .ToListAsync();
+
+            if (dogsWithUpcomingEnrollments.Any())
+            {
+                throw new InvalidOperationException($"The owner cannot be archived because the following dogs are enrolled in upcoming sessions: {string.Join(", ", dogsWithUpcomingEnrollments)}.");
+            }
         }
 
         if (!string.IsNullOrEmpty(model.IdentityUserId))
@@ -272,13 +309,33 @@ public class OwnerService : IOwnerService
         owner.IdentityUserId = model.IdentityUserId;
         owner.Notes = model.Notes;
 
+        if (owner.IsArchived != model.IsArchived)
+        {
+            var dogs = await _context.Dogs
+                .Where(d => d.OwnerId == owner.Id)
+                .Include(d => d.MedicalRecords)
+                .ToListAsync();
+
+            foreach (var dog in dogs)
+            {
+                dog.IsArchived = model.IsArchived;
+
+                foreach (var record in dog.MedicalRecords)
+                {
+                    record.IsArchived = model.IsArchived;
+                }
+            }
+        }
+
+        owner.IsArchived = model.IsArchived;
+
         await _context.SaveChangesAsync();
     }
 
 
     public async Task EditMyAccountAsync(string identityUserId, MyAccountEditViewModel model)
     {
-        var owner = await _context.Owners.FirstOrDefaultAsync(o => o.IdentityUserId == identityUserId);
+        var owner = await _context.Owners.FirstOrDefaultAsync(o => o.IdentityUserId == identityUserId && !o.IsArchived);
 
         if (owner == null)
         {

@@ -33,4 +33,6 @@ public class OwnerEditViewModel
     public string? IdentityUserId { get; set; }
 
     public IEnumerable<SelectListItem> AvailableUsers { get; set; } = new List<SelectListItem>();
+
+    public bool IsArchived { get; set; }
 }

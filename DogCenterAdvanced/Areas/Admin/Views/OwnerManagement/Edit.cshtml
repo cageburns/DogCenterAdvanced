@@ -7,7 +7,7 @@
 <h1>Edit Owner Information</h1>
 
 <p class="text-muted">
-	Update the owner's contact information and notes. Dog assignments can be changed in the dog's details page.
+    Update the owner's contact information and notes or archive them. Dog assignments can be changed in the dog's details page. Archiving or restoring an owner will also archive or restore all their dogs and associated medical records.
 </p>
 
 
@@ -75,6 +75,12 @@
         <span asp-validation-for="Notes" class="text-danger"></span>
     </div>
 
+    <div class="mb-3 form-check">
+        <input asp-for="IsArchived" class="form-check-input" />
+        <label asp-for="IsArchived" class="form-check-label">
+            Archive
+        </label>
+    </div>
 
     <button type="submit" class="btn btn-primary me-2">
         Save

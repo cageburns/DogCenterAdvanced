@@ -16,11 +16,11 @@ public class OwnersController : Controller
     }
 
 
-    public async Task<IActionResult> Index(string? searchQuery, int pageNumber = 1)
+    public async Task<IActionResult> Index(string? searchQuery, int pageNumber = 1, string archiveFilter = "Active")
     {
         const int pageSize = 5;
 
-        int totalOwners = await _ownerService.GetOwnersCountAsync(searchQuery);
+        int totalOwners = await _ownerService.GetOwnersCountAsync(searchQuery, archiveFilter);
 
         int totalPages = (int)Math.Ceiling(totalOwners / (double)pageSize);
 
@@ -29,14 +29,15 @@ public class OwnersController : Controller
             pageNumber = 1;
         }
 
-        var owners = await _ownerService.GetAllOwnersAsync(searchQuery, pageNumber, pageSize);
+        var owners = await _ownerService.GetAllOwnersAsync(searchQuery, pageNumber, pageSize, archiveFilter);
 
         var model = new OwnersAllIndexViewModel
         {
             Owners = owners,
             SearchQuery = searchQuery,
             PageNumber = pageNumber,
-            TotalPages = totalPages
+            TotalPages = totalPages,
+            ArchiveFilter = archiveFilter
         };
 
         model.StartPageIndex = Math.Max(1, Math.Min(pageNumber - model.ShowingPages / 2, totalPages - model.ShowingPages + 1));

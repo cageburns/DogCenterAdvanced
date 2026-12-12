@@ -4,7 +4,9 @@ using DogCenterAdvanced.Models.Entities;
 using DogCenterAdvanced.Models.Enums;
 using DogCenterAdvanced.Models.ViewModels;
 using DogCenterAdvanced.Services;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Moq;
 using Xunit;
 
 namespace DogCenterAdvanced.Tests;
@@ -163,7 +165,6 @@ public class DogServiceTests
         Assert.True(result.IsVip);
         Assert.Equal("Friendly but protective", result.Notes);
     }
-
 
 
 
@@ -853,5 +854,94 @@ public class DogServiceTests
 
         Assert.True(savedDog.IsArchived);
         Assert.Equal(2, await context.DogSchedules.CountAsync());
+    }
+
+
+    [Fact]
+    public async Task EditOwnerAsync_WithArchiveStatusFalse_RestoresOwnerDogsAndMedicalRecords()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var owner = new Owner
+        {
+            FirstName = "Michael",
+            LastName = "Weber",
+            PhoneNumber = "+4917654321098",
+            Email = "michael.weber@example.com",
+            IsArchived = true
+        };
+
+        var firstDog = new Dog
+        {
+            Name = "Thor",
+            Breed = "German Shepherd",
+            MicrochipId = "276098100123456",
+            Owner = owner,
+            IsArchived = true
+        };
+
+        var secondDog = new Dog
+        {
+            Name = "Freya",
+            Breed = "Doberman",
+            MicrochipId = "276098100654321",
+            Owner = owner,
+            IsArchived = true
+        };
+
+        var firstRecord = new MedicalRecord
+        {
+            Dog = firstDog,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Date = new DateTime(2026, 4, 12),
+            IsArchived = true
+        };
+
+        var secondRecord = new MedicalRecord
+        {
+            Dog = secondDog,
+            RecordType = "Vaccination",
+            Name = "Rabies Vaccination",
+            Date = new DateTime(2026, 7, 18),
+            IsArchived = true
+        };
+
+        context.MedicalRecords.AddRange(firstRecord, secondRecord);
+        await context.SaveChangesAsync();
+
+        var userStore = new Mock<IUserStore<IdentityUser>>();
+
+        var userManager = new Mock<UserManager<IdentityUser>>(userStore.Object, null!, null!, null!, null!,null!, null!, null!, null!);
+
+        var ownerService = new OwnerService(context, userManager.Object);
+
+        var model = new OwnerEditViewModel
+        {
+            Id = owner.Id,
+            FirstName = owner.FirstName,
+            LastName = owner.LastName,
+            PhoneNumber = owner.PhoneNumber,
+            Email = owner.Email,
+            IsArchived = false
+        };
+
+        await ownerService.EditOwnerAsync(model);
+
+        var updatedOwner = await context.Owners.SingleAsync();
+        var updatedDogs = await context.Dogs.ToListAsync();
+        var updatedRecords = await context.MedicalRecords.ToListAsync();
+
+        Assert.False(updatedOwner.IsArchived);
+
+        Assert.Equal(2, updatedDogs.Count);
+        Assert.All(updatedDogs, dog => Assert.False(dog.IsArchived));
+
+        Assert.Equal(2, updatedRecords.Count);
+        Assert.All(updatedRecords, record => Assert.False(record.IsArchived));
     }
 }

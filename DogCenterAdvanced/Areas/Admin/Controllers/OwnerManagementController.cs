@@ -104,7 +104,7 @@ public class OwnerManagementController : Controller
         }
         catch (InvalidOperationException ex)
         {
-            ModelState.AddModelError(nameof(model.IdentityUserId), ex.Message);
+            ModelState.AddModelError(string.Empty, ex.Message);
 
             var editModel = await _ownerService.GetOwnerForEditAsync(id);
             model.AvailableUsers = editModel.AvailableUsers;

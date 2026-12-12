@@ -17,4 +17,6 @@ public class OwnerDetailsViewModel
     public IEnumerable<DogListViewModel> Dogs { get; set; } = new List<DogListViewModel>();
 
     public string DogFilter { get; set; } = "Active";
+
+    public bool IsArchived { get; set; }
 }
