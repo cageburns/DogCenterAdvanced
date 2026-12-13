@@ -281,7 +281,7 @@ public class ScheduleServiceTests
 
         var scheduleService = new ScheduleService(context);
 
-        var result = (await scheduleService.GetSchedulesAsync()).ToList();
+        var result = (await scheduleService.GetSchedulesAsync("All")).ToList();
 
         Assert.Equal(3, result.Count);
         Assert.Equal(new DateTime(2027, 1, 15, 10, 0, 0), result[0].StartsAt);
@@ -431,4 +431,153 @@ public class ScheduleServiceTests
         Assert.All(enrollments, e => Assert.Equal(EnrollmentStatus.Approved, e.Status));
     }
 
+
+    [Fact]
+    public async Task GetSchedulesAsync_WithDefaultFilter_ReturnsOnlyCurrentSessions()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 100.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        var pastSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(-7),
+            EndsAt = DateTime.Now.AddDays(-7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        var currentSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(7),
+            EndsAt = DateTime.Now.AddDays(7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        context.Schedules.AddRange(pastSchedule, currentSchedule);
+        await context.SaveChangesAsync();
+
+        var scheduleService = new ScheduleService(context);
+
+        var result = await scheduleService.GetSchedulesAsync();
+
+        var matchingSchedule = Assert.Single(result);
+
+        Assert.Equal(currentSchedule.Id, matchingSchedule.Id);
+    }
+
+
+    [Fact]
+    public async Task GetSchedulesAsync_WithPastFilter_ReturnsOnlyPastSessions()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 100.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        var pastSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(-7),
+            EndsAt = DateTime.Now.AddDays(-7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        var currentSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(7),
+            EndsAt = DateTime.Now.AddDays(7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        context.Schedules.AddRange(pastSchedule, currentSchedule);
+        await context.SaveChangesAsync();
+
+        var scheduleService = new ScheduleService(context);
+
+        var result = await scheduleService.GetSchedulesAsync("Past");
+
+        var matchingSchedule = Assert.Single(result);
+
+        Assert.Equal(pastSchedule.Id, matchingSchedule.Id);
+    }
+
+
+    [Fact]
+    public async Task GetSchedulesAsync_WithAllFilter_ReturnsAllSessions()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 100.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        var pastSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(-7),
+            EndsAt = DateTime.Now.AddDays(-7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        var currentSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(7),
+            EndsAt = DateTime.Now.AddDays(7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        context.Schedules.AddRange(pastSchedule, currentSchedule);
+        await context.SaveChangesAsync();
+
+        var scheduleService = new ScheduleService(context);
+
+        var result = (await scheduleService.GetSchedulesAsync("All")).ToList();
+
+        Assert.Equal(2, result.Count);
+        Assert.Equal(pastSchedule.Id, result[0].Id);
+        Assert.Equal(currentSchedule.Id, result[1].Id);
+    }
 }

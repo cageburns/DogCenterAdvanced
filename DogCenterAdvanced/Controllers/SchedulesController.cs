@@ -19,9 +19,16 @@ public class SchedulesController : Controller
 
 
     [HttpGet]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(string sessionFilter = "Current")
     {
-        var schedules = await _scheduleService.GetSchedulesAsync();
+        if (!User.IsInRole("Admin"))
+        {
+            sessionFilter = "Current";
+        }
+
+        ViewBag.SessionFilter = sessionFilter;
+
+        var schedules = await _scheduleService.GetSchedulesAsync(sessionFilter);
 
         return View(schedules);
     }

@@ -2,9 +2,12 @@
 
 @{
     ViewData["Title"] = "Schedule";
+    string sessionFilter = ViewBag.SessionFilter ?? "Current";
 }
 
 <h1>Schedule</h1>
+
+<p>Below you will find a list of our current sessions. We update the schedule every week, so please check back often for updates.</p>
 
 @if (User.IsInRole("Admin"))
 {
@@ -14,6 +17,29 @@
            asp-action="Create"
            class="btn btn-primary">
             Add Schedule
+        </a>
+    </div>
+}
+
+@if (User.IsInRole("Admin"))
+{
+    <div class="btn-group mb-3">
+        <a asp-action="Index"
+        asp-route-sessionFilter="Current"
+        class="btn @(sessionFilter == "Current" ? "btn-primary" : "btn-outline-primary")">
+            Current
+        </a>
+
+        <a asp-action="Index"
+        asp-route-sessionFilter="Past"
+        class="btn @(sessionFilter == "Past" ? "btn-primary" : "btn-outline-primary")">
+            Past
+        </a>
+
+        <a asp-action="Index"
+        asp-route-sessionFilter="All"
+        class="btn @(sessionFilter == "All" ? "btn-primary" : "btn-outline-primary")">
+            All
         </a>
     </div>
 }

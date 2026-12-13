@@ -17,11 +17,31 @@ namespace DogCenterAdvanced.Services
         }
 
 
-        public async Task<IEnumerable<ScheduleListViewModel>> GetSchedulesAsync()
+        public async Task<IEnumerable<ScheduleListViewModel>> GetSchedulesAsync(string sessionFilter = "Current")
         {
-            return await _context.Schedules
+            var query = _context.Schedules
                 .Include(s => s.Service)
-                .OrderBy(s => s.StartsAt)
+                .AsQueryable();
+
+            if (sessionFilter == "Past")
+            {
+                query = query.Where(s => s.EndsAt <= DateTime.Now);
+            }
+            else if (sessionFilter != "All")
+            {
+                query = query.Where(s => s.EndsAt > DateTime.Now);
+            }
+                        
+            if (sessionFilter == "Past")
+            {
+                query = query.OrderByDescending(s => s.StartsAt);
+            }
+            else
+            {
+                query = query.OrderBy(s => s.StartsAt);
+            }
+
+            return await query
                 .Select(s => new ScheduleListViewModel
                 {
                     Id = s.Id,

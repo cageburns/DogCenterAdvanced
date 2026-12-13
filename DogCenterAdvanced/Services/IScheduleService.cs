@@ -5,7 +5,7 @@ namespace DogCenterAdvanced.Services
 {
     public interface IScheduleService
     {
-        Task<IEnumerable<ScheduleListViewModel>> GetSchedulesAsync();
+        Task<IEnumerable<ScheduleListViewModel>> GetSchedulesAsync(string sessionFilter = "Current");
 
         Task<ScheduleDetailsViewModel> GetScheduleDetailsByIdAsync(int id);
 
