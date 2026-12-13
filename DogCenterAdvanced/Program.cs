@@ -49,6 +49,11 @@ namespace DogCenterAdvanced
 
                 DatabaseSeeder.SeedRoles(services);
 
+                //TEMP TEST ACCOUNTS
+                DatabaseSeeder.AssignDemoRoles(services);
+
+
+
                 if (app.Environment.IsDevelopment())
                 {
                     DatabaseSeeder.AssignAdminRole(services);

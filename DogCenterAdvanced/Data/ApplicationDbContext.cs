@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using DogCenterAdvanced.Models.Entities;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using DogCenterAdvanced.Models.Entities;
 
 namespace DogCenterAdvanced.Data
 {
@@ -61,6 +62,46 @@ namespace DogCenterAdvanced.Data
                 .WithMany(s => s.DogSchedules)
                 .HasForeignKey(ds => ds.ScheduleId);
 
+            //TEMP TEST ACCOUNTS
+            modelBuilder.Entity<IdentityUser>().HasData(
+                new IdentityUser
+                {
+                    Id = "a28ac982-4c10-4d94-a680-3b530e05cbe7",
+                    UserName = "admin@dogcenter.test",
+                    NormalizedUserName = "ADMIN@DOGCENTER.TEST",
+                    Email = "admin@dogcenter.test",
+                    NormalizedEmail = "ADMIN@DOGCENTER.TEST",
+                    EmailConfirmed = true,
+                    SecurityStamp = "f79b3781-afda-4443-930a-b724c206497f",
+                    ConcurrencyStamp = "c5b173fb-f2e0-40c9-92e8-d39eb6b915f9",
+                    PasswordHash = "AQAAAAIAAYagAAAAECyGWDJFvXM0JrwQpZSBlQolHB7h88IFXfob0J0PF9T93YvN7paIt8GTp8u3rsoxKw=="
+                },
+                new IdentityUser
+                {
+                    Id = "d757e28d-94d5-461a-97d9-df7f1158abdf",
+                    UserName = "doctor@dogcenter.test",
+                    NormalizedUserName = "DOCTOR@DOGCENTER.TEST",
+                    Email = "doctor@dogcenter.test",
+                    NormalizedEmail = "DOCTOR@DOGCENTER.TEST",
+                    EmailConfirmed = true,
+                    SecurityStamp = "321020b7-203c-411e-b456-337149e8c1f6",
+                    ConcurrencyStamp = "334814d0-83e4-4d28-a93d-07dc7bfa5092",
+                    PasswordHash = "AQAAAAIAAYagAAAAEB4dHY+28z4qlLPMVhC1+Myj0Y81fzbi+UzBSaDvMLBv586tuLE7YhRvpiQ+QHdRVA=="
+                },
+                new IdentityUser
+                {
+                    Id = "b4043e96-89b4-4b8a-b272-7ed67c62bbde",
+                    UserName = "user@dogcenter.test",
+                    NormalizedUserName = "USER@DOGCENTER.TEST",
+                    Email = "user@dogcenter.test",
+                    NormalizedEmail = "USER@DOGCENTER.TEST",
+                    EmailConfirmed = true,
+                    SecurityStamp = "959bfc68-5609-4d88-b682-8e64c68aa9fd",
+                    ConcurrencyStamp = "856e6f05-5d23-468e-9fd2-cd6fb8b04e15",
+                    PasswordHash = "AQAAAAIAAYagAAAAENKXVQtedvWmXP/hhqmccVopN/S2RONp+Y1reXS2YctPQaE9E1k7GrzW53mUVyiS+Q=="
+                }
+            );
+
             modelBuilder.Entity<Service>().HasData(
                 new Service
                 {
@@ -104,7 +145,8 @@ namespace DogCenterAdvanced.Data
                     LastName = "Fischer",
                     PhoneNumber = "+4935900000000",
                     Email = "elena.fischer@example.com",
-                    Notes = "Responsible owner. Actively involved in training and socialization. No outstanding payments."
+                    Notes = "Responsible owner. Actively involved in training and socialization. No outstanding payments.",
+                    IdentityUserId = "b4043e96-89b4-4b8a-b272-7ed67c62bbde"
                 }
             );
 

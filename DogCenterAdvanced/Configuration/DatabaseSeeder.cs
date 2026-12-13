@@ -73,4 +73,42 @@ public static class DatabaseSeeder
         }
     }
 
+
+    public static void AssignDemoRoles(IServiceProvider serviceProvider)
+    {
+        var userManager = serviceProvider.GetRequiredService<UserManager<IdentityUser>>();
+
+        var demoAccounts = new Dictionary<string, string>
+        {
+            { "admin@dogcenter.test", "Admin" },
+            { "doctor@dogcenter.test", "Doctor" },
+            { "user@dogcenter.test", "User" }
+        };
+
+        foreach (var account in demoAccounts)
+        {
+            var user = userManager.FindByEmailAsync(account.Key)
+                .GetAwaiter()
+                .GetResult();
+
+            if (user != null)
+            {
+                var isInRole = userManager.IsInRoleAsync(user, account.Value)
+                    .GetAwaiter()
+                    .GetResult();
+
+                if (!isInRole)
+                {
+                    var result = userManager.AddToRoleAsync(user, account.Value)
+                        .GetAwaiter()
+                        .GetResult();
+
+                    if (!result.Succeeded)
+                    {
+                        throw new Exception($"Failed to assign {account.Value} role");
+                    }
+                }
+            }
+        }
+    }
 }
