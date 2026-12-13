@@ -15,5 +15,7 @@
         public int? Capacity { get; set; }
 
         public string Description { get; set; } = null!;
+
+        public bool IsArchived { get; set; }
     }
 }

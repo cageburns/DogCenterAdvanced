@@ -9,6 +9,9 @@
 <p>Browse the services in this category below and don't forget - we're always expanding!</p>
 
 <form asp-controller="Services" asp-action="Index" method="get" class="mb-4">
+
+    <input type="hidden" name="archiveFilter" value="@ViewBag.ArchiveFilter" />
+
     <div class="input-group">
         <input type="text"
                name="searchQuery"
@@ -40,7 +43,7 @@
     </div>
 }
 
-@if (string.IsNullOrWhiteSpace(ViewBag.SearchQuery))
+@if (string.IsNullOrWhiteSpace(ViewBag.SearchQuery) && ViewBag.ArchiveFilter == "Active")
 {
     <div class="row row-cols-1 row-cols-md-2 g-3 mx-auto" style="max-width: 750px;">
 
@@ -75,6 +78,21 @@
 }
 else
 {
+    if (User.IsInRole("Admin"))
+    {
+        <div class="btn-group mb-3">
+            @foreach (var filter in new[] { "Active", "Archived", "All" })
+            {
+                <a asp-action="Index"
+                   asp-route-archiveFilter="@filter"
+                   asp-route-searchQuery="@ViewBag.SearchQuery"
+                   class="btn btn-sm @(ViewBag.ArchiveFilter == filter ? "btn-primary" : "btn-outline-primary")">
+                    @filter
+                </a>
+            }
+        </div>
+    }
+
     if (Model?.Any() == true)
     {
         <h2 class="h4 mb-3">Search Results</h2>
@@ -86,6 +104,11 @@ else
                    asp-route-id="@service.Id"
                    class="list-group-item list-group-item-action">
                     @service.ServiceName
+
+                    @if (service.IsArchived)
+                    {
+                        <span class="badge bg-secondary">Archived</span>
+                    }
                 </a>
             }
         </div>

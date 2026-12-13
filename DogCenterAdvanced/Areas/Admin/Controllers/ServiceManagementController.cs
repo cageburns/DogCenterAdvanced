@@ -87,6 +87,12 @@ public class ServiceManagementController : Controller
         {
             return NotFound();
         }
+        catch (InvalidOperationException ex)
+        {
+            ModelState.AddModelError(string.Empty, ex.Message);
+
+            return View(model);
+        }
     }
 
 

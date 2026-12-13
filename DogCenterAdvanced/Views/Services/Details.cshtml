@@ -29,9 +29,17 @@
             <strong>Max capacity:</strong> @Model.Capacity
         </p>
     }
+
+    @if (User.IsInRole("Admin"))
+    {
+        <p>
+            <strong>Archive Status:</strong>
+            @(Model.IsArchived ? "Archived" : "Active")
+        </p>
+    }
 </div>
 
-@if (User.Identity?.IsAuthenticated == true)
+@if (User.IsInRole("Admin"))
 {
     <div class="d-flex gap-2 mt-3">
         <a asp-area="Admin"

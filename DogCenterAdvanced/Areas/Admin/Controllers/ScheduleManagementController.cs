@@ -84,8 +84,8 @@ public class ScheduleManagementController : Controller
 
         if (!ModelState.IsValid)
         {
-            var createModel = await _scheduleService.GetScheduleCreateViewModelAsync();
-            model.AvailableServices = createModel.AvailableServices;
+            var editModel = await _scheduleService.GetScheduleForEditAsync(id);
+            model.AvailableServices = editModel.AvailableServices;
 
             return View(model);
         }
@@ -100,11 +100,11 @@ public class ScheduleManagementController : Controller
         }
         catch (InvalidOperationException ex)
         {
-            ModelState.AddModelError(nameof(model.Capacity), ex.Message);
+            ModelState.AddModelError(string.Empty, ex.Message);
 
-            var createModel = await _scheduleService.GetScheduleCreateViewModelAsync();
+            var editModel = await _scheduleService.GetScheduleForEditAsync(id);
 
-            model.AvailableServices = createModel.AvailableServices;
+            model.AvailableServices = editModel.AvailableServices;
 
             return View(model);
         }

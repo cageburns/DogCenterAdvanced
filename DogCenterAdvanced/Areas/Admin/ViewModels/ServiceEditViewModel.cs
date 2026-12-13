@@ -27,5 +27,7 @@ namespace DogCenterAdvanced.Areas.Admin.ViewModels
         [Required]
         [StringLength(ValidationConstants.LongTextMaxLength)]
         public string Description { get; set; } = null!;
+
+        public bool IsArchived { get; set; }
     }
 }

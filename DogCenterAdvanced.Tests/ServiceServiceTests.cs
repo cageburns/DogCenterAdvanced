@@ -1,5 +1,6 @@
 ﻿using DogCenterAdvanced.Areas.Admin.ViewModels;
 using DogCenterAdvanced.Data;
+using DogCenterAdvanced.Models.Entities;
 using DogCenterAdvanced.Services;
 using Microsoft.EntityFrameworkCore;
 using Xunit;
@@ -275,4 +276,345 @@ public class ServiceServiceTests
     }
 
 
+    [Fact]
+    public async Task EditServiceAsync_WithArchiveStatusTrue_ArchivesService()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new DogCenterAdvanced.Models.Entities.Service
+        {
+            ServiceName = "Basic Grooming",
+            ServiceType = "Salon",
+            Price = 40.00m,
+            DurationMinutes = 60,
+            Capacity = 1,
+            Description = "Basic grooming for dogs.",
+            IsArchived = false
+        };
+
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var serviceService = new ServiceService(context);
+
+        var model = new ServiceEditViewModel
+        {
+            Id = service.Id,
+            ServiceName = service.ServiceName,
+            ServiceType = service.ServiceType,
+            Price = service.Price,
+            DurationMinutes = service.DurationMinutes,
+            Capacity = service.Capacity,
+            Description = service.Description,
+            IsArchived = true
+        };
+
+        await serviceService.EditServiceAsync(model);
+
+        var updatedService = await context.Services.SingleAsync();
+
+        Assert.True(updatedService.IsArchived);
+    }
+
+
+    [Fact]
+    public async Task EditServiceAsync_WithArchiveStatusFalse_RestoresService()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new DogCenterAdvanced.Models.Entities.Service
+        {
+            ServiceName = "Basic Grooming",
+            ServiceType = "Salon",
+            Price = 40.00m,
+            DurationMinutes = 60,
+            Capacity = 1,
+            Description = "Basic grooming for dogs.",
+            IsArchived = true
+        };
+
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var serviceService = new ServiceService(context);
+
+        var model = new ServiceEditViewModel
+        {
+            Id = service.Id,
+            ServiceName = service.ServiceName,
+            ServiceType = service.ServiceType,
+            Price = service.Price,
+            DurationMinutes = service.DurationMinutes,
+            Capacity = service.Capacity,
+            Description = service.Description,
+            IsArchived = false
+        };
+
+        await serviceService.EditServiceAsync(model);
+
+        var updatedService = await context.Services.SingleAsync();
+
+        Assert.False(updatedService.IsArchived);
+    }
+
+
+    [Fact]
+    public async Task EditServiceAsync_WithUpcomingSession_PreventsArchiving()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new DogCenterAdvanced.Models.Entities.Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 50.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs.",
+            IsArchived = false
+        };
+
+        var startTime = DateTime.Now.AddDays(7);
+
+        var schedule = new DogCenterAdvanced.Models.Entities.Schedule
+        {
+            Service = service,
+            StartsAt = startTime,
+            EndsAt = startTime.AddMinutes(60),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        context.Schedules.Add(schedule);
+        await context.SaveChangesAsync();
+
+        var serviceService = new ServiceService(context);
+
+        var model = new ServiceEditViewModel
+        {
+            Id = service.Id,
+            ServiceName = service.ServiceName,
+            ServiceType = service.ServiceType,
+            Price = service.Price,
+            DurationMinutes = service.DurationMinutes,
+            Capacity = service.Capacity,
+            Description = service.Description,
+            IsArchived = true
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => serviceService.EditServiceAsync(model));
+
+        var updatedService = await context.Services.SingleAsync();
+
+        Assert.False(updatedService.IsArchived);
+    }
+
+
+    [Fact]
+    public async Task CreateScheduleAsync_WithArchivedService_ThrowsArgumentException()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 100.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs.",
+            IsArchived = true
+        };
+
+        context.Services.Add(service);
+        await context.SaveChangesAsync();
+
+        var scheduleService = new ScheduleService(context);
+
+        var model = new ScheduleCreateViewModel
+        {
+            ServiceId = service.Id,
+            StartsAt = DateTime.Now.AddDays(7),
+            DurationMinutes = 60,
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        await Assert.ThrowsAsync<ArgumentException>(() => scheduleService.CreateScheduleAsync(model));
+
+        Assert.Empty(context.Schedules);
+    }
+
+
+    [Fact]
+    public async Task EditScheduleAsync_WithArchivedServiceAndFutureDate_ThrowsInvalidOperationException()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 100.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs.",
+            IsArchived = true
+        };
+
+        var startTime = DateTime.Now.AddDays(-7);
+
+        var schedule = new Schedule
+        {
+            Service = service,
+            StartsAt = startTime,
+            EndsAt = startTime.AddMinutes(60),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        context.Schedules.Add(schedule);
+        await context.SaveChangesAsync();
+
+        var scheduleService = new ScheduleService(context);
+
+        var model = new ScheduleEditViewModel
+        {
+            Id = schedule.Id,
+            ServiceId = service.Id,
+            StartsAt = DateTime.Now.AddDays(7),
+            DurationMinutes = 60,
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() => scheduleService.EditScheduleAsync(model));
+
+        var updatedSchedule = await context.Schedules.SingleAsync();
+
+        Assert.Equal(startTime, updatedSchedule.StartsAt);
+    }
+
+
+    [Fact]
+    public async Task EditServiceAsync_WithCompletedSession_ArchivesService()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var service = new DogCenterAdvanced.Models.Entities.Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 50.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs.",
+            IsArchived = false
+        };
+
+        var startTime = DateTime.Now.AddDays(-7);
+
+        var schedule = new DogCenterAdvanced.Models.Entities.Schedule
+        {
+            Service = service,
+            StartsAt = startTime,
+            EndsAt = startTime.AddMinutes(60),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        context.Schedules.Add(schedule);
+        await context.SaveChangesAsync();
+
+        var serviceService = new ServiceService(context);
+
+        var model = new ServiceEditViewModel
+        {
+            Id = service.Id,
+            ServiceName = service.ServiceName,
+            ServiceType = service.ServiceType,
+            Price = service.Price,
+            DurationMinutes = service.DurationMinutes,
+            Capacity = service.Capacity,
+            Description = service.Description,
+            IsArchived = true
+        };
+
+        await serviceService.EditServiceAsync(model);
+
+        var updatedService = await context.Services.SingleAsync();
+        var savedSchedule = await context.Schedules.SingleAsync();
+
+        Assert.True(updatedService.IsArchived);
+        Assert.Equal(service.Id, savedSchedule.ServiceId);
+    }
+
+
+    [Fact]
+    public async Task GetServicesAsync_WithDefaultFilter_ReturnsOnlyActiveServices()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var activeService = new DogCenterAdvanced.Models.Entities.Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 50.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training.",
+            IsArchived = false
+        };
+
+        var archivedService = new DogCenterAdvanced.Models.Entities.Service
+        {
+            ServiceName = "Puppy Training",
+            ServiceType = "School",
+            Price = 40.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Training for puppies.",
+            IsArchived = true
+        };
+
+        context.Services.AddRange(activeService, archivedService);
+        await context.SaveChangesAsync();
+
+        var serviceService = new ServiceService(context);
+
+        var result = await serviceService.GetServicesAsync();
+
+        var matchingService = Assert.Single(result);
+
+        Assert.Equal(activeService.Id, matchingService.Id);
+        Assert.False(matchingService.IsArchived);
+    }
 }

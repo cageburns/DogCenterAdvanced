@@ -8,5 +8,7 @@
 
         public string ServiceType { get; set; } = null!;
 
+        public bool IsArchived { get; set; }
+
     }
 }

@@ -63,7 +63,7 @@ namespace DogCenterAdvanced.Services
         public async Task<ScheduleCreateViewModel> GetScheduleCreateViewModelAsync()
         {
             var services = await _context.Services
-                .Where(s => s.DurationMinutes.HasValue && s.Capacity.HasValue)
+                .Where(s => !s.IsArchived && s.DurationMinutes.HasValue && s.Capacity.HasValue)
                 .OrderBy(s => s.ServiceName)
                 .Select(s => new ScheduleServiceOptionViewModel
                 {
@@ -83,11 +83,11 @@ namespace DogCenterAdvanced.Services
 
         public async Task<int> CreateScheduleAsync(ScheduleCreateViewModel model)
         {
-            var service = await _context.Services.FirstOrDefaultAsync(s => s.Id == model.ServiceId);
+            var service = await _context.Services.FirstOrDefaultAsync(s => s.Id == model.ServiceId && !s.IsArchived);
 
             if (service == null || !service.DurationMinutes.HasValue || !service.Capacity.HasValue)
             {
-                throw new ArgumentException("The selected service does not exist or is missing a duration or capacity.");
+                throw new ArgumentException("The selected service does not exist, is archived, or is missing a duration or capacity.");
             }
 
             if (!model.StartsAt.HasValue || !model.DurationMinutes.HasValue || !model.Capacity.HasValue)
@@ -121,13 +121,23 @@ namespace DogCenterAdvanced.Services
                 throw new ArgumentException("Session not found.");
             }
 
-            var createModel = await GetScheduleCreateViewModelAsync();
+            var services = await _context.Services
+                .Where(s => (!s.IsArchived && s.DurationMinutes.HasValue && s.Capacity.HasValue) || s.Id == schedule.ServiceId)
+                .OrderBy(s => s.ServiceName)
+                .Select(s => new ScheduleServiceOptionViewModel
+                {
+                    Id = s.Id,
+                    ServiceName = s.ServiceName,
+                    DurationMinutes = s.DurationMinutes ?? 0,
+                    Capacity = s.Capacity ?? 0
+                })
+                .ToListAsync();
 
             return new ScheduleEditViewModel
             {
                 Id = schedule.Id,
                 ServiceId = schedule.ServiceId,
-                AvailableServices = createModel.AvailableServices,
+                AvailableServices = services,
                 StartsAt = schedule.StartsAt,
                 DurationMinutes = (int)(schedule.EndsAt - schedule.StartsAt).TotalMinutes,
                 Capacity = schedule.Capacity,
@@ -156,6 +166,11 @@ namespace DogCenterAdvanced.Services
             if (!model.StartsAt.HasValue || !model.DurationMinutes.HasValue || !model.Capacity.HasValue)
             {
                 throw new ArgumentException("Missing start time, duration, or capacity.");
+            }
+
+            if (service.IsArchived && (schedule.ServiceId != model.ServiceId || model.StartsAt.Value.AddMinutes(model.DurationMinutes.Value) > DateTime.Now))
+            {
+                throw new InvalidOperationException("The service cannot be assigned to a session because it is archived.");
             }
 
             int approvedCount = await _context.DogSchedules.CountAsync(ds => ds.ScheduleId == model.Id && ds.Status == EnrollmentStatus.Approved);

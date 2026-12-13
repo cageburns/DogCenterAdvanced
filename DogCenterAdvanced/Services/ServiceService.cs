@@ -15,9 +15,18 @@ namespace DogCenterAdvanced.Services
             _context = context;
         }
 
-        public async Task<IEnumerable<ServiceListViewModel>> GetServicesAsync(string? serviceType = null, string? searchQuery = null)
+        public async Task<IEnumerable<ServiceListViewModel>> GetServicesAsync(string? serviceType = null, string? searchQuery = null, string archiveFilter = "Active")
         {
             var query = _context.Services.AsQueryable();
+
+            if (archiveFilter == "Archived")
+            {
+                query = query.Where(s => s.IsArchived);
+            }
+            else if (archiveFilter != "All")
+            {
+                query = query.Where(s => !s.IsArchived);
+            }
 
             if (!string.IsNullOrWhiteSpace(serviceType))
             {
@@ -38,7 +47,8 @@ namespace DogCenterAdvanced.Services
                 {
                     Id = s.Id,
                     ServiceName = s.ServiceName,
-                    ServiceType = s.ServiceType
+                    ServiceType = s.ServiceType,
+                    IsArchived = s.IsArchived
                 })
                 .ToListAsync();
         }
@@ -60,7 +70,8 @@ namespace DogCenterAdvanced.Services
                 Price = service.Price,
                 DurationMinutes = service.DurationMinutes,
                 Capacity = service.Capacity,
-                Description = service.Description
+                Description = service.Description,
+                IsArchived = service.IsArchived
             };
         }
 
@@ -112,12 +123,24 @@ namespace DogCenterAdvanced.Services
                 throw new ArgumentException("Service not found.");
             }
 
+            if (!service.IsArchived && model.IsArchived)
+            {
+                bool hasUnfinishedSessions = await _context.Schedules.AnyAsync(s => s.ServiceId == model.Id && s.EndsAt > DateTime.Now);
+
+                if (hasUnfinishedSessions)
+                {
+                    throw new InvalidOperationException(
+                        "The service cannot be archived because there are outstanding scheduled sessions.");
+                }
+            }
+
             service.ServiceName = model.ServiceName;
             service.ServiceType = model.ServiceType;
             service.Price = model.Price;
             service.DurationMinutes = model.DurationMinutes;
             service.Capacity = model.Capacity;
             service.Description = model.Description;
+            service.IsArchived = model.IsArchived;
 
             await _context.SaveChangesAsync();
         }

@@ -16,25 +16,39 @@ namespace DogCenter.Controllers
 
 
         [HttpGet]
-        public async Task<IActionResult> Index(string? searchQuery)
+        public async Task<IActionResult> Index(string? searchQuery, string archiveFilter = "Active")
         {
-            if (string.IsNullOrWhiteSpace(searchQuery))
+            if (!User.IsInRole("Admin"))
+            {
+                archiveFilter = "Active";
+            }
+
+            ViewBag.SearchQuery = searchQuery;
+            ViewBag.ArchiveFilter = archiveFilter;
+
+            if (string.IsNullOrWhiteSpace(searchQuery) && archiveFilter == "Active")
             {
                 return View();
             }
 
-            var services = await _serviceService.GetServicesAsync(searchQuery: searchQuery);
-
-            ViewBag.SearchQuery = searchQuery;
+            var services = await _serviceService.GetServicesAsync(searchQuery: searchQuery, archiveFilter: archiveFilter);
 
             return View(services);
         }
 
 
         [HttpGet]
-        public async Task<IActionResult> ByType(string serviceType)
+        public async Task<IActionResult> ByType(string serviceType, string archiveFilter = "Active")
         {
-            var services = await _serviceService.GetServicesAsync(serviceType);
+            if (!User.IsInRole("Admin"))
+            {
+                archiveFilter = "Active";
+            }
+
+            ViewBag.ArchiveFilter = archiveFilter;
+            ViewBag.ServiceType = serviceType;
+
+            var services = await _serviceService.GetServicesAsync(serviceType, archiveFilter: archiveFilter);
 
             return View(services);
         }
@@ -46,6 +60,11 @@ namespace DogCenter.Controllers
             try
             {
                 var service = await _serviceService.GetServiceDetailsByIdAsync(id);
+
+                if (service.IsArchived && !User.IsInRole("Admin"))
+                {
+                    return NotFound();
+                }
 
                 return View(service);
             }
