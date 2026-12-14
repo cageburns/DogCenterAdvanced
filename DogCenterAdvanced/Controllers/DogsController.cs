@@ -62,7 +62,7 @@ public class DogsController : Controller
 
 
     [Authorize(Roles = "Admin,Doctor,User")]
-    public async Task<IActionResult> Details(int id, string medicalRecordFilter = "Active")
+    public async Task<IActionResult> Details(int id, string medicalRecordFilter = "Active", string enrollmentFilter = "Current")
     {
         if (!User.IsInRole("Admin") && !User.IsInRole("Doctor"))
         {
@@ -102,7 +102,9 @@ public class DogsController : Controller
 
             dog.MedicalRecordFilter = medicalRecordFilter;
 
-            dog.Enrollments = await _enrollmentService.GetDogEnrollmentsAsync(id);
+            dog.EnrollmentFilter = enrollmentFilter;
+
+            dog.Enrollments = await _enrollmentService.GetDogEnrollmentsAsync(id, enrollmentFilter);
 
             return View(dog);
         }

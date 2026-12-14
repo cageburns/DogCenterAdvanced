@@ -28,5 +28,7 @@ public class DogDetailsViewModel
 
     public string MedicalRecordFilter { get; set; } = "Active";
 
+    public string EnrollmentFilter { get; set; } = "Current";
+
     public bool IsArchived { get; set; }
 }

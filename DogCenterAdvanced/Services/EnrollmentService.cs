@@ -42,7 +42,7 @@ namespace DogCenterAdvanced.Services
                     Text = isAdmin
                         ? d.Name + " (" + d.Breed + ") - " + d.Owner.FirstName + " " + d.Owner.LastName
                         : d.Name + " (" + d.Breed + ")"
-                                    })
+                })
                 .ToListAsync();
 
             return new EnrollmentCreateViewModel
@@ -171,7 +171,7 @@ namespace DogCenterAdvanced.Services
             {
                 throw new InvalidOperationException("Only approved dogs can be marked as having attended.");
             }
-                        
+
             int approvedCount = model.Enrollments.Count(e => e.Status == EnrollmentStatus.Approved);
 
             if (approvedCount > schedule.Capacity)
@@ -193,7 +193,7 @@ namespace DogCenterAdvanced.Services
 
         public async Task<List<EnrolledDogsViewModel>> GetScheduleEnrollmentsAsync(int scheduleId, bool isAdmin)
         {
-            var enrollments = _context.DogSchedules .Where(ds => ds.ScheduleId == scheduleId);
+            var enrollments = _context.DogSchedules.Where(ds => ds.ScheduleId == scheduleId);
 
             if (!isAdmin)
             {
@@ -214,13 +214,27 @@ namespace DogCenterAdvanced.Services
         }
 
 
-        public async Task<List<DogDetailsEnrollmentViewModel>> GetDogEnrollmentsAsync(int dogId)
+        public async Task<List<DogDetailsEnrollmentViewModel>> GetDogEnrollmentsAsync(int dogId, string enrollmentFilter = "Current")
         {
-            return await _context.DogSchedules
+            var enrollments = _context.DogSchedules
                 .Include(ds => ds.Schedule)
                 .ThenInclude(s => s.Service)
-                .Where(ds => ds.DogId == dogId)
-                .OrderByDescending(ds => ds.Schedule.StartsAt)
+                .Where(ds => ds.DogId == dogId);
+
+            if (enrollmentFilter == "Past")
+            {
+                enrollments = enrollments.Where(ds => ds.Schedule.EndsAt <= DateTime.Now);
+            }
+            else if (enrollmentFilter != "All")
+            {
+                enrollments = enrollments.Where(ds => ds.Schedule.EndsAt > DateTime.Now);
+            }
+
+            enrollments = enrollmentFilter == "Past"
+                ? enrollments.OrderByDescending(ds => ds.Schedule.StartsAt)
+                : enrollments.OrderBy(ds => ds.Schedule.StartsAt);
+
+            return await enrollments
                 .Select(ds => new DogDetailsEnrollmentViewModel
                 {
                     ScheduleId = ds.ScheduleId,

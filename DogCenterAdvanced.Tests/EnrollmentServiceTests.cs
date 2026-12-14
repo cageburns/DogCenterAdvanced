@@ -1372,11 +1372,11 @@ public class EnrollmentServiceTests
 
         var enrollmentService = new EnrollmentService(context);
 
-        var result = await enrollmentService.GetDogEnrollmentsAsync(firstDog.Id);
+        var result = await enrollmentService.GetDogEnrollmentsAsync(firstDog.Id, "All");
 
         Assert.Equal(2, result.Count);
-        Assert.Equal(laterSchedule.Id, result[0].ScheduleId);
-        Assert.Equal(schedule.Id, result[1].ScheduleId);
+        Assert.Equal(schedule.Id, result[0].ScheduleId);
+        Assert.Equal(laterSchedule.Id, result[1].ScheduleId);
     }
 
 
@@ -1686,5 +1686,254 @@ public class EnrollmentServiceTests
 
         Assert.Contains(result.AvailableDogs,
             dog => dog.Value == secondDog.Id.ToString());
+    }
+
+
+    [Fact]
+    public async Task GetDogEnrollmentsAsync_WithDefaultFilter_ReturnsOnlyCurrentEnrollments()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var dog = new Dog
+        {
+            Name = "Rocky",
+            Breed = "German Shepherd",
+            Birthday = new DateTime(2022, 4, 10),
+            MicrochipId = "276098100123456",
+            RegistrationDate = DateTime.Today,
+            Owner = new Owner
+            {
+                FirstName = "Laura",
+                LastName = "Schneider",
+                PhoneNumber = "123456789",
+                Email = "laura@example.com"
+            }
+        };
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 100.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        var pastSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(-7),
+            EndsAt = DateTime.Now.AddDays(-7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        var currentSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(7),
+            EndsAt = DateTime.Now.AddDays(7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        context.Dogs.Add(dog);
+        context.Schedules.AddRange(pastSchedule, currentSchedule);
+        await context.SaveChangesAsync();
+
+        context.DogSchedules.AddRange(
+            new DogSchedule
+            {
+                DogId = dog.Id,
+                ScheduleId = pastSchedule.Id,
+                Status = EnrollmentStatus.Approved
+            },
+            new DogSchedule
+            {
+                DogId = dog.Id,
+                ScheduleId = currentSchedule.Id,
+                Status = EnrollmentStatus.Approved
+            });
+
+        await context.SaveChangesAsync();
+
+        var enrollmentService = new EnrollmentService(context);
+
+        var result = await enrollmentService.GetDogEnrollmentsAsync(dog.Id);
+
+        var matchingEnrollment = Assert.Single(result);
+
+        Assert.Equal(currentSchedule.Id, matchingEnrollment.ScheduleId);
+    }
+
+
+    [Fact]
+    public async Task GetDogEnrollmentsAsync_WithPastFilter_ReturnsOnlyPastEnrollments()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var dog = new Dog
+        {
+            Name = "Rocky",
+            Breed = "German Shepherd",
+            Birthday = new DateTime(2022, 4, 10),
+            MicrochipId = "276098100123456",
+            RegistrationDate = DateTime.Today,
+            Owner = new Owner
+            {
+                FirstName = "Laura",
+                LastName = "Schneider",
+                PhoneNumber = "123456789",
+                Email = "laura@example.com"
+            }
+        };
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 100.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        var pastSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(-7),
+            EndsAt = DateTime.Now.AddDays(-7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        var currentSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(7),
+            EndsAt = DateTime.Now.AddDays(7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        context.Dogs.Add(dog);
+        context.Schedules.AddRange(pastSchedule, currentSchedule);
+        await context.SaveChangesAsync();
+
+        context.DogSchedules.AddRange(
+            new DogSchedule
+            {
+                DogId = dog.Id,
+                ScheduleId = pastSchedule.Id,
+                Status = EnrollmentStatus.Approved
+            },
+            new DogSchedule
+            {
+                DogId = dog.Id,
+                ScheduleId = currentSchedule.Id,
+                Status = EnrollmentStatus.Approved
+            });
+
+        await context.SaveChangesAsync();
+
+        var enrollmentService = new EnrollmentService(context);
+
+        var result = await enrollmentService.GetDogEnrollmentsAsync(dog.Id, "Past");
+
+        var matchingEnrollment = Assert.Single(result);
+
+        Assert.Equal(pastSchedule.Id, matchingEnrollment.ScheduleId);
+    }
+
+
+    [Fact]
+    public async Task GetDogEnrollmentsAsync_WithAllFilter_ReturnsAllEnrollments()
+    {
+        var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(Guid.NewGuid().ToString())
+            .Options;
+
+        using var context = new ApplicationDbContext(options);
+
+        var dog = new Dog
+        {
+            Name = "Rocky",
+            Breed = "German Shepherd",
+            Birthday = new DateTime(2022, 4, 10),
+            MicrochipId = "276098100123456",
+            RegistrationDate = DateTime.Today,
+            Owner = new Owner
+            {
+                FirstName = "Laura",
+                LastName = "Schneider",
+                PhoneNumber = "123456789",
+                Email = "laura@example.com"
+            }
+        };
+
+        var service = new Service
+        {
+            ServiceName = "Obedience Training",
+            ServiceType = "School",
+            Price = 100.00m,
+            DurationMinutes = 60,
+            Capacity = 10,
+            Description = "Group obedience training for dogs."
+        };
+
+        var pastSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(-7),
+            EndsAt = DateTime.Now.AddDays(-7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        var currentSchedule = new Schedule
+        {
+            Service = service,
+            StartsAt = DateTime.Now.AddDays(7),
+            EndsAt = DateTime.Now.AddDays(7).AddHours(1),
+            Capacity = 10,
+            Location = "Training Field"
+        };
+
+        context.Dogs.Add(dog);
+        context.Schedules.AddRange(pastSchedule, currentSchedule);
+        await context.SaveChangesAsync();
+
+        context.DogSchedules.AddRange(
+            new DogSchedule
+            {
+                DogId = dog.Id,
+                ScheduleId = pastSchedule.Id,
+                Status = EnrollmentStatus.Approved
+            },
+            new DogSchedule
+            {
+                DogId = dog.Id,
+                ScheduleId = currentSchedule.Id,
+                Status = EnrollmentStatus.Approved
+            });
+
+        await context.SaveChangesAsync();
+
+        var enrollmentService = new EnrollmentService(context);
+
+        var result = await enrollmentService.GetDogEnrollmentsAsync(dog.Id, "All");
+
+        Assert.Equal(2, result.Count);
+        Assert.Equal(pastSchedule.Id, result[0].ScheduleId);
+        Assert.Equal(currentSchedule.Id, result[1].ScheduleId);
     }
 }

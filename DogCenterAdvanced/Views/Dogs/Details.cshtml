@@ -104,13 +104,11 @@
 
             <div class="modal-body">
                 <p>
-                    Are you sure you want to delete the
-                    <strong>@Model.Breed @Model.Name</strong>?
+                    Are you sure you want to delete the <strong>@Model.Breed @Model.Name</strong>?
                 </p>
 
                 <p class="text-danger">
-                    Warning: This will also permanently delete all
-                    associated medical records.
+                    Warning: This will also permanently delete all associated medical records.
                 </p>
             </div>
 
@@ -197,6 +195,19 @@ else
 
 <h3 class="mt-4">Enrollments</h3>
 
+<div class="btn-group mb-3">
+    @foreach (var filter in new[] { "Current", "Past", "All" })
+    {
+        <a asp-action="Details"
+           asp-route-id="@Model.Id"
+           asp-route-enrollmentFilter="@filter"
+           asp-route-medicalRecordFilter="@Model.MedicalRecordFilter"
+           class="btn btn-sm @(Model.EnrollmentFilter == filter ? "btn-primary" : "btn-outline-primary")">
+            @filter
+        </a>
+    }
+</div>
+
 @if (Model.Enrollments.Any())
 {
     <ul class="list-group"
@@ -207,8 +218,7 @@ else
                 <a asp-controller="Schedules"
                    asp-action="Details"
                    asp-route-id="@enrollment.ScheduleId">
-                    @enrollment.ServiceName
-                </a>
+                    @enrollment.ServiceName</a>
 
                 <span class="text-muted">
                     (@enrollment.StartsAt.ToString("dd MMM yyyy, HH:mm"))
