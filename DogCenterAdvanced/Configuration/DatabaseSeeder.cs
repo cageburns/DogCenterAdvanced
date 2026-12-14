@@ -37,7 +37,7 @@ public static class DatabaseSeeder
 
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
         {
-            throw new Exception("Admin credentials are missing");
+            return;
         }
 
         var adminUser = userManager.FindByEmailAsync(email).GetAwaiter().GetResult();

@@ -1,4 +1,5 @@
 ﻿using DogCenterAdvanced.Models.Entities;
+using DogCenterAdvanced.Models.Enums;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -226,7 +227,7 @@ namespace DogCenterAdvanced.Data
             }
 
 
-            // Additional demo dogs for pagination testing
+           
             string[] dogNames =
             {
                 "Rex", "Luna", "Bella", "Rocky", "Charlie",
@@ -265,7 +266,6 @@ namespace DogCenterAdvanced.Data
             }
 
 
-            // Additional medical records linked to the new dogs
             for (int i = 0; i < dogNames.Length; i++)
             {
                 bool isVaccination = i % 2 == 0;
@@ -293,8 +293,7 @@ namespace DogCenterAdvanced.Data
                 );
             }
 
-
-            // Additional demo services across all four categories
+                       
             modelBuilder.Entity<Service>().HasData(
                 new Service
                 {
@@ -378,6 +377,244 @@ namespace DogCenterAdvanced.Data
                 }
             );
 
+
+            modelBuilder.Entity<Schedule>().HasData(
+                new Schedule
+                {
+                    Id = 1001,
+                    ServiceId = 1001,
+                    StartsAt = new DateTime(2026, 12, 5, 10, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 5, 11, 0, 0),
+                    Capacity = 10,
+                    Location = "Training Field"
+                },
+                new Schedule
+                {
+                    Id = 1002,
+                    ServiceId = 1003,
+                    StartsAt = new DateTime(2026, 12, 10, 10, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 10, 12, 0, 0),
+                    Capacity = 1,
+                    Location = "Grooming Salon"
+                },
+                new Schedule
+                {
+                    Id = 1003,
+                    ServiceId = 1002,
+                    StartsAt = new DateTime(2026, 12, 12, 10, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 12, 11, 30, 0),
+                    Capacity = 8,
+                    Location = "Training Field"
+                },
+                new Schedule
+                {
+                    Id = 1004,
+                    ServiceId = 1002,
+                    StartsAt = new DateTime(2026, 12, 18, 17, 30, 0),
+                    EndsAt = new DateTime(2026, 12, 18, 19, 0, 0),
+                    Capacity = 8,
+                    Location = "Training Field"
+                },
+                new Schedule
+                {
+                    Id = 1005,
+                    ServiceId = 1003,
+                    StartsAt = new DateTime(2026, 12, 19, 10, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 19, 12, 0, 0),
+                    Capacity = 1,
+                    Location = "Grooming Salon"
+                },
+                new Schedule
+                {
+                    Id = 1006,
+                    ServiceId = 1006,
+                    StartsAt = new DateTime(2026, 12, 20, 8, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 20, 20, 0, 0),
+                    Capacity = 10,
+                    Location = "Daycare Area"
+                },
+                new Schedule
+                {
+                    Id = 1007,
+                    ServiceId = 1005,
+                    StartsAt = new DateTime(2026, 12, 21, 19, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 22, 7, 0, 0),
+                    Capacity = 10,
+                    Location = "Dog Hotel"
+                },
+                new Schedule
+                {
+                    Id = 1008,
+                    ServiceId = 1007,
+                    StartsAt = new DateTime(2026, 12, 22, 10, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 22, 11, 0, 0),
+                    Capacity = 1,
+                    Location = "Consultation Room"
+                },
+                new Schedule
+                {
+                    Id = 1009,
+                    ServiceId = 1004,
+                    StartsAt = new DateTime(2026, 12, 23, 10, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 23, 13, 0, 0),
+                    Capacity = 1,
+                    Location = "Grooming Salon"
+                },
+                new Schedule
+                {
+                    Id = 1010,
+                    ServiceId = 1001,
+                    StartsAt = new DateTime(2026, 12, 24, 10, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 24, 11, 0, 0),
+                    Capacity = 10,
+                    Location = "Training Field"
+                },
+                new Schedule
+                {
+                    Id = 1011,
+                    ServiceId = 1006,
+                    StartsAt = new DateTime(2026, 12, 25, 8, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 25, 20, 0, 0),
+                    Capacity = 10,
+                    Location = "Daycare Area"
+                },
+                new Schedule
+                {
+                    Id = 1012,
+                    ServiceId = 1008,
+                    StartsAt = new DateTime(2026, 12, 29, 9, 0, 0),
+                    EndsAt = new DateTime(2026, 12, 29, 17, 0, 0),
+                    Capacity = 12,
+                    Location = "Seminar Room"
+                },
+                new Schedule
+                {
+                    Id = 1013,
+                    ServiceId = 1004,
+                    StartsAt = new DateTime(2027, 1, 9, 10, 0, 0),
+                    EndsAt = new DateTime(2027, 1, 9, 13, 0, 0),
+                    Capacity = 1,
+                    Location = "Grooming Salon"
+                }
+            );
+
+
+            modelBuilder.Entity<DogSchedule>().HasData(
+                new DogSchedule
+                {
+                    DogId = 1,
+                    ScheduleId = 1001,
+                    Status = EnrollmentStatus.Approved,
+                    HasAttended = true
+                },
+                new DogSchedule
+                {
+                    DogId = 1,
+                    ScheduleId = 1002,
+                    Status = EnrollmentStatus.Approved,
+                    HasAttended = false
+                },
+                new DogSchedule
+                {
+                    DogId = 1,
+                    ScheduleId = 1003,
+                    Status = EnrollmentStatus.Rejected
+                },
+                new DogSchedule
+                {
+                    DogId = 1,
+                    ScheduleId = 1004,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1,
+                    ScheduleId = 1006,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1,
+                    ScheduleId = 1008,
+                    Status = EnrollmentStatus.Pending
+                },
+                new DogSchedule
+                {
+                    DogId = 1,
+                    ScheduleId = 1009,
+                    Status = EnrollmentStatus.Rejected
+                }
+            );
+
+
+            modelBuilder.Entity<DogSchedule>().HasData(
+                new DogSchedule
+                {
+                    DogId = 1001,
+                    ScheduleId = 1004,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1002,
+                    ScheduleId = 1004,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1003,
+                    ScheduleId = 1005,
+                    Status = EnrollmentStatus.Pending
+                },
+                new DogSchedule
+                {
+                    DogId = 1004,
+                    ScheduleId = 1006,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1005,
+                    ScheduleId = 1006,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1006,
+                    ScheduleId = 1009,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1007,
+                    ScheduleId = 1010,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1008,
+                    ScheduleId = 1010,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1009,
+                    ScheduleId = 1011,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1010,
+                    ScheduleId = 1011,
+                    Status = EnrollmentStatus.Approved
+                },
+                new DogSchedule
+                {
+                    DogId = 1011,
+                    ScheduleId = 1013,
+                    Status = EnrollmentStatus.Approved
+                }
+            );
         }
     }
 }

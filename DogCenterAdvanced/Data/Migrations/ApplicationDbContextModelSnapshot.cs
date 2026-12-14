@@ -498,6 +498,134 @@ namespace DogCenterAdvanced.Data.Migrations
                     b.HasIndex("ScheduleId");
 
                     b.ToTable("DogSchedules");
+
+                    b.HasData(
+                        new
+                        {
+                            DogId = 1,
+                            ScheduleId = 1001,
+                            HasAttended = true,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1,
+                            ScheduleId = 1002,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1,
+                            ScheduleId = 1003,
+                            HasAttended = false,
+                            Status = 2
+                        },
+                        new
+                        {
+                            DogId = 1,
+                            ScheduleId = 1004,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1,
+                            ScheduleId = 1006,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1,
+                            ScheduleId = 1008,
+                            HasAttended = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            DogId = 1,
+                            ScheduleId = 1009,
+                            HasAttended = false,
+                            Status = 2
+                        },
+                        new
+                        {
+                            DogId = 1001,
+                            ScheduleId = 1004,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1002,
+                            ScheduleId = 1004,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1003,
+                            ScheduleId = 1005,
+                            HasAttended = false,
+                            Status = 0
+                        },
+                        new
+                        {
+                            DogId = 1004,
+                            ScheduleId = 1006,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1005,
+                            ScheduleId = 1006,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1006,
+                            ScheduleId = 1009,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1007,
+                            ScheduleId = 1010,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1008,
+                            ScheduleId = 1010,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1009,
+                            ScheduleId = 1011,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1010,
+                            ScheduleId = 1011,
+                            HasAttended = false,
+                            Status = 1
+                        },
+                        new
+                        {
+                            DogId = 1011,
+                            ScheduleId = 1013,
+                            HasAttended = false,
+                            Status = 1
+                        });
                 });
 
             modelBuilder.Entity("DogCenterAdvanced.Models.Entities.MedicalRecord", b =>
@@ -1248,6 +1376,125 @@ namespace DogCenterAdvanced.Data.Migrations
                     b.HasIndex("ServiceId");
 
                     b.ToTable("Schedules");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1001,
+                            Capacity = 10,
+                            EndsAt = new DateTime(2026, 12, 5, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Training Field",
+                            ServiceId = 1001,
+                            StartsAt = new DateTime(2026, 12, 5, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1002,
+                            Capacity = 1,
+                            EndsAt = new DateTime(2026, 12, 10, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Grooming Salon",
+                            ServiceId = 1003,
+                            StartsAt = new DateTime(2026, 12, 10, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1003,
+                            Capacity = 8,
+                            EndsAt = new DateTime(2026, 12, 12, 11, 30, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Training Field",
+                            ServiceId = 1002,
+                            StartsAt = new DateTime(2026, 12, 12, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1004,
+                            Capacity = 8,
+                            EndsAt = new DateTime(2026, 12, 18, 19, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Training Field",
+                            ServiceId = 1002,
+                            StartsAt = new DateTime(2026, 12, 18, 17, 30, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1005,
+                            Capacity = 1,
+                            EndsAt = new DateTime(2026, 12, 19, 12, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Grooming Salon",
+                            ServiceId = 1003,
+                            StartsAt = new DateTime(2026, 12, 19, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1006,
+                            Capacity = 10,
+                            EndsAt = new DateTime(2026, 12, 20, 20, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Daycare Area",
+                            ServiceId = 1006,
+                            StartsAt = new DateTime(2026, 12, 20, 8, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1007,
+                            Capacity = 10,
+                            EndsAt = new DateTime(2026, 12, 22, 7, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Dog Hotel",
+                            ServiceId = 1005,
+                            StartsAt = new DateTime(2026, 12, 21, 19, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1008,
+                            Capacity = 1,
+                            EndsAt = new DateTime(2026, 12, 22, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Consultation Room",
+                            ServiceId = 1007,
+                            StartsAt = new DateTime(2026, 12, 22, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1009,
+                            Capacity = 1,
+                            EndsAt = new DateTime(2026, 12, 23, 13, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Grooming Salon",
+                            ServiceId = 1004,
+                            StartsAt = new DateTime(2026, 12, 23, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1010,
+                            Capacity = 10,
+                            EndsAt = new DateTime(2026, 12, 24, 11, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Training Field",
+                            ServiceId = 1001,
+                            StartsAt = new DateTime(2026, 12, 24, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1011,
+                            Capacity = 10,
+                            EndsAt = new DateTime(2026, 12, 25, 20, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Daycare Area",
+                            ServiceId = 1006,
+                            StartsAt = new DateTime(2026, 12, 25, 8, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1012,
+                            Capacity = 12,
+                            EndsAt = new DateTime(2026, 12, 29, 17, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Seminar Room",
+                            ServiceId = 1008,
+                            StartsAt = new DateTime(2026, 12, 29, 9, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 1013,
+                            Capacity = 1,
+                            EndsAt = new DateTime(2027, 1, 9, 13, 0, 0, 0, DateTimeKind.Unspecified),
+                            Location = "Grooming Salon",
+                            ServiceId = 1004,
+                            StartsAt = new DateTime(2027, 1, 9, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("DogCenterAdvanced.Models.Entities.Service", b =>
