@@ -154,6 +154,13 @@ namespace DogCenterAdvanced.Services
                 throw new ArgumentException("Service not found.");
             }
 
+            var hasSchedules = await _context.Schedules.AnyAsync(s => s.ServiceId == id);
+
+            if (hasSchedules)
+            {
+                throw new InvalidOperationException("The service cannot be deleted because it has associated scheduled sessions. Archive the service to preserve historical session data.");
+            }
+
             _context.Services.Remove(service);
             await _context.SaveChangesAsync();
         }

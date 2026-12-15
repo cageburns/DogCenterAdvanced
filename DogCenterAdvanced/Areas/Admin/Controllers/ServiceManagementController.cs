@@ -114,5 +114,11 @@ public class ServiceManagementController : Controller
         {
             return NotFound();
         }
+        catch (InvalidOperationException ex)
+        {
+            TempData["ErrorMessage"] = ex.Message;
+
+            return RedirectToAction("Details", "Services", new { area = "", id });
+        }
     }
 }
