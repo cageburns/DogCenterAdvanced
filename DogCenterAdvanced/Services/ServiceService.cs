@@ -110,7 +110,8 @@ namespace DogCenterAdvanced.Services
                 Price = service.Price,
                 DurationMinutes = service.DurationMinutes,
                 Capacity = service.Capacity,
-                Description = service.Description
+                Description = service.Description,
+                IsArchived = service.IsArchived
             };
         }
 
