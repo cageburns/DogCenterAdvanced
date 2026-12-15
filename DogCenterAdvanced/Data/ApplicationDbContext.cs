@@ -75,7 +75,7 @@ namespace DogCenterAdvanced.Data
                     EmailConfirmed = true,
                     SecurityStamp = "f79b3781-afda-4443-930a-b724c206497f",
                     ConcurrencyStamp = "c5b173fb-f2e0-40c9-92e8-d39eb6b915f9",
-                    PasswordHash = "AQAAAAIAAYagAAAAECyGWDJFvXM0JrwQpZSBlQolHB7h88IFXfob0J0PF9T93YvN7paIt8GTp8u3rsoxKw=="
+                    PasswordHash = "AQAAAAIAAYagAAAAEDYaM6rP+g4hkHgIHlnkbBm7j+SA/D5L2PQ2XtyJ9H5jyy5SAI4ZxkoZhq5Kyl83XQ=="
                 },
                 new IdentityUser
                 {
@@ -87,7 +87,7 @@ namespace DogCenterAdvanced.Data
                     EmailConfirmed = true,
                     SecurityStamp = "321020b7-203c-411e-b456-337149e8c1f6",
                     ConcurrencyStamp = "334814d0-83e4-4d28-a93d-07dc7bfa5092",
-                    PasswordHash = "AQAAAAIAAYagAAAAEB4dHY+28z4qlLPMVhC1+Myj0Y81fzbi+UzBSaDvMLBv586tuLE7YhRvpiQ+QHdRVA=="
+                    PasswordHash = "AQAAAAIAAYagAAAAEIzP3XZMOs3VCzoUha+5NKgGcB3iHwNW9upUBqlHgRT+SjsKklrnkk2s3/7ZdJCzYQ=="
                 },
                 new IdentityUser
                 {
@@ -99,7 +99,7 @@ namespace DogCenterAdvanced.Data
                     EmailConfirmed = true,
                     SecurityStamp = "959bfc68-5609-4d88-b682-8e64c68aa9fd",
                     ConcurrencyStamp = "856e6f05-5d23-468e-9fd2-cd6fb8b04e15",
-                    PasswordHash = "AQAAAAIAAYagAAAAENKXVQtedvWmXP/hhqmccVopN/S2RONp+Y1reXS2YctPQaE9E1k7GrzW53mUVyiS+Q=="
+                    PasswordHash = "AQAAAAIAAYagAAAAEJQKcRL6nuDQXbdQuTFTce6eVOKVWVepiz1MNsp3CU6+zKqTYamEDAKLQKM8rOLqXw=="
                 }
             );
 
