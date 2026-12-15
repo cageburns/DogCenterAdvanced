@@ -2,25 +2,22 @@
 
 DogCenter is an ASP.NET Core MVC web application designed for a dog training and care center offering diverse services.
 
-Live demo: https://dogcenter-d8dkd7abebb8f2g4.swedencentral-01.azurewebsites.net (The SQL instance is free, so the first load may take a bit longer.)
+**Live demo:** https://dogcenter-aretecexhzfra4ce.polandcentral-01.azurewebsites.net (The instance is free, so the first load may take a bit longer.)
+
+The project is a continuation of the application developed for the ASP.NET Fundamentals course at SoftUni, now expanded for the Advanced course.
 
 ## Project overview and purpose
 
-DogCenter is a centralized system that combines a public-facing website with an internal management application, allowing visitors to explore the service offerings of the center and authenticated users to manage the information about the owners and dogs using those services, including the dogs’ medical history.
+DogCenter is a centralized system that combines a public-facing website with an internal management application, allowing visitors to explore the service offerings of the center, employees to manage its operations and customers to access information about their dogs and enroll them in scheduled services.
 
-The current version is the foundation for a more elaborate management system and offers the following functionalities:
+The application offers the following functionalities:
 
-- Visitors can browse the company home page, about page, and service categories.
-- Authenticated users can manage owner records.
-- Authenticated users can manage dog profiles and link them to owners.
-- Authenticated users can add, edit, and delete medical records for individual dogs.
-- Authenticated users can create, edit, and delete services in the service catalog.
+- Visitors can browse the company home page, about page, service categories and upcoming scheduled sessions.
+- Administrators can manage owner records, dog profiles, the service catalog, scheduled sessions, enrollments and user accounts, approve or reject enrollment requests and track attendance, archive and restore records, preserving historical information while keeping active records accessible in daily operations.
+- Doctors can access owner and dog profiles and manage the dogs’ medical records.
+- Customers can access their personal profiles, update their contact information, view their dogs and medical records and submit or cancel enrollment requests.
 
-The Dog entity is central to the application. Each dog has an owner and can have multiple medical records. An owner can have multiple dogs.
-
-This Fundamentals version focuses on database management, CRUD operations, validation, authentication, and the MVC architecture.
-
-Future Development:DogCenter is intended to evolve into a more comprehensive management application that will allow both customers and center personnel to manage various aspects of the center's operations, including scheduling, bookings, and attendance tracking.
+The application also provides search, filtering and pagination functionalities to facilitate navigation and management of records.
 
 ## Technologies and architecture
 
@@ -29,49 +26,103 @@ This project uses the following technologies:
 - ASP.NET Core MVC
 - Razor Views
 - Entity Framework Core
-- SQL Server provider 
-- ASP.NET Core Identity 
-- .NET 10 
+- SQL Server
+- ASP.NET Core Identity
+- .NET 10
+- Bootstrap, CSS and JavaScript
+- xUnit, Moq and Coverlet
 
 The application is organized into the following areas:
 
-- Controllers – Handle user requests and determine which actions the application should perform.
-- Services – Handle the logic behind the actions, including retrieving and updating information in the database.
-- Data – Contains the database context, which connects the application to the database, and the migrations used to create and update its structure, including seeding sample data.
-- Models – Define the data stored in the database and used by different pages.
-- Views – Contain the Razor pages that control what users see and allow them to interact with the application.
-- Areas/Identity/Pages – Contain the built-in ASP.NET Core Identity pages for registration, login, and account management.
+- **Controllers** – Handle user requests, determine which actions the application should perform and return the appropriate responses.
+- **Services** – Handle the business logic behind the actions, including validation of business rules and retrieving and updating information in the database.
+- **Data** – Contains the database context, entity relationships and migrations used to create and update the database structure, including seeding sample data.
+- **Models** – Define the entities stored in the database and the ViewModels used to display and submit information through the application.
+- **Views** – Contain the Razor views that control what users see and allow them to interact with the application.
+- **Areas/Admin** – Contains the administrative controllers, ViewModels and views, separating administrative functionality from the rest of the application.
+- **Areas/Identity** – Contains the ASP.NET Core Identity functionality for registration, login and account management.
+- **Configuration** – Contains the logic used to initialize user roles and demo accounts.
+
+The business logic is separated from the controllers through a service layer consisting of six services: OwnerService, DogService, MedicalRecordService, ServiceService, ScheduleService and EnrollmentService.
+
+Service interfaces and dependency injection are used to reduce dependencies between components and facilitate unit testing. ViewModels separate the information required by individual pages and forms from the underlying database entities.
+
+Shared layouts, partial views and Razor sections are used to maintain a consistent user interface across the application.
 
 ## Entity models and relationships
 
-The data model is built around dogs and their owners.
+The data model is built around dogs, their owners and the services offered by the center.
 
-- Owner – Represents a customer of the dog center. An owner can have multiple dogs, creating a one-to-many relationship.
-- Dog – Represents a dog registered at the center. Each dog is linked to an owner through the OwnerId foreign key and can have multiple medical records.
-- MedicalRecord – Stores information about vaccinations, treatments, and other medical events. Each record is linked to a dog through the DogId foreign key. The next due date is optional.
-- Service – Represents a service offered by the center, including its category, price, and description. The price uses decimal precision (5,2). Services are currently independent of the other entities.
+- **Owner** – Represents a customer of the dog center. An owner can have multiple dogs and can be linked to a registered user account.
+- **Dog** – Represents a dog registered at the center. Each dog belongs to an owner and can have multiple medical records and service enrollments.
+- **MedicalRecord** – Stores information about vaccinations, treatments and other medical events associated with a dog.
+- **Service** – Represents a service offered by the center, including its category, price, description, duration and capacity, where applicable.
+- **Schedule** – Represents an individual scheduled session of a service, including its start and end times, location and capacity.
+- **DogSchedule** – Represents the enrollment of a dog in a scheduled session, including its enrollment status and attendance.
 
-The actual relationship setup in ApplicationDbContext is:
+The relationships between the entities are configured in `ApplicationDbContext` using Entity Framework Core Fluent API.
 
-`Owner 1 --- * Dog
-Dog   1 --- * MedicalRecord
-Service is independent of the other entities.`
+An owner can have multiple dogs, a dog can have multiple medical records, and a service can have multiple scheduled sessions. Dogs and scheduled sessions have a many-to-many relationship implemented through the DogSchedule entity.
 
-The project also seeds sample data.
+The Owner entity also has an optional one-to-one relationship with an ASP.NET Core Identity user.
 
 ## Authentication and authorization
 
-DogCenter uses ASP.NET Core Identity for user registration, login, and account management. User information is stored in the SQL database. Since no SMTP configuration is provided, the registration confirmation is handled by the default Identity workflow, which lets the user confirm their account on the website after registering.
+DogCenter uses ASP.NET Core Identity for user registration, login, account management and role-based authorization.
 
-The [Authorize] attribute restricts access to owner, dog, and medical record management, as well as service creation, editing, and deletion. Public visitors can browse the website and service catalog without registering.
+The application distinguishes between three user roles:
 
-Current limitation: Public registration has been left enabled to facilitate testing and evaluation of the application. This version does not distinguish between regular registered users and administrators, so any authenticated user can modify management records. This is subject to change in the future.
+- **Admin** – Responsible for managing owners, dogs, services, scheduled sessions, enrollments, users and roles. Administrators can also access medical records.
+- **Doctor** – Responsible for managing medical records and has access to owner and dog profiles.
+- **User** – Represents a customer of the center and has access to their own profile, dogs, medical records and enrollments. Can edit their contact information and enroll and unenroll their dog(s) in sessions.
+
+Public visitors can browse the website, service catalog and current schedule without registering.
+
+Authorization is enforced through role-based authorization attributes and additional server-side ownership checks.
+
+Newly registered users do not automatically receive a role. An administrator assigns the appropriate role and links customer accounts to the corresponding owner records.
+
+Since no SMTP configuration is provided, registration confirmation is handled through the default Identity demo workflow, which allows users to confirm their accounts on the website after registering.
+
+## Scheduling and enrollments
+
+Administrators can create scheduled sessions for services with a defined duration and capacity.
+
+Customers can request enrollment of their dogs in scheduled sessions. Enrollment requests remain pending until approved or rejected by an administrator. Administrators can also enroll dogs directly.
+
+Only approved enrollments count towards the capacity of a session. The application validates enrollment availability, prevents duplicate enrollments and restricts cancellations after a session has started.
+
+Administrators can record attendance and access historical sessions. Customers can view the status and attendance history of their own dogs' enrollments.
+
+## Archiving and restoration
+
+Archiving functionality is available for Owners, Dogs, MedicalRecords and Services.
+
+Archived records are retained in the database and can be restored when necessary. This allows historical information to be preserved without displaying inactive records in the default management lists and allows for the development of a future reporting functionality.
+
+Archiving an owner also archives their dogs and related medical records, while archiving an individual dog affects its medical records. Additional business rules prevent archiving owners, dogs or services with outstanding enrollments or scheduled sessions.
+
+Scheduled sessions and their associated enrollments are automatically classified as current or past based on the session's end date and time. Historical information, including enrollment statuses and attendance, remains accessible through the Current, Past and All filters, depending on the user's role.
+
+Permanent deletion remains available for selected entities to allow the removal of incorrectly created records. Services with associated scheduled sessions cannot be permanently deleted.
+
+## Data validation and error handling
+
+The application implements client-side and server-side validation through data annotations, custom validation attributes and service-level business rules. Database relationships and constraints help maintain the integrity of the stored information.
+
+Security mechanisms include ASP.NET Core Identity, role-based authorization, ownership verification, antiforgery token validation, parameterized Entity Framework Core queries and Razor's default HTML encoding.
+
+The application handles invalid requests and business logic exceptions through validation messages, notifications and custom error pages for HTTP status codes 400, 403, 404 and 500.
 
 ## Database setup and migrations
 
-The ApplicationDbContext inherits from IdentityDbContext, allowing both application data and user authentication information to be stored in the same database.
+The `ApplicationDbContext` inherits from `IdentityDbContext`, allowing both application data and user authentication information to be stored in the same database.
 
-A total of 4 migrations are used to create and update the database structure. The migrations also seed sample data, allowing the application's functionality to be tested immediately after setup.
+Entity Framework Core migrations are used to create and update the database structure.
+
+The migrations also seed fictional sample data for owners, dogs, medical records, services, scheduled sessions and enrollments, allowing the application's functionality to be tested immediately after setup. The demo data includes historical and upcoming sessions, different enrollment statuses, attendance records and sessions with different levels of capacity utilization.
+
+Three test user accounts are also seeded through migrations. Their respective roles are assigned during application initialization.
 
 Note: The database connection is configured through ConnectionStrings:DefaultConnection. Database credentials are not included in the repository and must be configured locally.
 
@@ -79,39 +130,104 @@ Note: The database connection is configured through ConnectionStrings:DefaultCon
 
 ### Prerequisites
 
-- .NET SDK 10 installed
+- .NET 10 SDK installed
 - A valid SQL Server instance accessible from the application
 
 ### Configure the database connection
 
-The application uses ConnectionStrings:DefaultConnection. The connection string must be configured for the local SQL server instance, in the User Secrets.
+The application uses `ConnectionStrings:DefaultConnection`. The connection string must be configured for the local SQL Server instance in User Secrets.
 
 Example:
 
-`{
+```json
+{
   "ConnectionStrings": {
-    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=DogCenter;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true"
+    "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=DogCenterAdvanced;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true"
   }
-}`
+}
+```
 
-### Application Initialization
+### Optional administrator account configuration
 
-Restore the NuGet packages from the NuGet package manager if this has not been done automatically.
+In addition to the preconfigured demonstration accounts (information below), a personal administrator account can be configured through User Secrets.
+
+Add the following section alongside the existing database connection configuration:
+
+```json
+"SeedAdmin": {
+    "Email": "admin@example.com",
+    "Password": "YourSecurePassword123!"
+}
+```
+
+The account is created, if it does not already exist, and assigned the Admin role when the application starts in the Development environment.
+
+This configuration is optional and is not required when using the preconfigured demonstration accounts.
+
+### User Secrets Example
+
+If both the database connection and the local admin are added, the User Secrets should be structured as below:
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "YOUR_CONNECTION_STRING"
+  },
+  "SeedAdmin": {
+    "Email": "admin@example.com",
+    "Password": "YourSecurePassword123!"
+  }
+}
+```
+
+### Application initialization
+
+Restore the NuGet packages from the NuGet Package Manager if this has not been done automatically.
 
 Build the solution.
 
 ### Apply EF Core migrations
 
-Apply the existing migrations using Package Manager Console (update-database) or the .NET CLI from the project directory(dotnet ef database update). This creates the database structure, and inserts the sample data.
+Apply the existing migrations using the Package Manager Console (`Update-Database`) or the .NET CLI from the project directory (`dotnet ef database update`). This creates the database structure and inserts the sample data.
 
-### Run the app
+### Run the application
 
-After a successful build and applied migrations, run the application. The home page will load and the service catalog will be available for browsing without login.
+After a successful build and application of the migrations, run the application. The home page, service catalog and current schedule will be available without login.
 
-To access the management functionality, register a new account and confirm it immediately after registration using the default ASP.NET Core Identity workflow.
+To access the management and customer functionality, use one of the preconfigured test accounts, or set up a local admin, as explained above to be able to assign other roles to newly registered login accounts.
 
-Once logged in, the Owners and Dogs pages become available, along with Medical Records on the Dog Details page. Service management is accessible through the Add Service button on the Service Categories page and the Edit/Delete buttons on individual Service Details pages.
+### Test accounts
 
-Authenticated users can perform full CRUD operations on Dogs, Medical Records, and Services. Owner records can be created, viewed, and edited. 
+For evaluation purposes, three accounts are available with different roles. To avoid publishing the passwords in plain text, they are based on my SoftUni username. Replace `username` in the password patterns below with my exact SoftUni username, preserving capitalization.
+
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@dogcenter.test | `username@Admin2026!` |
+| Doctor | doctor@dogcenter.test | `username@Doctor2026!` |
+| User | user@dogcenter.test | `username@User2026!` |
+
+The User account is linked to the demo owner Elena Fischer and her dog Onyx.
+
+Alternatively, a new account can be registered and confirmed using the default ASP.NET Core Identity workflow. An admin can then assign the appropriate role and link the account to an owner record if required.
+
+The test accounts are provided for examination purposes only.
+
+## Unit testing
+
+The solution contains a dedicated unit testing project, `DogCenterAdvanced.Tests`.
+
+The tests use xUnit, the Entity Framework Core InMemory provider and Moq to test business logic and selected controller actions independently of the application's SQL Server database.
+
+The 99 tests cover entity management, search and filtering, validation, ownership verification, scheduling, enrollments, capacity restrictions, archiving and restoration.
+
+Local code coverage measurements using Coverlet indicate approximately 72% combined line coverage across the six application services.
+
+## Deployment
+
+The application is deployed on Microsoft Azure using Azure App Service (on Linux) and Azure SQL Database.
+
+## Future development
+
+DogCenter is intended to evolve into a more comprehensive management application that will allow both customers and center personnel to manage additional aspects of the center's operations, including payments, prepaid service balances and extended booking functionality.
 
 ### Love your dog
