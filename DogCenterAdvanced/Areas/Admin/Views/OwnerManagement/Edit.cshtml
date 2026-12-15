@@ -55,9 +55,11 @@
                id="userSearch"
                list="userOptions"
                class="form-select"
-               placeholder="Search by email (optional)..."
+               placeholder="Search by email"
                value="@selectedUser?.Text"
-               autocomplete="off" />
+               autocomplete="off"
+               spellcheck="false"
+               autocapitalize="off" />
 
         <datalist id="userOptions">
             @foreach (var user in Model.AvailableUsers)
@@ -112,5 +114,7 @@
                     : ""
             );
         });
+
+        initializeSearchDropdown("userSearch", "userOptions");
     </script>
 }

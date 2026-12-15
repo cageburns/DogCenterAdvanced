@@ -57,8 +57,10 @@
         <input type="text"
                id="ownerSearch"
                list="ownerOptions"
-               class="form-control"
+               class="form-select"
                placeholder="Search for an owner"
+               spellcheck="false"
+               autocapitalize="off"
                value="@(selectedOwner == null ? "" : $"{selectedOwner.FirstName} {selectedOwner.LastName} ({selectedOwner.Email})")" required />
 
         <datalist id="ownerOptions">
@@ -111,5 +113,7 @@
             const selected = Array.from(ownerOptions).find(option => option.value === ownerSearch.value);
             ownerId.value = selected ? selected.dataset.id : 0;
         });
+
+        initializeSearchDropdown("ownerSearch", "ownerOptions");
     </script>
 }

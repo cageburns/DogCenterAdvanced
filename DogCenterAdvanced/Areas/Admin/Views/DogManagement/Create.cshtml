@@ -53,7 +53,8 @@
                class="form-select"
                placeholder="Search for an owner"
                autocomplete="off"
-               required />
+               spellcheck="false"
+               autocapitalize="off" />
 
         <datalist id="ownerOptions">
             @foreach (var owner in Model.Owners)
@@ -100,5 +101,7 @@
 
             ownerId.value = selected ? selected.dataset.id : 0;
         });
+
+        initializeSearchDropdown("ownerSearch", "ownerOptions");
     </script>
 }

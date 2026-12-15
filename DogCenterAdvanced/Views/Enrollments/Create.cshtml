@@ -24,9 +24,11 @@
                id="dogSearch"
                list="dogOptions"
                class="form-select"
-               placeholder="Search for a dog..."
+               placeholder="Search for a dog"
                autocomplete="off"
-               required />
+               required
+               spellcheck="false"
+               autocapitalize="off" />
 
         <datalist id="dogOptions">
             @foreach (var dog in Model.AvailableDogs)
@@ -73,6 +75,8 @@
                 : ""
             );
         });
+
+        initializeSearchDropdown("dogSearch", "dogOptions");
     </script>
 }
 

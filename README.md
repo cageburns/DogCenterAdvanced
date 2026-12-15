@@ -208,7 +208,7 @@ For evaluation purposes, three accounts are available with different roles. To a
 
 The User account is linked to the demo owner Elena Fischer and her dog Onyx.
 
-Alternatively, a new account can be registered and confirmed using the default ASP.NET Core Identity workflow. An admin can then assign the appropriate role and link the account to an owner record if required.
+Alternatively, a new account can be registered and confirmed using the default ASP.NET Core Identity workflow. An admin must then assign the appropriate role (Admin, Doctor, User). If the assigned role is a User, the login account can be linked to an owner record.
 
 The test accounts are provided for examination purposes only.
 
@@ -230,4 +230,4 @@ The application is deployed on Microsoft Azure using Azure App Service (on Linux
 
 DogCenter is intended to evolve into a more comprehensive management application that will allow both customers and center personnel to manage additional aspects of the center's operations, including payments, prepaid service balances and extended booking functionality.
 
-### Love your dog
+### Love your dog :black_heart:
