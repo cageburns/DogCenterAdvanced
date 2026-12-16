@@ -2,7 +2,7 @@
 
 DogCenter is an ASP.NET Core MVC web application designed for a dog training and care center offering diverse services.
 
-**Live demo:** https://dogcenter-aretecexhzfra4ce.polandcentral-01.azurewebsites.net (The instance is free, so the first load may take a bit longer.)
+**Live demo:** https://dogcenter-aretecexhzfra4ce.polandcentral-01.azurewebsites.net (The instance is free, so the first load may take a bit longer and show error 503 before it warms up.)
 
 The project is a continuation of the application developed for the ASP.NET Fundamentals course at SoftUni, now expanded for the Advanced course.
 
